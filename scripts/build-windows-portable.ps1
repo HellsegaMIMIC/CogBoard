@@ -43,6 +43,16 @@ $rc = Start-Process -FilePath 'robocopy' -ArgumentList @(
 ) -NoNewWindow -Wait -PassThru
 if ($rc.ExitCode -ge 8) { throw "robocopy app failed with exit code $($rc.ExitCode)" }
 
+# Bundle minimal browser vendor assets (KaTeX, Lucide, math.js) so portable package runs 100% offline with zero node_modules
+$vendorDst = Join-Path $appDst 'public\vendor'
+New-Item -ItemType Directory -Force -Path (Join-Path $vendorDst 'katex\fonts') | Out-Null
+$nm = Join-Path $root 'app\node_modules'
+Copy-Item (Join-Path $nm 'katex\dist\katex.min.js') (Join-Path $vendorDst 'katex\katex.min.js') -Force
+Copy-Item (Join-Path $nm 'katex\dist\katex.min.css') (Join-Path $vendorDst 'katex\katex.min.css') -Force
+Copy-Item (Join-Path $nm 'katex\dist\fonts\*') (Join-Path $vendorDst 'katex\fonts\') -Force
+Copy-Item (Join-Path $nm 'mathjs\lib\browser\math.js') (Join-Path $vendorDst 'mathjs.js') -Force
+Copy-Item (Join-Path $nm 'lucide\dist\umd\lucide.min.js') (Join-Path $vendorDst 'lucide.js') -Force
+
 Write-Host "[2/5] Copying built-in circuits, examples, and Apache-2.0 preprint..."
 foreach ($dir in @('circuits', 'examples', 'paper')) {
   $src = Join-Path $root $dir

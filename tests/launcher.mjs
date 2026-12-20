@@ -51,7 +51,7 @@ try{
  await mkdir(app,{recursive:true})
  for(const file of ['ATG-Launch.mjs','Start-MathBoard.mjs','Launch-Environment.mjs',...['Start','Diagnose','Stop','Install'].map(m=>m+'-'+version+'.cmd')])
   await copyFile(join(root,file),join(target,file))
- for(const file of ['server.mjs','backup-store.mjs','package.json','install-env.mjs','stop.mjs','local-channel.mjs','science-service.mjs','external-live.mjs','external-providers.mjs','external-thermal.mjs','ltspice-workspace.mjs'])
+ for(const file of ['server.mjs','backup-store.mjs','package.json','release-version.json','updater.mjs','install-env.mjs','stop.mjs','local-channel.mjs','science-service.mjs','external-live.mjs','external-providers.mjs','external-thermal.mjs','ltspice-workspace.mjs'])
   await copyFile(join(source,file),join(app,file))
  await cp(join(source,'external-assets'),join(app,'external-assets'),{recursive:true});
  for(const dir of ['node_modules','public'])await symlink(join(source,dir),join(app,dir),win?'junction':'dir')

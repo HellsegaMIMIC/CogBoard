@@ -102,6 +102,7 @@ export function mountHome(api) {
       <div class="home-sidebar-foot">
         <button class="home-nav-btn" id="import" data-home-act="import"><i data-lucide="upload"></i><span>导入 JSON 白板</span></button>
         <button class="home-nav-btn" id="openBackups" data-home-act="backups"><i data-lucide="shield-check"></i><span>备份与恢复</span></button>
+        <button class="home-nav-btn" id="homeCheckUpdate" data-home-act="check-update"><i data-lucide="refresh-cw"></i><span data-update-version>v${esc(globalThis.mathboardRuntimeSettings?.releaseVersion || '1.5.1')} · 检查更新</span></button>
       </div>
     </aside>
     <section class="home-main">
@@ -109,6 +110,7 @@ export function mountHome(api) {
         <h1 class="home-topbar-title" id="homeViewTitle">最近使用</h1>
         <span class="home-topbar-count" id="homeViewCount"></span>
         <div class="home-topbar-spacer"></div>
+        <button id="homeUpdateBtn" class="upd-pill" data-update-pill data-home-act="update-pill" hidden><span class="upd-dot"></span><span class="upd-label"></span></button>
         <button class="home-resume-btn" id="homeResumeBtn" hidden><i data-lucide="arrow-right"></i><span id="homeResumeLabel">返回当前白板</span></button>
         <select id="homeSort" aria-label="排序方式">
           <option value="recent">最近修改</option>
@@ -525,6 +527,7 @@ export function mountHome(api) {
     closeMenu();
     confirmEl.hidden = true;
     await refresh();
+    api.syncUpdate?.();
   }
 
   function close() {
@@ -602,6 +605,8 @@ export function mountHome(api) {
       else if (act === 'examples') { filter = 'courses'; courseCategory = 'all'; render(); }
       else if (act === 'import') { close(); api.importFile(); }
       else if (act === 'backups') { api.openBackups(); }
+      else if (act === 'check-update') { await api.checkUpdate?.(); }
+      else if (act === 'update-pill') { await api.handleUpdatePill?.(); }
       else if (act === 'clear-search') { query = ''; searchInput.value = ''; searchClear.hidden = true; render(); }
       return;
     }

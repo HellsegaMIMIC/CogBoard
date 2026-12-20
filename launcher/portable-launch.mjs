@@ -164,6 +164,7 @@ async function startServer() {
     ...process.env,
     PORT: String(port),
     MB_MANAGED: '0',
+    MB_AUTO_UPDATE: process.env.MB_AUTO_UPDATE ?? '1',
     MB_BACKUP_DIR: backupDir,
     MB_CIRCUITS_DIR: circuitsDir,
     ...(ltspice ? { MB_EXTERNAL_LTSPICE_EXE: ltspice } : {})

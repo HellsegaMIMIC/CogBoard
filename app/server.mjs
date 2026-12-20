@@ -3,7 +3,8 @@ import {aiToolSchema} from './public/tool-manifest.js';
 // run against a single browser-held document lease. No outbound model calls.
 import {createServer} from 'node:http';
 import {readFile} from 'node:fs/promises';
-import {readFileSync,mkdirSync,writeFileSync,unlinkSync} from 'node:fs';
+import {existsSync,readFileSync,mkdirSync,writeFileSync,unlinkSync} from 'node:fs';
+import {createUpdater} from './updater.mjs';
 import {runScience,scienceStatus,stopScience} from './science-service.mjs';
 import {createExternalRuntime,ExternalError} from './external-live.mjs';
 import {thermalProvider} from './external-thermal.mjs';
@@ -26,6 +27,7 @@ const ltspiceWorkspace=createLtspiceWorkspace(circuitsRoot);
 const external=createExternalRuntime({...providerModule.externalSources,'ltspice-workspace':ltspiceWorkspace.makeProvider(),'thermal-live':thermalProvider});
 const activeCircuitWatchers=new Set();
 const buildVersion=JSON.parse(readFileSync(join(base,'package.json'),'utf8')).version;
+const updater=createUpdater({appDir:base,getPort:()=>port});
 const host = '127.0.0.1';
 const portSetting = process.env.PORT || '4387';
 // Dedicated per-user files survive removal of browser site data. A random-port
@@ -99,20 +101,23 @@ async function serve(req,res,path) {
   if (!['GET','HEAD'].includes(req.method)) return reject(res,405,'请求方法错误');
   if(path==='/runtime-settings.js'){
     res.writeHead(200,{'Content-Type':'text/javascript; charset=utf-8'});
-    return res.end(req.method==='HEAD'?undefined:'globalThis.mathboardRuntimeSettings=Object.freeze('+JSON.stringify({aiDisabled,backups:!!backups})+');');
+    const up=updater.snapshot();
+    return res.end(req.method==='HEAD'?undefined:'globalThis.mathboardRuntimeSettings=Object.freeze('+JSON.stringify({aiDisabled,backups:!!backups,autoUpdate:up.autoCheck,releaseVersion:up.currentVersion,canApplyUpdate:up.canApply})+');');
   }
   if (path==='/') path='/index.html';
   // Exact whitelist for vendored assets; disallow dot segments, symlinks to
   // private locations by design (the immutable shipped assets contain none).
   let file;
+  const pickVendor=(nmRel,pubRel)=>{const a=join(base,nmRel);return existsSync(a)?a:join(base,pubRel);};
   if (/^\/vendor\/katex\/(?:katex\.min\.(?:js|css)|fonts\/[a-zA-Z0-9_-]+\.(?:woff2?|ttf))$/.test(path)) {
-    file=join(base,'node_modules/katex/dist',path.slice('/vendor/katex/'.length));
+    const sub=path.slice('/vendor/katex/'.length);
+    file=pickVendor(join('node_modules/katex/dist',sub),join('public/vendor/katex',sub));
   } else if (path==='/courses/atg/paper.pdf') {
     file=join(base,'..','paper','paper.pdf');
   } else if (path==='/vendor/mathjs.js') {
-    file=join(base,'node_modules/mathjs/lib/browser/math.js');
+    file=pickVendor('node_modules/mathjs/lib/browser/math.js','public/vendor/mathjs.js');
   } else if (path==='/vendor/lucide.js') {
-    file=join(base,'node_modules/lucide/dist/umd/lucide.min.js');
+    file=pickVendor('node_modules/lucide/dist/umd/lucide.min.js','public/vendor/lucide.js');
   } else if (path==='/vendor/three.min.js') {
     file=join(base,'public/vendor/three.min.js');
   } else if (/^\/examples\/(linear|rc)\.json$/.test(path)) {
@@ -385,6 +390,30 @@ const server=createServer(async (req,res)=>{
       }catch(err){
         if(err instanceof ExternalError)return reject(res,err.status,err.message,err.code);
         throw err;
+      }
+    }
+    if(path.startsWith('/api/update/')){
+      if(path==='/api/update/status'&&req.method==='GET'){
+        if((req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin')||(req.headers.origin!==undefined&&req.headers.origin!==origin))
+          return reject(res,403,'仅限当前本机白板会话','UNAUTHORIZED');
+        return send(res,200,{ok:true,...updater.snapshot()});
+      }
+      if(req.method!=='POST'||req.url!==path||req.headers.origin!==origin||!cookie(req)||
+         req.headers['x-mathboard-client']!=='1'||
+         (req.headers['sec-fetch-site']&&req.headers['sec-fetch-site']!=='same-origin'))
+        return reject(res,403,'仅限当前本机白板会话','UNAUTHORIZED');
+      const action=path.slice('/api/update/'.length);
+      try{
+        if(action==='check')return send(res,200,{ok:true,...await updater.check()});
+        if(action==='download'){
+          // Start download asynchronously so frontend can poll progress cleanly
+          updater.download().catch(()=>{});
+          return send(res,202,{ok:true,...updater.snapshot()});
+        }
+        if(action==='apply')return send(res,200,updater.applyAndRestart());
+        return reject(res,404,'未知更新操作');
+      }catch(err){
+        return reject(res,400,err?.message||'更新操作失败');
       }
     }
     if(path.startsWith('/backups/')){

@@ -1691,7 +1691,13 @@ function exportLegacyBoard(){
  for(const n of copy.nodes)delete n.experimentOrigin
  download(new Blob([serial(copy)],{type:'application/json'}),s.title+'-rc.2-兼容副本.json')
 }
-let backups,homeUI
+let backups,homeUI,updaterUI
+async function ensureUpdater(){
+ if(updaterUI)return updaterUI
+ const {createUpdateController}=await import('./update-ui.js')
+ updaterUI=createUpdateController({saveCurrent:async()=>{if(dirty)await save()},toast})
+ return updaterUI
+}
 async function ensureHome(){
  if(homeUI)return homeUI
  const {mountHome}=await import('./home-ui.js')
@@ -1712,6 +1718,9 @@ async function ensureHome(){
   }),
   importFile:()=>$('jsonFile').click(),
   openBackups:()=>backups?.open(),
+  checkUpdate:safe(async()=>(await ensureUpdater()).check(true)),
+  handleUpdatePill:safe(async()=>(await ensureUpdater()).handlePillClick()),
+  syncUpdate:()=>updaterUI?.syncButtons(),
   renameDoc:safe(async(docId,newTitle)=>{
    const clean=String(newTitle||'').trim()||'无标题白板'
    if(docId===s.docId){
@@ -1782,6 +1791,7 @@ async function openHome(initialFilter){
 }
 const actions={
  docs:()=>openHome(),openHome:()=>openHome(),
+ headerUpdateBtn:async()=>(await ensureUpdater()).handlePillClick(),
  openBackups:()=>backups?.open(),backupWarning:()=>backups?.open(),
  highlightExperiment:revealBatch,exportLegacyBoard,
  drawInk:()=>$('ink-pen').click(),showCombinations,returnMore:()=>openLibrary('tensor'),openWorkspace,openExperiments:()=>openExperiments(),openTools:()=>openLibrary(null),
@@ -1983,6 +1993,9 @@ async function start(){
  Object.defineProperty(window,'mathboard',{value:Object.freeze({read:()=>clone(s),state:getState,engineEvidence,toolLoads:loadCounts,workspace:()=>workspace.current()})})
  if(new URLSearchParams(location.search).get('view')==='home'||location.hash==='#home'){
   await openHome()
+ }
+ if(globalThis.mathboardRuntimeSettings?.autoUpdate){
+  ensureUpdater().then(u=>u.check(false)).catch(()=>{})
  }
 }
 start().catch(err=>toast('启动失败：'+err.message,true))

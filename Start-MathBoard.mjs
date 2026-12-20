@@ -16,7 +16,7 @@ async function ready(){
 try{
   if(!await ready()){
     const child=spawn(process.execPath,['server.mjs'],{
-      cwd:app,env:{...process.env,PORT:String(port),MB_MANAGED:'1'},
+      cwd:app,env:{...process.env,PORT:String(port),MB_MANAGED:'1',MB_AUTO_UPDATE:process.env.MB_AUTO_UPDATE??'1'},
       windowsHide:true,detached:true,stdio:'ignore'
     })
     child.unref()
