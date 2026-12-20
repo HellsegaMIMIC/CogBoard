@@ -1,0 +1,1104 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-B4",
+  "title": "第 4 板 · 哪一项省不下来？",
+  "revision": 0,
+  "viewport": {
+    "x": 36,
+    "y": 193,
+    "zoom": 0.8
+  },
+  "nodes": [
+    {
+      "id": "b4s1-heading",
+      "type": "rect",
+      "x": 0,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 用最大值找一个见证",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f7e9d8",
+      "text": "论文说“至少有一项不能太便宜”，为什么不是每一项？"
+    },
+    {
+      "id": "b4s1-idea",
+      "type": "text",
+      "x": 0,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "双误差估计给每份谱下界；把各项先分块再合并，得到上界。若项数对数增长得足够慢，附加量摊薄为零。"
+    },
+    {
+      "id": "b4s1-formula",
+      "type": "formula",
+      "x": 650,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "\\mathcal P(Z_n)\\le C_n+\\Delta(S)\\log_2 m_n,\\qquad C_n=\\max_j C_{n,j}"
+    },
+    {
+      "id": "b4s1-experiment",
+      "type": "rect",
+      "x": 0,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　移除“求和项数次指数”。哪条下界保留？再试量词实验：每行都达标的列可以不同吗？"
+    },
+    {
+      "id": "b4s1-scratch",
+      "type": "rect",
+      "x": 703,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b4s1-growth",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "渐近比较",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "n": 16,
+        "start": 1,
+        "end": 1024,
+        "m": "n^2",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n",
+        "cost": 1.5,
+        "scale": "linear",
+        "view": "per"
+      }
+    },
+    {
+      "id": "b4s1-error",
+      "type": "atg",
+      "x": 443,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "单份 · 只借 b、q",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": null,
+        "G": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 2,
+        "q": 8,
+        "solve": "Z",
+        "source": "unit",
+        "cut": []
+      }
+    },
+    {
+      "id": "b4s1-proof",
+      "type": "atg",
+      "x": 886,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "base",
+            "title": "共享指标的成本",
+            "kind": "definition",
+            "quantifier": "每个独立指标各算一次",
+            "conditions": "固定有限非空平面点集 S，Y 是共享指标乘积",
+            "conclusion": "w(Y) = Σ Δ(I) log₂ d",
+            "source": "main.tex L175–188",
+            "explain": "单点的半周长为 0，线段取长度。只对共享指标直接计价，不给一般 Z 赋这个值。",
+            "object": "ATG-05",
+            "status": "定义"
+          },
+          {
+            "id": "planar",
+            "title": "两种误差的平面估计",
+            "kind": "theorem",
+            "quantifier": "每个满足条件的分解",
+            "conditions": "Y=Z+G+L，2ᵇZ 为整数，G∈2ᑫℤ，b≥0、q≥1 均为整数，t = α+β < 1",
+            "conclusion": "(1−t)(𝒫(Y)−𝒫(Z)) ≤ t·diam(S)·log₂D + Δ(S)·log₂3",
+            "source": "thm:geometric-cost · L234–268",
+            "explain": "共享 Y 有 𝒫(Y)=w(Y)。α=log₂(1+3‖L‖/‖Y‖)，β=b/(b+q)。平面结果引用第三部分存在性，不由一刀的秩直接推出。",
+            "object": "ATG-09",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "vanish",
+            "title": "误差按份消失",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "固定 Y 的 n 次幂，满足逐格分解条件",
+            "conclusion": "bₙ/qₙ → 0 且 ‖Lₙ‖/‖Y‖ⁿ → 0",
+            "source": "cor:no-saving · L279–284",
+            "explain": "于是 α、β 均趋于 0，充分大时分母为正。不能靠有限表格证明这一点。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "spectrum",
+            "title": "每份谱下界",
+            "kind": "corollary",
+            "quantifier": "取 n 的下极限",
+            "conditions": "Dₙ=Dⁿ，w(Y⊗ⁿ)=nw(Y)",
+            "conclusion": "liminf 𝒫(Zₙ)/n ≥ w(Y)",
+            "source": "cor:no-saving · L279–293",
+            "explain": "将平面估计除以 n。含 t 的项因 t→0 而趋零，常数项被 n 摊薄。此步不需要限制求和项数。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "sum",
+            "title": "分块直和给出上界",
+            "kind": "lemma",
+            "quantifier": "对每个兼容泛函，界与泛函无关",
+            "conditions": "Zₙ 是 mₙ 项线乘积分别在各点做局部线性映射后的和",
+            "conclusion": "𝒫(Zₙ) ≤ 最大单项线成本 + Δ(S) log₂mₙ",
+            "source": "cor:no-saving · L294–301",
+            "explain": "先分块，再在各点把各块映到共同输出。限制单调性和取对数前的可加性给出逐泛函上界，统一上界可取上确界；单点情形单独平凡。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "terms",
+            "title": "求和项数次指数",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "mₙ 为正整数",
+            "conclusion": "log₂mₙ = o(n)",
+            "source": "cor:no-saving · L285–287",
+            "explain": "删除这一条，谱下界仍在，但除以 n 后的项数损失不一定消失。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "max",
+            "title": "至少有一项不能省",
+            "kind": "corollary",
+            "quantifier": "对每个充分大的 n，至少存在一项；它可以随 n 改变",
+            "conditions": "谱下界、直和上界和次指数项数假设同时有效",
+            "conclusion": "最大单项线成本 ≥ n w(Y) − o(n)",
+            "source": "cor:no-saving · L279–302",
+            "explain": "并未说每一项都贵，也没有给出精确有限最优值或可达构造。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "rank",
+            "title": "固定切分的秩估计",
+            "kind": "theorem",
+            "quantifier": "任取一个非平凡切分",
+            "conditions": "逐格分解，实相对误差 ε < 1",
+            "conclusion": "R ≥ (1−ε²)r·(q−log₂(1+ε/√(1−ε²)))/(q+b)",
+            "source": "thm:robust-cut-rank · L458–473",
+            "explain": "整除给非零子式下界；实范数给上界。这与平面估计是两条不同的路径。",
+            "object": "ATG-11",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "experiment",
+            "title": "一个可动的分解",
+            "kind": "example",
+            "quantifier": "一个例子",
+            "conditions": "可自行更换各格",
+            "conclusion": "仅用于检查条件，不确认一般命题",
+            "source": "白板 T8",
+            "explain": "试将 256 改成 255；再恢复并把 1/4 改成 1/2。观察两种失败分别发生在哪里。",
+            "object": "ATG-09",
+            "status": "例证，非证明"
+          },
+          {
+            "id": "norm",
+            "title": "范数控制",
+            "kind": "assumption",
+            "conditions": "Y 为非零共享指标乘积，逐格 Y=Z+G+E，0≤ε<1",
+            "conclusion": "在一个单位块上控制扰动及奇异值",
+            "source": "L458–550",
+            "object": "b4s1-error",
+            "explain": "按 Frobenius 范数分摊；与平面估计的 t 门槛不同。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "div",
+            "title": "逐格整除与分母",
+            "kind": "assumption",
+            "conditions": "G∈2ᑫℤ，2ᵇZ 逐格整数",
+            "conclusion": "展开非零子式时控制可整除次数",
+            "source": "L458–550",
+            "object": "b4s1-error",
+            "explain": "",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "flat",
+            "title": "几何平坦族存在",
+            "kind": "theorem",
+            "conditions": "第三部分的维数归纳与压缩论证",
+            "conclusion": "对所需维数，模谱平坦族存在",
+            "source": "第 5.8 定理 · L1279；第三部分 L2526–5555",
+            "object": "ATG-11",
+            "explain": "此处折叠了存在性证明。参阅论文地图中的第 9–15 节。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "diag",
+            "title": "共享指标的定价法则",
+            "kind": "theorem",
+            "conditions": "欧氏区域与兼容泛函",
+            "conclusion": "一个共享指标的值为半周长乘档数对数",
+            "source": "第 4.2 定理 · L819",
+            "object": "ATG-05",
+            "explain": "",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "dual",
+            "title": "条件性的两种误差估计",
+            "kind": "theorem",
+            "conditions": "给定所需的平坦族及分解条件",
+            "conclusion": "分别控制两种误差的贡献",
+            "source": "第 8.1 定理 · L2030；L2461–2484",
+            "object": "ATG-09",
+            "explain": "先证明条件性估计，再用存在性定理消除前提。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          }
+        ],
+        "edges": [
+          {
+            "from": "base",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "planar",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "vanish",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "spectrum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "sum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "terms",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "base",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "planar",
+            "kind": "read"
+          },
+          {
+            "from": "experiment",
+            "to": "planar",
+            "kind": "example"
+          },
+          {
+            "from": "norm",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "div",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "diag",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "flat",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "dual",
+            "to": "planar",
+            "kind": "logic"
+          }
+        ],
+        "removed": [],
+        "focus": "max",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "b4s2-heading",
+      "type": "rect",
+      "x": 1387,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 另一条证明，别接错箭头",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f7e9d8",
+      "text": "第 4 板　 /　 02　　另一条证明，别接错箭头"
+    },
+    {
+      "id": "b4s2-idea",
+      "type": "text",
+      "x": 1387,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "第二节另证切分秩界，不是平面定理的前提。左表独立算秩，右边查同一初值给出的保证，两者不自动同步。"
+    },
+    {
+      "id": "b4s2-formula",
+      "type": "formula",
+      "x": 2037,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "Y=Z=I_2,\\quad G=L=0,\\quad b=0,\\quad q=1\\quad\\Longrightarrow\\quad R\\ge 2"
+    },
+    {
+      "id": "b4s2-experiment",
+      "type": "rect",
+      "x": 1387,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　撤下整除前提，再检查平面定理的路径。为什么一个证明有缺口，不等于另一个结论也失效？"
+    },
+    {
+      "id": "b4s2-scratch",
+      "type": "rect",
+      "x": 2090,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b4s2-table",
+      "type": "atg",
+      "x": 1387,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "I₂ · 展开秩",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "b4s2-error",
+      "type": "atg",
+      "x": 1830,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "零误差 · 与原表核对",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": null,
+        "G": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 0,
+        "q": 1,
+        "solve": "Z",
+        "source": "unit",
+        "cut": []
+      }
+    },
+    {
+      "id": "b4s2-proof",
+      "type": "atg",
+      "x": 2273,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "base",
+            "title": "共享指标的成本",
+            "kind": "definition",
+            "quantifier": "每个独立指标各算一次",
+            "conditions": "固定有限非空平面点集 S，Y 是共享指标乘积",
+            "conclusion": "w(Y) = Σ Δ(I) log₂ d",
+            "source": "main.tex L175–188",
+            "explain": "单点的半周长为 0，线段取长度。只对共享指标直接计价，不给一般 Z 赋这个值。",
+            "object": "ATG-05",
+            "status": "定义"
+          },
+          {
+            "id": "planar",
+            "title": "两种误差的平面估计",
+            "kind": "theorem",
+            "quantifier": "每个满足条件的分解",
+            "conditions": "Y=Z+G+L，2ᵇZ 为整数，G∈2ᑫℤ，b≥0、q≥1 均为整数，t = α+β < 1",
+            "conclusion": "(1−t)(𝒫(Y)−𝒫(Z)) ≤ t·diam(S)·log₂D + Δ(S)·log₂3",
+            "source": "thm:geometric-cost · L234–268",
+            "explain": "共享 Y 有 𝒫(Y)=w(Y)。α=log₂(1+3‖L‖/‖Y‖)，β=b/(b+q)。平面结果引用第三部分存在性，不由一刀的秩直接推出。",
+            "object": "ATG-09",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "vanish",
+            "title": "误差按份消失",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "固定 Y 的 n 次幂，满足逐格分解条件",
+            "conclusion": "bₙ/qₙ → 0 且 ‖Lₙ‖/‖Y‖ⁿ → 0",
+            "source": "cor:no-saving · L279–284",
+            "explain": "于是 α、β 均趋于 0，充分大时分母为正。不能靠有限表格证明这一点。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "spectrum",
+            "title": "每份谱下界",
+            "kind": "corollary",
+            "quantifier": "取 n 的下极限",
+            "conditions": "Dₙ=Dⁿ，w(Y⊗ⁿ)=nw(Y)",
+            "conclusion": "liminf 𝒫(Zₙ)/n ≥ w(Y)",
+            "source": "cor:no-saving · L279–293",
+            "explain": "将平面估计除以 n。含 t 的项因 t→0 而趋零，常数项被 n 摊薄。此步不需要限制求和项数。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "sum",
+            "title": "分块直和给出上界",
+            "kind": "lemma",
+            "quantifier": "对每个兼容泛函，界与泛函无关",
+            "conditions": "Zₙ 是 mₙ 项线乘积分别在各点做局部线性映射后的和",
+            "conclusion": "𝒫(Zₙ) ≤ 最大单项线成本 + Δ(S) log₂mₙ",
+            "source": "cor:no-saving · L294–301",
+            "explain": "先分块，再在各点把各块映到共同输出。限制单调性和取对数前的可加性给出逐泛函上界，统一上界可取上确界；单点情形单独平凡。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "terms",
+            "title": "求和项数次指数",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "mₙ 为正整数",
+            "conclusion": "log₂mₙ = o(n)",
+            "source": "cor:no-saving · L285–287",
+            "explain": "删除这一条，谱下界仍在，但除以 n 后的项数损失不一定消失。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "max",
+            "title": "至少有一项不能省",
+            "kind": "corollary",
+            "quantifier": "对每个充分大的 n，至少存在一项；它可以随 n 改变",
+            "conditions": "谱下界、直和上界和次指数项数假设同时有效",
+            "conclusion": "最大单项线成本 ≥ n w(Y) − o(n)",
+            "source": "cor:no-saving · L279–302",
+            "explain": "并未说每一项都贵，也没有给出精确有限最优值或可达构造。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "rank",
+            "title": "固定切分的秩估计",
+            "kind": "theorem",
+            "quantifier": "任取一个非平凡切分",
+            "conditions": "逐格分解，实相对误差 ε < 1",
+            "conclusion": "R ≥ (1−ε²)r·(q−log₂(1+ε/√(1−ε²)))/(q+b)",
+            "source": "thm:robust-cut-rank · L458–473",
+            "explain": "整除给非零子式下界；实范数给上界。这与平面估计是两条不同的路径。",
+            "object": "ATG-11",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "experiment",
+            "title": "一个可动的分解",
+            "kind": "example",
+            "quantifier": "一个例子",
+            "conditions": "可自行更换各格",
+            "conclusion": "仅用于检查条件，不确认一般命题",
+            "source": "白板 T8",
+            "explain": "试将 256 改成 255；再恢复并把 1/4 改成 1/2。观察两种失败分别发生在哪里。",
+            "object": "ATG-09",
+            "status": "例证，非证明"
+          },
+          {
+            "id": "norm",
+            "title": "范数控制",
+            "kind": "assumption",
+            "conditions": "Y 为非零共享指标乘积，逐格 Y=Z+G+E，0≤ε<1",
+            "conclusion": "在一个单位块上控制扰动及奇异值",
+            "source": "L458–550",
+            "object": "b4s2-error",
+            "explain": "按 Frobenius 范数分摊；与平面估计的 t 门槛不同。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "div",
+            "title": "逐格整除与分母",
+            "kind": "assumption",
+            "conditions": "G∈2ᑫℤ，2ᵇZ 逐格整数",
+            "conclusion": "展开非零子式时控制可整除次数",
+            "source": "L458–550",
+            "object": "b4s2-error",
+            "explain": "",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "flat",
+            "title": "几何平坦族存在",
+            "kind": "theorem",
+            "conditions": "第三部分的维数归纳与压缩论证",
+            "conclusion": "对所需维数，模谱平坦族存在",
+            "source": "第 5.8 定理 · L1279；第三部分 L2526–5555",
+            "object": "ATG-11",
+            "explain": "此处折叠了存在性证明。参阅论文地图中的第 9–15 节。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "diag",
+            "title": "共享指标的定价法则",
+            "kind": "theorem",
+            "conditions": "欧氏区域与兼容泛函",
+            "conclusion": "一个共享指标的值为半周长乘档数对数",
+            "source": "第 4.2 定理 · L819",
+            "object": "ATG-05",
+            "explain": "",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          },
+          {
+            "id": "dual",
+            "title": "条件性的两种误差估计",
+            "kind": "theorem",
+            "conditions": "给定所需的平坦族及分解条件",
+            "conclusion": "分别控制两种误差的贡献",
+            "source": "第 8.1 定理 · L2030；L2461–2484",
+            "object": "ATG-09",
+            "explain": "先证明条件性估计，再用存在性定理消除前提。",
+            "quantifier": "在所列假设下",
+            "status": "预印本导读 · 逻辑索引，不是独立复证"
+          }
+        ],
+        "edges": [
+          {
+            "from": "base",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "planar",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "vanish",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "spectrum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "sum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "terms",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "base",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "planar",
+            "kind": "read"
+          },
+          {
+            "from": "experiment",
+            "to": "planar",
+            "kind": "example"
+          },
+          {
+            "from": "norm",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "div",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "diag",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "flat",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "dual",
+            "to": "planar",
+            "kind": "logic"
+          }
+        ],
+        "removed": [],
+        "focus": "rank",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "b4s3-heading",
+      "type": "rect",
+      "x": 2774,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 看一个地方，还是同时看？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f7e9d8",
+      "text": "第 4 板　 /　 03　　看一个地方，还是同时看？"
+    },
+    {
+      "id": "b4s3-idea",
+      "type": "text",
+      "x": 2774,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "第四部分是应用，不是前提。两个嵌入把根号二送到相反的数。把两个值加起来，只剩下有理部分的两倍。"
+    },
+    {
+      "id": "b4s3-formula",
+      "type": "formula",
+      "x": 3424,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "\\mathrm{Tr}_{\\mathbb Q(\\sqrt2)/\\mathbb Q}(a+b\\sqrt2)=(a+b\\sqrt2)+(a-b\\sqrt2)=2a"
+    },
+    {
+      "id": "b4s3-experiment",
+      "type": "rect",
+      "x": 2774,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　改成 a=1/3、b=0，再读定理 16.4 的各项假设。小例没有验证哪些精度和证书条件？"
+    },
+    {
+      "id": "b4s3-scratch",
+      "type": "rect",
+      "x": 3477,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b4s3-metric",
+      "type": "atg",
+      "x": 2937,
+      "y": 0,
+      "w": 470,
+      "h": 410,
+      "name": "ℚ(√2) · 观察两个嵌入",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "1",
+        "b": "1",
+        "p": 2,
+        "q": 3,
+        "trace": true
+      }
+    },
+    {
+      "id": "b4s3-proof",
+      "type": "atg",
+      "x": 3439,
+      "y": 0,
+      "w": 470,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "target",
+            "title": "目标与规模",
+            "kind": "assumption",
+            "conditions": "X 共享乘积，支撑之并 S。K 的次数、判别式及 P、H、g 满足 §16。",
+            "conclusion": "1≤Δ(S)≤3，w=𝒫(X)，T 与 X 同型且 size(T)≤H",
+            "source": "L5595–5705，L5827–5849",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "certificate",
+            "title": "全部嵌入的证书",
+            "kind": "assumption",
+            "conditions": "每个数域嵌入 σ:K→ℂ 下的张量 σ(T)",
+            "conclusion": "具有界 w+1 的多项式证书，要求对全部复赋值有效",
+            "source": "L5931–5947 (i)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "distinguished",
+            "title": "特殊嵌入",
+            "kind": "assumption",
+            "conditions": "一个特殊嵌入 ι；取第一种情形",
+            "conclusion": "‖ι(T)−X‖F≤2^(−P^(1/5))",
+            "source": "L5931–5947 (ii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "others",
+            "title": "其他地方同时改善",
+            "kind": "assumption",
+            "conditions": "排除特殊地方的总权重 ρ>0 的阿基米德地方；ρQ≥H/g⁴，Q≤2^poly",
+            "conclusion": "达到 Q 比特近似，并且近似项有界 w−g 的证书",
+            "source": "L5931–5947 (iii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "bound",
+            "title": "模障碍引理",
+            "kind": "lemma",
+            "conditions": "前面双误差估计及引理的增长、精度条件",
+            "conclusion": "排除满足全部界的一族分解",
+            "source": "L5720–5826",
+            "object": "ATG-09",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "trace",
+            "title": "两个嵌入的小例",
+            "kind": "example",
+            "conditions": "K=ℚ(√2)",
+            "conclusion": "迹 2a 帮助理解整数约束，并不验证增长和精度假设。",
+            "source": "教学例，不是原文论证",
+            "object": "b4s3-metric",
+            "quantifier": "一个二次数域的教学例",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "transfer",
+            "title": "定理 16.4 · 阿基米德转移",
+            "kind": "theorem",
+            "conditions": "假定这样的序列存在，经张量幂、迹乘子和截断构造被排除的分解。",
+            "conclusion": "不存在同时满足条件的序列。另有同余目标版本，见原文。",
+            "source": "L5931–6072",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          }
+        ],
+        "edges": [
+          {
+            "from": "target",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "certificate",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "distinguished",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "others",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "bound",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "trace",
+            "to": "transfer",
+            "kind": "example"
+          }
+        ],
+        "removed": [],
+        "focus": "transfer",
+        "collapsed": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "b4s1-e-growth-budget-error-budget",
+      "from": "b4s1-growth.budget",
+      "to": "b4s1-error.budget",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b4s1-e-error-experiment-proof-experiment",
+      "from": "b4s1-error.experiment",
+      "to": "b4s1-proof.experiment",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b4s2-e-error-experiment-proof-experiment",
+      "from": "b4s2-error.experiment",
+      "to": "b4s2-proof.experiment",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "version": 1,
+    "key": "ATG-B4",
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "step": 0,
+    "hints": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

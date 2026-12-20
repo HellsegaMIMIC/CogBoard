@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-LAB-T7",
+  "title": "T7 · 渐近比较实验室",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "T7     /     增大 n 时，对数开销能否被摊薄？"
+    },
+    {
+      "id": "lab",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "渐近比较",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "n": 16,
+        "start": 1,
+        "end": 1024,
+        "m": "n^2",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n",
+        "cost": 1.5,
+        "scale": "linear",
+        "view": "per"
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "换题 · 算法增长",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "n": 128,
+        "start": 1,
+        "end": 1024,
+        "m": "3^n",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n",
+        "cost": 1.5,
+        "scale": "log",
+        "view": "per"
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在研习栏",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "左：最小实例      右：算法增长     ·     两者独立，可任意修改。"
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "LAB-T7",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

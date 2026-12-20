@@ -1,0 +1,55 @@
+/* One world transform. The shield intercepts interaction, never data. */
+#ink-layer{overflow:visible;position:absolute;top:0;left:0;z-index:2;pointer-events:none}
+#ink-shield{position:absolute;inset:0;z-index:6;touch-action:none;cursor:crosshair;user-select:none}
+#ink-shield[data-mode=attach]{cursor:copy}
+#ink-shield[data-mode=eraser]{cursor:cell}
+#ink-cursor{position:absolute;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;border:1.25px solid #274e75;background:#ffffff90;pointer-events:none}
+#ink-box{position:absolute;cursor:move;outline:1.4px dashed var(--blue);background:#537cf00a;min-width:6px;min-height:6px}
+#ink-box[data-locked]{cursor:not-allowed;outline-color:#836539}
+#ink-scale{position:absolute;right:0;bottom:0;transform:translate(50%,50%);width:13px;height:13px;background:white;border:2px solid var(--blue);border-radius:2px;cursor:nwse-resize}
+#ink-scale:after{content:"";position:absolute;inset:-6px}
+#ink-box[data-locked] #ink-scale{display:none}
+#ink-shield[data-mode=attach] #ink-box{pointer-events:none}
+#ink-pen{color:#153c70;font-weight:650;border:1px solid #c7d5ea;background:#f5f9ff}
+#ink-pen[aria-pressed=true],#ink-controls button[aria-pressed=true]:not([data-ink-color],[data-ink-width]){background:#183d78;color:#fff}
+#ink-tray{flex:none;border-top:1px solid #dbe3f0;background:#fcfdff;z-index:4;box-shadow:0 -2px 8px #16356508}
+.ink-bar{display:flex;align-items:center;gap:3px;padding:4px 8px;min-height:39px;overflow-x:auto;scrollbar-width:thin;justify-content:safe center}
+.ink-bar button{font-size:12px;flex:none;padding:6px 8px;min-height:30px}
+.ink-bar .lucide{width:15px;height:15px}
+#ink-controls [role=group]{display:flex;align-items:center;gap:2px;flex:none}
+#ink-controls button[data-ink-color],#ink-controls button[data-ink-width]{width:27px;min-height:26px;height:27px;padding:0;position:relative}
+#ink-controls button[data-ink-color] span{border-radius:50%;width:17px;height:17px;box-shadow:inset 0 0 0 1px #0002}
+#ink-controls button[data-ink-width] span{width:16px;display:block;background-color:#253d61;border-radius:4px}
+#ink-controls button[aria-pressed=true]:is([data-ink-width],[data-ink-color]){outline:1px solid #829ec9;outline-offset:-1px;background:#e8f0ff}
+#ink-selection{background:#edf3ff;border-bottom:1px solid #d4e1f8}
+#ink-selection #ink-count{color:#193e80;font-weight:600;white-space:nowrap;font-size:12px;padding:0 5px;flex:none}
+#ink-selection button{background:white;border:1px solid #dae4f4;min-height:29px}
+#ink-selection #ink-transcribe{background:#204ea7;color:#fff;border-color:#204ea7}
+#ink-selection #ink-share{color:#334cb0}
+#ink-selection button:hover{filter:brightness(.97)}
+.ink-source{margin:10px 11px;padding:10px 11px;border-left:3px solid var(--teal);background:#effaf6;color:#165949;font-size:12px;overflow-wrap:anywhere}
+.ink-source button{background:white;border:1px solid #cce1db;margin-top:6px;padding:5px 9px;color:inherit}
+.ink-source[data-warn]{background:#fff6e0;color:#755316;border-color:#b27d25}
+.node.ink-target{box-shadow:0 0 0 calc(var(--iz)*5px) #00847a40;outline:calc(2px*var(--iz)) solid #00847a}
+#ink-strokes [data-selected]{filter:drop-shadow(0 0 calc(1.5px * var(--iz)) #5998ff)}
+#ink-shield[data-mode=pan]{cursor:grab}
+#ink-layer [data-staged]{opacity:.12}
+#board[data-tool=ink] .port,#board[data-tool=ink] .resize{visibility:hidden}
+#ink-help-dialog{width:min(420px,92vw)}
+#ink-help-dialog>div{margin:12px 14px}
+#ink-help-dialog p{white-space:pre-line;overflow-wrap:anywhere;margin:4px 0}
+#ink-help-dialog hr{margin:10px 0;border:0;border-top:1px solid var(--line)}
+@media(max-width:1300px){.ink-bar button{padding-inline:6px}.ink-bar .sep{margin:0 2px}}
+@media(max-width:900px),(max-height:540px){
+ .ink-bar{gap:2px;padding:3px 5px;min-height:34px}
+ .ink-bar button{font-size:11px;padding:4px 6px;gap:4px}
+ #header{min-height:44px;padding:4px;gap:2px}
+ #header button{font-size:11px;padding:4px}
+ #header #title{width:105px}#header .lucide{width:14px;height:14px}
+ #viewbar{height:34px}#viewbar #tip{display:none}
+ #tools{height:56px;padding:3px}
+ #tools .tool-group{grid-template-rows:43px}#tools .tool-group>span{display:none}
+}
+@media(max-width:745px){#ink-controls button .lucide{display:none}#header #title{width:76px}#header #import .lucide,#header #export .lucide,#header #aiToggle .lucide,#header #png .lucide{display:none}#ink-controls button[data-ink-color],#ink-controls button[data-ink-width]{width:24px}}
+#ink-summary{flex:none;background:#f1f6ff;color:#19417d;font-weight:600;font-size:12px;letter-spacing:.02em;text-align:left;justify-content:flex-start;border-radius:8px;margin:7px 10px 10px;padding:11px 12px}
+#ink-summary:hover{background:#e7efff}

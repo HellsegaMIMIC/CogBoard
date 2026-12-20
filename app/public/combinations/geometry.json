@@ -1,0 +1,313 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-geometry",
+  "title": "点集 → 凸包测量与分组成本",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "source",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "点集",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "points",
+        "points": [
+          {
+            "id": "a",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "b",
+            "x": 2,
+            "y": 0
+          },
+          {
+            "id": "c",
+            "x": 2,
+            "y": 1
+          },
+          {
+            "id": "d",
+            "x": 0,
+            "y": 1
+          }
+        ],
+        "groups": [],
+        "extra": []
+      }
+    },
+    {
+      "id": "measure",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "全点集边界",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "P1",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "groups": [],
+        "extra": []
+      }
+    },
+    {
+      "id": "subsetA",
+      "type": "atg",
+      "x": 530,
+      "y": 440,
+      "w": 430,
+      "h": 392,
+      "name": "A 组几何",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "P1",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "groups": [],
+        "extra": [],
+        "selection": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ]
+      }
+    },
+    {
+      "id": "subsetB",
+      "type": "atg",
+      "x": 530,
+      "y": 880,
+      "w": 430,
+      "h": 392,
+      "name": "B 组几何",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "P1",
+            "x": 0,
+            "y": 0
+          }
+        ],
+        "groups": [],
+        "extra": [],
+        "selection": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    {
+      "id": "nA",
+      "type": "scalar",
+      "x": 530,
+      "y": 1320,
+      "w": 238,
+      "h": 152,
+      "name": "A 组档数",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "da",
+      "source": "4",
+      "precision": "approx"
+    },
+    {
+      "id": "nB",
+      "type": "scalar",
+      "x": 810,
+      "y": 1320,
+      "w": 238,
+      "h": 152,
+      "name": "B 组档数",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "db",
+      "source": "2",
+      "precision": "approx"
+    },
+    {
+      "id": "costA",
+      "type": "scalar",
+      "x": 1090,
+      "y": 460,
+      "w": 238,
+      "h": 152,
+      "name": "A 组成本",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "wa",
+      "source": "ha*ln(da)/ln(2)",
+      "refs": {
+        "ha": null,
+        "da": null
+      },
+      "precision": "approx"
+    },
+    {
+      "id": "costB",
+      "type": "scalar",
+      "x": 1090,
+      "y": 900,
+      "w": 238,
+      "h": 152,
+      "name": "B 组成本",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "wb",
+      "source": "hb*ln(db)/ln(2)",
+      "refs": {
+        "hb": null,
+        "db": null
+      },
+      "precision": "approx"
+    },
+    {
+      "id": "total",
+      "type": "scalar",
+      "x": 1450,
+      "y": 680,
+      "w": 238,
+      "h": 152,
+      "name": "合计",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "sumCost",
+      "source": "wa+wb",
+      "refs": {
+        "wa": null,
+        "wb": null
+      },
+      "precision": "approx"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "source.points",
+      "to": "measure.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2",
+      "from": "source.points",
+      "to": "subsetA.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-3",
+      "from": "source.points",
+      "to": "subsetB.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-4",
+      "from": "subsetA.delta",
+      "to": "costA.ha",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-5",
+      "from": "subsetB.delta",
+      "to": "costB.hb",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-6",
+      "from": "nA.value",
+      "to": "costA.da",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-7",
+      "from": "nB.value",
+      "to": "costB.db",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-8",
+      "from": "costA.value",
+      "to": "total.wa",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-9",
+      "from": "costB.value",
+      "to": "total.wb",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

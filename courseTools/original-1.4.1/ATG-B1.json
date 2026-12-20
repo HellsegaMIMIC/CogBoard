@@ -1,0 +1,667 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-B1",
+  "title": "第 1 板 · 一只开关，几种读数？",
+  "revision": 0,
+  "viewport": {
+    "x": 36,
+    "y": 193,
+    "zoom": 0.8
+  },
+  "nodes": [
+    {
+      "id": "b1s1-heading",
+      "type": "rect",
+      "x": 0,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 谁在替谁选档？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dceafa",
+      "text": "为什么同一行 010，拆开中间的表头后就能出现？"
+    },
+    {
+      "id": "b1s1-idea",
+      "type": "text",
+      "x": 0,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "三只表头先读同一只开关 a。只把中间的 w 改接另一只开关 b，两端仍共用 a。"
+    },
+    {
+      "id": "b1s1-formula",
+      "type": "formula",
+      "x": 650,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "(x,w,y)=(a,a,a)\\quad\\longrightarrow\\quad(a,b,a)"
+    },
+    {
+      "id": "b1s1-experiment",
+      "type": "rect",
+      "x": 0,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　先点 010 找到冲突，再只拆 w。让 010 保持选中，去右边找它。"
+    },
+    {
+      "id": "b1s1-scratch",
+      "type": "rect",
+      "x": 703,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b1s1-sw",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b1s1-table",
+      "type": "atg",
+      "x": 443,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b1s1-plot",
+      "type": "atg",
+      "x": 886,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "凸包与成本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ],
+        "groups": [
+          {
+            "id": "a",
+            "ports": [
+              "x",
+              "w",
+              "y"
+            ],
+            "d": 2
+          }
+        ],
+        "extra": []
+      }
+    },
+    {
+      "id": "b1s2-heading",
+      "type": "rect",
+      "x": 1387,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 把同一行放进表里",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dceafa",
+      "text": "第 1 板　 /　 02　　把同一行放进表里"
+    },
+    {
+      "id": "b1s2-idea",
+      "type": "text",
+      "x": 1387,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "这张表仍读左边那组开关。固定 x 为 0，把 w 排成行、y 排成列。读数 010 就在行 1、列 0。"
+    },
+    {
+      "id": "b1s2-formula",
+      "type": "formula",
+      "x": 2037,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "T[0,1,0]=T[0,:,:]_{1,0}\\qquad(\\text{index from }0)"
+    },
+    {
+      "id": "b1s2-experiment",
+      "type": "rect",
+      "x": 1387,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　回左边重新共享，再看同一格变回什么。释放 x 看全表：哪一步只换了看法？"
+    },
+    {
+      "id": "b1s2-scratch",
+      "type": "rect",
+      "x": 2090,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b1s2-table",
+      "type": "atg",
+      "x": 1387,
+      "y": 0,
+      "w": 625,
+      "h": 410,
+      "name": "切片 · 固定第一轴",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {
+          "x": 0
+        },
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b1s2-full",
+      "type": "atg",
+      "x": 2059,
+      "y": 0,
+      "w": 625,
+      "h": 410,
+      "name": "完整展开 · 不丢格子",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [
+          "x"
+        ],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b1s3-heading",
+      "type": "rect",
+      "x": 2774,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 两只开关，一定要相乘？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dceafa",
+      "text": "第 1 板　 /　 03　　两只开关，一定要相乘？"
+    },
+    {
+      "id": "b1s3-idea",
+      "type": "text",
+      "x": 2774,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "独立对照：现在有二档和三档各一只。两只都要读，记有序对；每次只开一只，先记来自哪一只。"
+    },
+    {
+      "id": "b1s3-formula",
+      "type": "formula",
+      "x": 3424,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "I_2\\otimes I_3:~2\\times3=6\\qquad I_2\\oplus I_3:~2+3=5"
+    },
+    {
+      "id": "b1s3-experiment",
+      "type": "rect",
+      "x": 2774,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "右侧先写预测　/　切换积与直和，找出直和里“行选甲、列选乙”的格。为什么不能把它填成 1？"
+    },
+    {
+      "id": "b1s3-scratch",
+      "type": "rect",
+      "x": 3477,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff5d4",
+      "text": ""
+    },
+    {
+      "id": "b1s3-A",
+      "type": "matrix",
+      "x": 2827,
+      "y": 0,
+      "w": 305,
+      "h": 199,
+      "name": "红 · A",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "b1s3-B",
+      "type": "matrix",
+      "x": 2827,
+      "y": 211,
+      "w": 305,
+      "h": 199,
+      "name": "蓝 · B",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "b1s3-combine",
+      "type": "atg",
+      "x": 3164,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "product",
+        "pairs": [],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "b1s3-table",
+      "type": "atg",
+      "x": 3607,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "b1s1-e-sw-tensor-table-tensor",
+      "from": "b1s1-sw.tensor",
+      "to": "b1s1-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s1-e-sw-groups-plot-groups",
+      "from": "b1s1-sw.groups",
+      "to": "b1s1-plot.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s2-e-original-full",
+      "from": "b1s2-table.tensor",
+      "to": "b1s2-full.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s3-e-A-value-combine-left",
+      "from": "b1s3-A.value",
+      "to": "b1s3-combine.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s3-e-B-value-combine-right",
+      "from": "b1s3-B.value",
+      "to": "b1s3-combine.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s3-e-combine-tensor-table-tensor",
+      "from": "b1s3-combine.tensor",
+      "to": "b1s3-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b1s1-e-next-view",
+      "from": "b1s1-sw.tensor",
+      "to": "b1s2-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "version": 1,
+    "key": "ATG-B1",
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "step": 0,
+    "hints": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

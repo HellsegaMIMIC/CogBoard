@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-LAB-T2",
+  "title": "T2 · 索引约束实验室",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "T2     /     三路读数背后到底有几次独立选择？"
+    },
+    {
+      "id": "lab",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "换题 · 联锁信号",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "gate0",
+            "name": "甲",
+            "d": 2,
+            "group": "relay"
+          },
+          {
+            "id": "gate1",
+            "name": "乙",
+            "d": 2,
+            "group": "relay"
+          },
+          {
+            "id": "gate2",
+            "name": "丙",
+            "d": 2,
+            "group": "sensor"
+          }
+        ],
+        "focus": [
+          1,
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在研习栏",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "左：最小实例      右：联锁信号     ·     两者独立，可任意修改。"
+    },
+    {
+      "id": "teach-experiment",
+      "type": "text",
+      "name": "实验与迁移",
+      "text": "逐个解除共享，观察允许读数如何增加。\n\n联锁信号：两路同源、一路独立。预测 101 是否允许。仅供离线逻辑练习，不是安全联锁验证。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "甲、乙必须相同，101 禁止；110 允许。三个端口不代表三个自由选择。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "LAB-T2",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

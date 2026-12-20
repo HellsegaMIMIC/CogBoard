@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-05",
+  "title": "ATG 05 · 档位和位置，分开算账",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1297,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "05     /     三点之间的读数没变，只把一个点拉近，为什么成本会变？"
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 443,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plot",
+      "type": "atg",
+      "x": 886,
+      "y": 382,
+      "w": 411,
+      "h": 205,
+      "name": "共享组加权成本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ],
+        "groups": [
+          {
+            "id": "a",
+            "ports": [
+              "x",
+              "w",
+              "y"
+            ],
+            "d": 2
+          }
+        ],
+        "extra": [],
+        "mode": "cost"
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1297,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "plot-points",
+      "type": "atg",
+      "x": 886,
+      "y": 64,
+      "w": 411,
+      "h": 300,
+      "name": "点集与独立凸包测量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ]
+      }
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "把三个位置钉在一张辅助平面上。传同一份信息，点离得更远可能更贵。现在要分辨两种代价：覆盖了多大的几何范围，传了多少选择信息。别先按画面里有几条线报价。\n\n1　保持全共享，只改档数为 4，看表中尺寸、亮格数与价格。\n2　拖 y 到底边中点，或把其坐标设为 (0.5,0)。数一遍同一张表的亮格。\n3　撤销两步。缩放整张白板后重读边长；再将一只端口独立，查每个变量用了哪几个点。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "把一条共享规则搬到地图上。共享变量覆盖哪些点，决定一条几何“价格”；每个变量有几档，决定要按几份信息付费。这是论文中的权重，不是施工工程量。\n\nΔ(I) 取参与点凸包的半周长；d 是同一个变量的档数。若两个独立变量都出现在一个点，仍要分别把各组的 Δ(I)log₂d 相加。\n\n例如独立的四档变量只跨单位底边，它另收 1×2=2，即使整组点的凸包没变。加一个只在内部的参与点不会增加同一组的半周长。\n\n在全共享的表里，改变坐标不改任何等式。改变档数却扩大每一轴。故表格总格数、允许数和成本不能互相替代。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　每组先算覆盖了哪些点；独立变量只有一个点时怎么收费？\n2　共线时要把从头到尾往返的长度取一半。\n3　一组的价格是 Δ(I)×log₂d。拖点和改档数分别影响哪一个因子？\n\n变式：单位等边三角形，二档三点共享，再加仅跨底边的四档变量。总价多少？把顶点压平再算。",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "初始 2/8 亮，1.5×1=1.5。四档 4/64，1.5×2=3。压平后表不变，1×2=2。迁移在二档三点组另加 2，得到 3.5 和 3；不能把两组混成一个八档变量。\n\n参考：预印本第 2 页，TeX L107–205。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "log₂ d 读作“以 2 为底，d 的对数”，问 2 的多少次方是 d。log₂4=2；对正数，log₂(ab)=log₂a+log₂b。三档的 log₂3≈1.585 是权重，不是单次固定长度编码的位数。\n\n凸包像平面上一根收紧的橡皮筋围住所有点。Δ 读“德尔塔”，取其半周长。单点为 0；共线时沿线段往返，半周长为两端的距离。辅助平面的单位与实物线长无关。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sw-tensor-table-tensor",
+      "from": "sw.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-sw-groups-plot-groups",
+      "from": "sw.groups",
+      "to": "plot.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "via-plot-points",
+      "from": "plot-points.points",
+      "to": "plot.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-05",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

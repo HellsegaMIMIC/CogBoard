@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-cd348fb7-903a",
+  "title": "01C · 电路与候选矩阵对照",
+  "revision": 0,
+  "viewport": {
+    "x": 45,
+    "y": 40,
+    "zoom": 0.8
+  },
+  "nodes": [
+    {
+      "id": "head",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1220,
+      "h": 56,
+      "name": "01 C · 对照实验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dbe9ff",
+      "text": "01 C    /    B 的电压到达峰值时，候选矩阵也能预测出这个转折吗？"
+    },
+    {
+      "id": "sample",
+      "type": "rect",
+      "x": 0,
+      "y": 74,
+      "w": 402,
+      "h": 104,
+      "name": "①  在峰值两侧取样",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e7efff",
+      "text": "①  拖到 B 电压峰值附近\n在两侧等距取样，估算 B 对 τ 的斜率。\n橙箭头第二分量是否也接近零？"
+    },
+    {
+      "id": "challenge",
+      "type": "rect",
+      "x": 0,
+      "y": 190,
+      "w": 402,
+      "h": 104,
+      "name": "②  只改一个系数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d7f4ec",
+      "text": "②  只改一个系数\n双击矩阵，把第 2 行第 1 列从 1 改为 0.5。\n同一时刻，哪些量改变了？为什么？"
+    },
+    {
+      "id": "M",
+      "type": "matrix",
+      "x": 420,
+      "y": 74,
+      "w": 284,
+      "h": 220,
+      "name": "A · 候选矩阵",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "experiment",
+      "type": "rc",
+      "x": 0,
+      "y": 310,
+      "w": 704,
+      "h": 450,
+      "name": "固定电路 · 节点 A、B 的电压",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "initial": [
+        1,
+        0
+      ],
+      "time": 0,
+      "speed": 1,
+      "step": 0
+    },
+    {
+      "id": "legend",
+      "type": "rect",
+      "x": 834,
+      "y": 74,
+      "w": 386,
+      "h": 146,
+      "name": "读图 · 状态与预测",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0f3fb",
+      "text": "读图  /  τ = t/(RC)\n蓝 v 是此刻的电压对 (A, B)，单位 V。\n橙 Av 是候选矩阵对 dv/dτ 的预测，\n不是下一时刻的电压，也不能当成 V/s。"
+    },
+    {
+      "id": "plot",
+      "type": "vectorPlot",
+      "x": 834,
+      "y": 237,
+      "w": 386,
+      "h": 348,
+      "name": "电压与候选变化率",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "v": [
+        0,
+        0
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "note",
+      "type": "rect",
+      "x": 834,
+      "y": 602,
+      "w": 386,
+      "h": 158,
+      "name": "我的判断 · 双击记录",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff1cf",
+      "text": "我的判断  ·  双击记录\n我原先猜……，因为……\n取样时刻与证据：\n我会保留或修正……，下次检验……"
+    }
+  ],
+  "edges": [
+    {
+      "id": "mat",
+      "from": "M.value",
+      "to": "plot.matrix",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "vec",
+      "from": "experiment.value",
+      "to": "plot.vector",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

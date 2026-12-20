@@ -1,0 +1,5 @@
+\frac{x^2+1}{2}
+\int_0^1 x^2\,dx
+A=\begin{pmatrix}2&1\\1&2\end{pmatrix}
+\vec{v}_1+\lambda\vec{v}_2
+\frac{1}{

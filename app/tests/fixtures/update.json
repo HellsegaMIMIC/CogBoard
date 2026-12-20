@@ -1,0 +1,14 @@
+{
+  "docId": "demo",
+  "baseRevision": 1,
+  "requestId": "update-01",
+  "ops": [
+    {
+      "op": "setCell",
+      "id": "A",
+      "row": 0,
+      "col": 0,
+      "value": 3
+    }
+  ]
+}

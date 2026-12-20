@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-04",
+  "title": "ATG 04 · 一条连线吃掉了什么？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1191,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "04     /     把两个矩阵接起来后，中间的编号为什么不见了？"
+    },
+    {
+      "id": "A",
+      "type": "matrix",
+      "x": 0,
+      "y": 64,
+      "w": 305,
+      "h": 199,
+      "name": "A · 行 i，列 k",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "B",
+      "type": "matrix",
+      "x": 0,
+      "y": 275,
+      "w": 305,
+      "h": 199,
+      "name": "B · 行 l，列 j",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "network",
+      "type": "atg",
+      "x": 337,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "contract",
+        "pairs": [
+          [
+            1,
+            0
+          ]
+        ],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 780,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1191,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "两道工序交接物料，第一道送到哪条中转线，第二道就必须从那条线接。只看入口和出口时，所有中转路径的贡献都要计入。用一格的账本检查“连起来”到底做了几件事。\n\n1　在收缩结果点 (0,0)，按中间编号逐项记录乘积和部分和。\n2　断开第一个输入的列与第二个输入的行。跟踪原来相加的两项，现在它们各在哪里？\n3　恢复连线，再到复制表试一次：三个端口取相同档位时，哪些编号仍然是输出？",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "收缩把指定的两根腿使用同一个编号，并对这个编号求和。复制张量却可以保留几个能被外部读取的相等端口。白板上的数据箭头只说明输入来源，不能代替这一步数学约定。\n\nCᵢⱼ=Σₖ AᵢₖBₖⱼ 读“固定 i、j，对 k 求和”。A 的一行和 B 的一列做内积。这里只从 0 加到 1；两条腿的长度必须相等。\n\n断开后得到 AᵢₖBₗⱼ，四个编号都自由变化。即使只取 k=l，也还没把这些对角项加起来。\n\n三端复制表 Dᵢⱼₖ 在 i=j=k 时为 1。三端保持自由可供下一步连接。网络内部闭环可以是有限求和；白板 A 引用 B、B 再引用 A 却会让计算没有起点。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　先把两个矩阵的行列名写成 i,k 和 l,j。\n2　接线先要求 k=l，是否要把 k 留在输出，还要看有没有对它求和。\n3　对每个固定 i,j 画两条路，分别经过 k=0 和 k=1。\n\n变式：换 A 为 2×3、B 为 3×4。保留公共编号而不求和有几格？完成收缩后又有几格？",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "首格 1×0+2×1=2。收缩结果 [[2,1],[4,3]]，断开为 2×2×2×2。迁移：只要求公共编号相等有 2×3×4=24 格，求和后 8 格。三端复制的共享不自动消去外腿。\n\n参考：预印本第 1 页，TeX L107–175。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "内积就是同位置相乘再求和。把第一行 (1,2) 和第二列 (1,0) 对齐，得到 1×1+2×0=1。矩阵相乘的每个格都在问一次这样的问题。\n\n基是能唯一拼出每个向量的一组方向。二档用 e₀=(1,0)，e₁=(0,1)。读作“第零、第一基向量”。张量格 010 指 e₀⊗e₁⊗e₀ 的系数；不是二进制整数 2。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-A-value-network-left",
+      "from": "A.value",
+      "to": "network.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-B-value-network-right",
+      "from": "B.value",
+      "to": "network.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-04",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

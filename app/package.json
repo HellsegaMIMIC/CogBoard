@@ -1,0 +1,31 @@
+{
+  "name": "mathboard-local",
+  "version": "1.5.0-rc.2",
+  "description": "AI白板（CogBoard） · 单人本地工作区",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "node tests/v12-acceptance.mjs",
+    "test:bridge": "node tests/bridge.mjs",
+    "test:ui": "node tests/v12-ui-detail.mjs",
+    "test:atg": "node tests/atg-ui.mjs",
+    "test:chalk": "node tests/atg-chalk-ui.mjs",
+    "test:install": "node tests/v12-clean-service.mjs",
+    "test:review": "node tests/v121-review.mjs",
+    "test:upgrade": "node tests/v121-upgrade.mjs",
+    "test:torch": "node tests/torch-cold-v121.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "katex": "0.19.1",
+    "lucide": "0.468.0",
+    "mathjs": "15.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-tensor",
+  "title": "约束 → 张量切片与展开秩",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "constraint",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "p1",
+            "name": "p1",
+            "group": "g1",
+            "d": 2
+          }
+        ],
+        "focus": []
+      }
+    },
+    {
+      "id": "slice",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "切片",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "i",
+            "j"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "rank",
+      "type": "atg",
+      "x": 530,
+      "y": 440,
+      "w": 430,
+      "h": 392,
+      "name": "独立展开秩视图",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "i",
+            "j"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": true
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "constraint.tensor",
+      "to": "slice.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2",
+      "from": "constraint.tensor",
+      "to": "rank.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

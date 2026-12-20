@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-network",
+  "title": "张量网络与独立结果视图",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "net",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            0
+          ]
+        ],
+        "right": [
+          [
+            0
+          ]
+        ],
+        "op": "contract",
+        "pairs": [],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "独立表格",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "i",
+            "j"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "net.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

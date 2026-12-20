@@ -1,0 +1,337 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-bounds",
+  "title": "同一分解 → 两条独立下界",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "index",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "共享索引",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "d": 2,
+            "group": "g"
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "d": 2,
+            "group": "g"
+          }
+        ],
+        "focus": []
+      }
+    },
+    {
+      "id": "geometry",
+      "type": "atg",
+      "x": 0,
+      "y": 440,
+      "w": 430,
+      "h": 392,
+      "name": "共享点集与几何条件",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "cost",
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 1,
+            "y": 0
+          }
+        ],
+        "groups": [],
+        "extra": []
+      }
+    },
+    {
+      "id": "ordinary",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "分解及残差",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "mode": "residual",
+        "operation": "decomposition",
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "G": [
+          [
+            256,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            "1/4",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "source": "array",
+        "solve": "Z",
+        "b": 2,
+        "q": 8,
+        "threshold": null,
+        "elementChecks": "none"
+      }
+    },
+    {
+      "id": "plane",
+      "type": "atg",
+      "x": 1060,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "独立平面规则",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "mode": "theorem",
+        "operation": "difference",
+        "Y": [
+          [
+            0
+          ]
+        ],
+        "Z": [
+          [
+            0
+          ]
+        ],
+        "G": [
+          [
+            0
+          ]
+        ],
+        "L": [
+          [
+            0
+          ]
+        ],
+        "source": "linked",
+        "solve": "check",
+        "b": 2,
+        "q": 8,
+        "threshold": null,
+        "elementChecks": "none",
+        "rule": "plane"
+      }
+    },
+    {
+      "id": "rank",
+      "type": "atg",
+      "x": 1060,
+      "y": 440,
+      "w": 430,
+      "h": 392,
+      "name": "独立切分秩规则",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "mode": "theorem",
+        "operation": "difference",
+        "Y": [
+          [
+            0
+          ]
+        ],
+        "Z": [
+          [
+            0
+          ]
+        ],
+        "G": [
+          [
+            0
+          ]
+        ],
+        "L": [
+          [
+            0
+          ]
+        ],
+        "source": "linked",
+        "solve": "check",
+        "b": 2,
+        "q": 8,
+        "threshold": null,
+        "elementChecks": "none",
+        "rule": "rank",
+        "cutBasis": "ports",
+        "cut": [
+          "x"
+        ]
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "index.groups",
+      "to": "geometry.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2",
+      "from": "index.tensor",
+      "to": "ordinary.Y",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-3",
+      "from": "index.tensor",
+      "to": "plane.Y",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-4",
+      "from": "geometry.geometry",
+      "to": "plane.geometry",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-5",
+      "from": "ordinary.outZ",
+      "to": "plane.Z",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-6",
+      "from": "ordinary.outG",
+      "to": "plane.G",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-7",
+      "from": "ordinary.outL",
+      "to": "plane.L",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-8",
+      "from": "index.tensor",
+      "to": "rank.Y",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-9",
+      "from": "geometry.geometry",
+      "to": "rank.geometry",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-10",
+      "from": "ordinary.outZ",
+      "to": "rank.Z",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-11",
+      "from": "ordinary.outG",
+      "to": "rank.G",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-12",
+      "from": "ordinary.outL",
+      "to": "rank.L",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

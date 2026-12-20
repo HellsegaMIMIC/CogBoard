@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-metric",
+  "title": "同一数值 → 两种度量",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "scalar",
+      "type": "scalar",
+      "x": 0,
+      "y": 0,
+      "w": 238,
+      "h": 152,
+      "name": "数值来源",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "symbol": "qa",
+      "source": "27/2",
+      "precision": "approx"
+    },
+    {
+      "id": "first",
+      "type": "atg",
+      "x": 340,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "三进度量",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "0",
+        "b": "0",
+        "p": 3,
+        "q": 3,
+        "trace": false
+      }
+    },
+    {
+      "id": "second",
+      "type": "atg",
+      "x": 340,
+      "y": 440,
+      "w": 430,
+      "h": 392,
+      "name": "二进度量",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "0",
+        "b": "0",
+        "p": 2,
+        "q": 3,
+        "trace": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "scalar.value",
+      "to": "first.a",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2",
+      "from": "scalar.value",
+      "to": "second.a",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-06",
+  "title": "ATG 06 · 换标签，还是丢信息？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1297,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "06     /     把一个端口上的两个基向量交换，和把一个方向抹掉，表里留下的证据有什么不同？"
+    },
+    {
+      "id": "map",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "局部线性变换",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T5",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "axes": [
+          0
+        ],
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maps": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 443,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "proof",
+      "type": "atg",
+      "x": 886,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "change",
+            "kind": "assumption",
+            "title": "切分两侧分别线性变换",
+            "conditions": "方向与尺寸匹配",
+            "object": "map"
+          },
+          {
+            "id": "word",
+            "kind": "lemma",
+            "title": "展开矩阵变为 PAQᵀ",
+            "explain": "同一侧多个点的局部矩阵按顺序配对相乘。",
+            "object": "map"
+          },
+          {
+            "id": "rank",
+            "kind": "corollary",
+            "title": "在这个切分下秩不增加",
+            "explain": "组合列后再作线性映射，两步都不能增加列空间维数。",
+            "object": "table"
+          },
+          {
+            "id": "guess",
+            "kind": "conjecture",
+            "title": "全部切分秩决定几何谱值？",
+            "source": "预印本引言 L303–334",
+            "explain": "反例方向：Y 与 U 的切分秩相同，几何谱值可相差很大。",
+            "status": "待反驳 · 不是定理"
+          }
+        ],
+        "edges": [
+          {
+            "from": "change",
+            "to": "word",
+            "kind": "logic"
+          },
+          {
+            "from": "word",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "guess",
+            "kind": "read"
+          }
+        ],
+        "removed": [],
+        "focus": "rank",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1297,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-map-tensor-table-tensor",
+      "from": "map.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-06",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

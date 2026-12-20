@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-08",
+  "title": "ATG 08 · 离零近，按哪把尺？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "08     /     8 和 1/8，哪一个离零更近？"
+    },
+    {
+      "id": "metric",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "多重度量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "8",
+        "b": "1/8",
+        "p": 2,
+        "q": 3,
+        "trace": false
+      }
+    },
+    {
+      "id": "third",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "另一把尺 · p=3",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "8/3",
+        "b": "8",
+        "p": 3,
+        "q": 1,
+        "trace": false
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "ATG-08",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

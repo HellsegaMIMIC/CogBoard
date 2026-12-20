@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "docId": "v11-authored",
+  "title": "迁移对照 · 旧式行向量与绑定",
+  "revision": 0,
+  "viewport": {
+    "zoom": 0.77,
+    "x": 10,
+    "y": 16
+  },
+  "nodes": [
+    {
+      "id": "matrixA",
+      "type": "matrix",
+      "x": 40,
+      "y": 34,
+      "w": 270,
+      "h": 198,
+      "name": "矩阵",
+      "hidden": false,
+      "locked": true,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          2,
+          3
+        ],
+        [
+          4,
+          5,
+          6
+        ]
+      ]
+    },
+    {
+      "id": "u",
+      "type": "vector",
+      "x": 48,
+      "y": 292,
+      "w": 254,
+      "h": 195,
+      "name": "向量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "values": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "v",
+      "type": "vector",
+      "x": 48,
+      "y": 547,
+      "w": 254,
+      "h": 195,
+      "name": "向量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "values": [
+        -2,
+        7
+      ]
+    },
+    {
+      "id": "rowProduct",
+      "type": "calculation",
+      "x": 396,
+      "y": 208,
+      "w": 290,
+      "h": 210,
+      "name": "线性代数运算",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply"
+    },
+    {
+      "id": "inner",
+      "type": "calculation",
+      "x": 396,
+      "y": 529,
+      "w": 290,
+      "h": 210,
+      "name": "线性代数运算",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply"
+    },
+    {
+      "id": "log",
+      "type": "scalar",
+      "x": 823,
+      "y": 36,
+      "w": 238,
+      "h": 152,
+      "name": "数值与参数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "symbol": "decimal",
+      "source": "log(100)"
+    },
+    {
+      "id": "natural",
+      "type": "scalar",
+      "x": 823,
+      "y": 231,
+      "w": 238,
+      "h": 152,
+      "name": "数值与参数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "symbol": "natural",
+      "source": "ln(e)"
+    },
+    {
+      "id": "sum",
+      "type": "scalar",
+      "x": 823,
+      "y": 430,
+      "w": 238,
+      "h": 152,
+      "name": "数值与参数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "symbol": "total",
+      "source": "cost+natural"
+    },
+    {
+      "id": "formula",
+      "type": "formula",
+      "x": 823,
+      "y": 632,
+      "w": 270,
+      "h": 112,
+      "name": "公式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#192239",
+      "latex": "\\log_{10}(100)+\\ln e=3"
+    },
+    {
+      "id": "curve",
+      "type": "functionPlot",
+      "x": 1220,
+      "y": 106,
+      "w": 386,
+      "h": 320,
+      "name": "函数图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "expr": "f(x)=x+decimal",
+      "probe": 2
+    }
+  ],
+  "edges": [
+    {
+      "id": "link1",
+      "from": "u.value",
+      "to": "rowProduct.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "link2",
+      "from": "matrixA.value",
+      "to": "rowProduct.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "link3",
+      "from": "u.value",
+      "to": "inner.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "link4",
+      "from": "v.value",
+      "to": "inner.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "link5",
+      "from": "log.value",
+      "to": "sum.cost",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

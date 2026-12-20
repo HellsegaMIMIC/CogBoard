@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-02",
+  "title": "ATG 02 · 同一格的三种地址",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "02     /     固定一只表头和把三轴排成矩阵，哪一步会丢掉读数？"
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "把两张方表叠起来，第一张记录 x=0，第二张记录 x=1。每张表的行、列再分别读 w 和 y。这是一种记录三轴数据的办法。换一种排法，必须还能找回原来的地址。\n\n1　在 T1 固定 x=0，再换成 x=1。对照自己画的两页。\n2　取消固定，按 x｜wy 展开；依次跟踪 111 和 010，记下行列标签。\n3　交换轴顺序再还原。把共享档数改为 4，先用乘法算总格数，再核对非零数。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "切片像只看一本账里的某一天。展开是把日期、设备等地址拼成行列名，重新排版但保留全部记录。操作前先说清要固定哪一轴、谁做行。\n\nA[x,w,y] 读“张量 A 在 x、w、y 的格子”。A[1,1,1]=1 是一个数。A[1,:,:] 表示固定 x，其余两轴全取。\n\n用行标签 x 和列标签 wy 代替三位地址，每个地址恰好对应一个格子。分组后的列号是 2w+y。四档时改成 4w+y，不能仍按二进制读取。\n\n要找这个展开的秩，挑出彼此独立的列，并说明其他列为什么不再提供新方向。另一种切分可能给出不同的秩。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　固定一个轴时，这个轴只有一个允许的编号。\n2　把列按 00、01、10、11 排，不要把 10 当成十。\n3　行彼此独立吗？在不同列各有一个 1 的行，谁也不能由另一行倍乘得到。\n\n变式：设备、时刻、通道的尺寸是 2×3×4。固定时刻 2，剩几格？按设备｜时刻通道展开，地址 (1,2,3) 在第几行第几列？从 0 编号。",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "x=1 的切片只有右下为 1；x｜wy 展开为 [1,0,0,0] 和 [0,0,0,1] 两行，秩 2。111 在行 1、列 3。四档 64 格，亮 4。迁移：切片 8 格；行 1、列 2×4+3=11，对应原始读数，不是第 11 个样本。\n\n参考：预印本第 6 页，TeX L430–458。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "基是能唯一拼出每个向量的一组方向。二档用 e₀=(1,0)，e₁=(0,1)。读作“第零、第一基向量”。张量格 010 指 e₀⊗e₁⊗e₀ 的系数；不是二进制整数 2。\n\n矩阵秩是最多能保留多少个线性独立的列。例如两列 (1,0)、(2,0) 只给一个方向，秩 1。加入 (0,1) 后秩 2。展开秩属于指定的切分，不等于一般张量的秩。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sw-tensor-table-tensor",
+      "from": "sw.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-02",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

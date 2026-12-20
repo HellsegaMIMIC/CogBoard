@@ -1,0 +1,323 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-01",
+  "title": "ATG 01 · 三只表头，一只开关",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1297,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "01     /     接在同一只二档开关上，三端能同时读出 010 吗？"
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 443,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plot",
+      "type": "atg",
+      "x": 886,
+      "y": 382,
+      "w": 411,
+      "h": 205,
+      "name": "共享组加权成本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ],
+        "groups": [
+          {
+            "id": "a",
+            "ports": [
+              "x",
+              "w",
+              "y"
+            ],
+            "d": 2
+          }
+        ],
+        "extra": [],
+        "mode": "cost"
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1297,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "plot-points",
+      "type": "atg",
+      "x": 886,
+      "y": 64,
+      "w": 411,
+      "h": 300,
+      "name": "点集与独立凸包测量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ]
+      }
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "把 x、w、y 想成三个表头，统一从左到右记读数。读数 010 要求中间那只表与另外两只不同。先不要枚举八行，想一想：这三只表背后究竟有几只开关？\n\n1　在张量表点 010，回到约束卡核对同一坐标违反了哪两个读数。\n2　只解除 w，再追踪原来的 010。不要删除端口，也不要求和。\n3　把 w 并回原组，或撤销一次。现在解除末端 y，用同样方法核对自己的第二次预测。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "这里的表是一张“哪些读数允许出现”的清单。格子里的 1 表示允许，0 表示禁止。它没有记录接线长度，也没有在估计读数出现的概率。\n\n把共用开关写成一个变量 a。全共享时，(x,w,y)=(a,a,a)。给 a 选一次值，就决定了三个坐标。先固定 x，再问还有没有自由选择。\n\n解绑 w 后，改写成 (a,b,a)。约束 x=w 及 w=y 不再要求，x=y 仍保留。这也是为什么同一张八格表里，有的零会变成一，有的不会。\n\n删端是把坐标数量减少；求和是把一个轴上的数加起来。例如全共享表沿 w 求和得到一张二端表。解绑仍保留三轴，只是把一个开关变成两个。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　试着把 010 的三个数字写到 x、w、y 下。\n2　中间端独立后，x 与 y 仍不能各选各的。\n3　按 x 的两种档位各画一行，给每行配上 w 的所有档位。\n\n变式：换成三档，只让末端独立。预测还有几种读数，指出 021、112 能否出现。",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "二档全共享只有 000、111。解绑 w 后增添 010、101；解绑 y 则是 000、001、110、111。三档且 y 独立有 3×3=9 种，021 不符合 x=w，112 符合。若说有 27 种，追问：谁能把前两端调成不同值？\n\n参考：预印本第 1 页，TeX L107–196。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "端口是读数位置。两个端口读同一只开关，就算电线有两根，也只作一次选择。0 和 1 在这里是档位编号，不是电压值。\n\n基是能唯一拼出每个向量的一组方向。二档用 e₀=(1,0)，e₁=(0,1)。读作“第零、第一基向量”。张量格 010 指 e₀⊗e₁⊗e₀ 的系数；不是二进制整数 2。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sw-tensor-table-tensor",
+      "from": "sw.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-sw-groups-plot-groups",
+      "from": "sw.groups",
+      "to": "plot.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "via-plot-points",
+      "from": "plot-points.points",
+      "to": "plot.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-01",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

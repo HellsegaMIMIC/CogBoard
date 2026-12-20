@@ -1,0 +1,27 @@
+# Dependencies & virtual environments
+node_modules/
+app/node_modules/
+.venv/
+app/.venv/
+__pycache__/
+*.pyc
+
+# Local runtime, backups, and user profiles
+.runtime/
+app/.runtime/
+app/.backups/
+app/workspace-evidence/
+data/
+dist/
+
+# Test dumps & temporary evidence
+evidence*/
+*.log
+*.tmp
+result.json
+/*.png
+
+# Machine-local engineering & desktop sync scripts
+Deploy-Desktop.ps1
+AGENTS.md
+PROGRESS.md

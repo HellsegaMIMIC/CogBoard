@@ -1,0 +1,152 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-transform",
+  "title": "局部变换与结果视图",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "input",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "数据源",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "axis"
+          ],
+          "shape": [
+            2
+          ],
+          "values": [
+            3,
+            5
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "change",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "模式乘积",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T5",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "i"
+          ],
+          "shape": [
+            2
+          ],
+          "values": [
+            0,
+            0
+          ]
+        },
+        "axes": [
+          0
+        ],
+        "matrix": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "maps": [],
+        "focus": [],
+        "progress": 1,
+        "measureRank": false
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 1060,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "结果视图",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "i",
+            "j"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "input.tensor",
+      "to": "change.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2",
+      "from": "change.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

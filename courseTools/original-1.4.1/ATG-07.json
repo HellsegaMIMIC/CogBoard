@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-07",
+  "title": "ATG 07 · 多做几份，就能摊薄吗？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "07     /     方案数都在增长，为什么 n² 能摊薄，2ⁿ 却不能？"
+    },
+    {
+      "id": "growth",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "多项式 · 甲",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "n": 16,
+        "start": 1,
+        "end": 1024,
+        "m": "n^2",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n",
+        "cost": 1.5,
+        "scale": "linear",
+        "view": "per"
+      }
+    },
+    {
+      "id": "exponential",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "指数 · 乙",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "n": 16,
+        "start": 1,
+        "end": 1024,
+        "m": "2^n",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n",
+        "cost": 1.5,
+        "scale": "linear",
+        "view": "per"
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "ATG-07",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

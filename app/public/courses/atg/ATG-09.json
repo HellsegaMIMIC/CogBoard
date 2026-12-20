@@ -1,0 +1,211 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-09",
+  "title": "ATG 09 · 两种误差，两个关口",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "09     /     误差 256 看起来很大，为什么换成 255 反倒让估计失效？"
+    },
+    {
+      "id": "metric",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "给 G 首格供数 · 改 a",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "256",
+        "b": "255",
+        "p": 2,
+        "q": 8,
+        "trace": false
+      }
+    },
+    {
+      "id": "error",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "求 Z · 直接改 L",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": null,
+        "G": [
+          [
+            256,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            "1/4",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 2,
+        "q": 8,
+        "solve": "Z",
+        "source": "unit",
+        "cut": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "目标 Y 固定为单位线段上的 I₂。把它拆成近似 Z、整除误差 G 和范数误差 L。先把 G、L 放进账，再按剩下的数求 Z。每次只动一处，确认等式始终配平。\n\n1　让度量卡的 a=256 送进 G 首格。核对残差、2ᵇZ、整数倍和 t 四项，手算 Z 首格。\n2　只把 a 改成 255，点失败格。还原为 256；只把 L 左上改为 1/2。每次都重新求 Z。\n3　试把 a 换为很小的 1/256。它小在哪里？不能满足哪些整数条件？恢复初始值，解释负下界的含义。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "检查等式只保证账对了。检查整数格点、误差大小及目标来源，才知道能否调用定理。条件失败时，应指出哪条路不能走，不能把它写成定理的反例。\n\nε=‖L‖F/‖Y‖F 读“相对范数误差”；α=log₂(1+3ε) 衡量它的贡献。β=b/(b+q) 则衡量分母预算占比。用 2ᵇZ 逐格验整和 G∈2ᑫℤ 检查算术条件。\n\n目标为共享指标乘积，且条件全满足时，平面估计给 𝒫(Z)≥w(Y)−[t·diam(S)·log₂D+Δ(S)·log₂3]/(1−t)。diam 是最大点间距离；D 是总格数。\n\n这条不等式只给下限。若下限为负，它可能并不比已知的粗界更强。对一般数组，工具只核算分解及数值条件，不会凭“长得像”就认定是已知共享构造。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　D 要数全表，连零格也数。范数要把平方和开方。\n2　2ᵇZ 为整数与 G 是 2ᑫ 的整数倍属逐格条件。ε 却使用整个 L 的范数。\n3　先分别算 α 和 β，只有 t=α+β 严格小于 1 才能除以正的 1−t。\n\n变式：保持 Y=I₂、b=2、q=8，自己造另一个 G 和 L，使逐格条件全过、估计门槛不过。写出重算后的 Z。",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "基准 Z=diag(−1021/4,1)，ε=1/(4√2)，β=0.2，D=4，t≈0.814。255 不是 256 的整数倍，此时 Z₀₀=−1017/4。L₀₀=1/2 时 Z₀₀=−511/2，格点过、t>1。迁移可取 G=0，L=I₂/2，则 Z=I₂/2，ε=1/2，t=log₂(2.5)+0.2>1。\n\n参考：预印本第 2 页，TeX L234–277。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "F 范数：把所有格子的绝对值平方、相加、开方。单位矩阵 I₂ 只有两个非零格，所以 ‖I₂‖F=√2。相对误差除以目标的范数，目标为零时这个比值不定义。\n\nlog₂ d 读作“以 2 为底，d 的对数”，问 2 的多少次方是 d。log₂4=2；对正数，log₂(ab)=log₂a+log₂b。三档的 log₂3≈1.585 是权重，不是单次固定长度编码的位数。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-metric-metric-error-metric",
+      "from": "metric.metric",
+      "to": "error.metric",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-09",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

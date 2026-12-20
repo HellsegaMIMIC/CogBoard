@@ -1,0 +1,16 @@
+/* Expression tools share the regular selection, resize, ink and ports. */
+.node[data-type=atg] .node-title{cursor:move;gap:7px}
+.node[data-type=atg] .node-title b{font-size:11px;color:#315cec}
+.node[data-type=atg] .atg-body{height:calc(100% - 38px);cursor:auto;pointer-events:auto;overflow:hidden}
+.node[data-type=atg] .atg-scroll{height:100%;overflow:auto;overscroll-behavior:contain}
+.node[data-type=atg] .compute-port{z-index:4}
+.node[data-type=atg].selected .compute-port{opacity:1}
+.atg-outputs{margin:6px 0 12px}
+.atg-outputs small{display:block;line-height:1.6}
+#atgAdvanced{margin:8px 0;font-size:12px}
+#atgAdvanced summary{cursor:pointer;color:var(--blue);padding:5px 0}
+#atgConfig{min-height:180px;width:100%;font:12px/1.45 ui-monospace,monospace;resize:vertical;tab-size:2}
+#pop button[data-atg-course][aria-current=true]{background:#edf2ff;color:#2447c7}
+#pop [data-atg-create]{display:flex;gap:10px;align-items:center}
+#pop [data-atg-create] b{color:#315cec;font-size:12px}
+#pop [data-atg-create] small{font-size:11px}

@@ -1,0 +1,125 @@
+/* Tool cards are native MathBoard objects. Measurements are world pixels.
+   The board's camera supplies the only zoom. No global button/table overrides. */
+.node[data-type="atg"] .sheet{display:flex;flex-direction:column}
+.node[data-type="atg"] .node-title{height:37px;flex:none;padding:0 13px;gap:8px;letter-spacing:.01em;background:#fafbfd}
+.node[data-type="atg"] .node-title>b{color:#315cec;font:700 12px/1.4 ui-monospace,monospace}
+.node[data-type="atg"] .node-title>span{font-size:14px}
+.atg-body{position:relative;flex:auto;width:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+.atg-scroll{
+ --au-0:#2255be;--au-1:#007866;--au-2:#9b4e09;--au-3:#784cbe;--au-4:#aa2851;
+ --au-bg:#f2f6fd;--au-line:#dce4f0;--au-rule:#ccd8eb;--au-muted:#506484;
+ color:#142541;min-height:0;flex:auto;display:flex;flex-direction:column;gap:7px;
+ padding:10px 13px 12px;overflow:auto;scrollbar-color:#c5d3e7 transparent;scrollbar-width:thin;overscroll-behavior:contain;
+ font-size:13px;font-variant-numeric:tabular-nums;line-height:1.44;overflow-wrap:anywhere;
+}
+.atg-scroll>*{flex-shrink:0;min-width:0;max-width:100%}
+.atg-scroll p{margin:7px 0}
+.atg-scroll button,.atg-scroll input,.atg-scroll select,.atg-scroll textarea{
+ line-height:1.3;min-height:26px;border:1px solid var(--au-line);border-radius:6px;
+ background:#fff;padding:4px 7px;max-width:100%;color:#213957;letter-spacing:0;white-space:normal;
+}
+.atg-scroll button{font-size:12.5px;flex-shrink:1;min-width:0;font-weight:550}
+.atg-scroll button:hover:not(:disabled){border-color:#9ab0ed;color:#1540a5;background:#eef4ff}
+.atg-scroll button[aria-pressed="true"],.atg-scroll button.au-active{background:#e9f0ff;border-color:#b6caf7;color:#1945af}
+.atg-scroll button.au-primary{background:#2659cc;border-color:#2659cc;color:white}
+.atg-scroll button.au-link{color:#2553bd;background:#f1f6ff;border-color:#d1dffe;max-width:205px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.atg-scroll button.au-condition{color:#834008;border-color:#f1ccac;background:#fff8ef}
+.atg-scroll input,.atg-scroll select,.atg-scroll textarea{padding:3px 5px;font-size:13px;min-width:0}
+.atg-scroll select{max-width:178px;cursor:pointer}
+.atg-scroll input[type="number"]{padding-right:1px}
+.atg-scroll textarea{resize:vertical;width:100%;min-height:85px;font:12px/1.55 Consolas,ui-monospace,monospace;display:block;margin:5px 0}
+.atg-scroll :is(input,select,textarea):focus,.atg-scroll :focus-visible{outline:2px solid #2864db;outline-offset:1px}
+.atg-scroll .au-field{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;font-weight:500;color:#354d72;font-size:12px;cursor:default}
+.atg-scroll .au-note{font-size:12px;color:var(--au-muted);line-height:1.54}
+.atg-scroll .au-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
+.atg-scroll .au-push{margin-left:auto}
+.atg-scroll .au-band{padding:6px 9px;background:#edf8f6;border-left:3px solid #138774;color:#145045;border-radius:3px 6px 6px 3px;line-height:1.52;font-size:12.5px;user-select:text;cursor:text}
+.atg-scroll .au-band.au-warn{color:#783a09;background:#fff5e9;border-color:#d18741}
+.atg-scroll .au-band b{font-size:13px}
+.atg-scroll .au-band .au-note{display:block}
+.atg-scroll .au-meters{display:flex;align-items:stretch;gap:1px;border:1px solid var(--au-line);border-radius:7px;background:var(--au-line);overflow:hidden}
+.atg-scroll .au-metric{flex:1;display:flex;flex-direction:column;align-items:center;padding:4px;background:#f7f9fd;line-height:1.45;min-width:0}
+.atg-scroll .au-metric b{font-size:14px}
+.atg-scroll .au-metric small,.atg-scroll .au-foot{font-size:11.5px;color:var(--au-muted)}
+.atg-scroll .au-foot{text-align:right;user-select:text}
+.atg-scroll details{border-top:1px solid #e7edf7;padding-top:4px;color:#354e71;cursor:default}
+.atg-scroll details[open]{border-top-color:var(--au-rule)}
+.atg-scroll summary{font-size:12.5px;color:#2d548e;cursor:pointer;font-weight:550;padding:4px 2px}
+.atg-scroll details[open]>*+*{margin:6px 0}
+.atg-scroll details[open]>.au-note{display:block}
+.atg-scroll .au-over,.atg-scroll .au-output,.atg-scroll .au-tuples{overflow:auto;max-height:136px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#b9cbe4 transparent;cursor:default}
+.atg-scroll table{width:100%;border-spacing:0;border-collapse:separate;font-size:12.5px;line-height:1.35;text-align:center}
+.atg-scroll th,.atg-scroll td{padding:4px 6px;border-right:1px solid #e1e8f3;border-bottom:1px solid #e1e8f3;white-space:nowrap}
+.atg-scroll th{font-size:12px;font-weight:550;color:var(--au-muted);background:#f4f7fc}
+.atg-scroll th:first-child{border-left:1px solid #e1e8f3}
+.atg-scroll thead th{border-top:1px solid #e1e8f3;position:sticky;top:0;z-index:1}
+.atg-scroll thead th:first-child{border-radius:6px 0 0 0}
+.atg-scroll thead th:last-child{border-radius:0 6px 0 0}
+.atg-scroll tbody tr:last-child th{border-radius:0 0 0 6px}
+.atg-scroll tbody tr:last-child td:last-child{border-radius:0 0 6px 0}
+.atg-scroll .au-matrix th:first-child{position:sticky;left:0}
+.atg-scroll .au-matrix thead th:first-child{z-index:2}
+.atg-scroll .au-matrix td,.atg-scroll .au-check td,.atg-scroll .au-check th{padding:1px 2px}
+.atg-scroll table button{width:100%;border-color:transparent;border-radius:4px;padding:3px 5px;background:transparent;font-size:13px;white-space:nowrap;min-height:24px}
+.atg-scroll table button.au-nz,.atg-scroll .au-tuples button.au-nz,.atg-scroll .au-output button.au-nz{color:#086453;background:#d7f2eb;border-color:#a4dace;font-weight:700}
+.atg-scroll :is(.au-matrix,.au-tuples,.au-output) button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #3067df;background:#ecf1ff;color:#143e9e}
+.atg-scroll .au-matrix button{min-width:27px;font-size:15px}
+.atg-scroll .au-axis{display:flex;align-items:center;gap:2px;border-radius:7px;padding:2px;background:#eff3fa}
+.atg-scroll .au-axis button{min-height:24px;padding:3px 6px}
+.atg-scroll [data-drag-axis],.atg-scroll [data-drag-port]{cursor:grab;touch-action:none}
+.atg-scroll button.au-grabbing{cursor:grabbing;opacity:.75}
+.atg-scroll button.au-target{outline:3px solid #3977d3;outline-offset:2px}
+.atg-scroll .au-rack{display:flex;gap:8px;align-items:stretch;flex-wrap:wrap}
+.atg-scroll .au-lead{display:flex;flex:1;flex-direction:column;align-items:center;min-width:60px;font-size:12px;color:var(--wire);line-height:1.55}
+.atg-scroll .au-lead>span{border-top:2px solid var(--wire);margin:1px auto 4px;padding-top:2px;text-align:center;width:100%}
+.atg-scroll .au-lead button{border:1.5px solid var(--wire);color:var(--wire);min-width:60%;font-weight:700;font-size:15px}
+.atg-scroll .au-lead small{font-size:11.5px;color:var(--wire);text-align:center}
+.atg-scroll .au-tuples,.atg-scroll .au-output{display:flex;flex-wrap:wrap;gap:4px;max-height:85px}
+.atg-scroll .au-tuples button,.atg-scroll .au-output button{font:12px/1.35 Consolas,ui-monospace,monospace;letter-spacing:.03em;white-space:nowrap;padding:3px 6px;color:#5b6c85;min-height:25px}
+.atg-scroll .au-tuples button{min-width:41px}
+.atg-scroll .au-term{display:grid;grid-template-columns:1fr auto minmax(70px,auto);gap:10px;align-items:baseline;padding:4px 7px;border-bottom:1px solid #e1e8f3;font-size:12px}
+.atg-scroll .au-term span:last-child{color:#3058ae;text-align:right}
+.atg-scroll .au-hull{position:relative;border:1px solid var(--au-line);background:#f7faff;border-radius:8px}
+.atg-scroll .au-hull svg{display:block;width:100%;height:155px}
+.atg-scroll .au-hull circle{cursor:grab;touch-action:none}
+.atg-scroll .au-hull circle:hover,.atg-scroll .au-hull circle:focus-visible{stroke:#f0ae3f;stroke-width:3.5}
+.atg-scroll .au-price{position:absolute;right:7px;top:6px;background:#fff;padding:3px 7px;font-size:12px;color:#3e5576;border-radius:6px;pointer-events:none;box-shadow:0 1px 3px #283f6719}
+.atg-scroll .au-price strong{color:#075b50;font-size:16px}
+.atg-scroll .au-transform{display:grid;grid-template-columns:1fr 18px 1fr;align-items:center;gap:6px}
+.atg-scroll .au-transform>strong{text-align:center;color:#3363c7}
+.atg-scroll .au-mini{background:#f1f5fb;padding:5px 9px;border-radius:7px;display:grid;gap:2px;font-size:12px}
+.atg-scroll .au-mini:last-child{background:#e9f7f3}
+.atg-scroll .au-mini b{font-size:13px}
+.atg-scroll .au-mx-edit{display:grid;gap:3px;justify-items:center}
+.atg-scroll .au-mx-edit input{width:46px;text-align:center}
+.atg-scroll .au-numberline,.atg-scroll .au-chart{width:100%;display:block;cursor:crosshair}
+.atg-scroll .au-numberline{height:57px}
+.atg-scroll .au-numberline g{cursor:pointer}
+.atg-scroll .au-chart{height:108px;background:#f5f8fe;border-radius:6px;fill:#425473}
+.atg-scroll .au-lit td,.atg-scroll .au-lit th,.atg-scroll td.au-lit{background:#edf3ff;color:#19478c}
+.atg-scroll .au-check input{width:51px;padding:3px 1px;text-align:center;border-color:transparent;background:#f2f5fc}
+.atg-scroll .au-check+div:empty{display:none}
+.atg-scroll .au-fail,.atg-scroll button.au-fail[aria-pressed]{color:#952d1a;background:#fff0e6;border-color:#f5c39e}
+.atg-scroll .au-graph{padding:7px;border:1px solid #dce5f1;border-radius:7px;text-align:center;color:#536581;background:#f7f9fd;line-height:1.8;font-size:12px}
+.atg-scroll .au-graph .au-row{justify-content:center;gap:3px}
+.atg-scroll .au-graph button{padding:4px 6px;min-height:24px;font-size:12px}
+.atg-scroll .au-focus button{font-size:13px;font-weight:650}
+.atg-scroll .au-graph>.au-focus button:not(.au-fail){background:#204da6;color:white}
+#board:not([data-tool="select"]) .atg-scroll,#board.panning .atg-scroll{pointer-events:none}
+
+.atg-scroll .au-allowed{font:600 12px/1.5 Consolas,ui-monospace,monospace;white-space:pre-wrap;color:#086453}
+.atg-scroll .au-row:has(>.au-allowed){justify-content:space-between}
+.atg-scroll .au-tuples button.au-nz[aria-pressed=true]{color:#08493f;background:#d4f4e9}
+.atg-scroll .au-numberline g[aria-pressed=true] circle{stroke:#162e58;stroke-width:1.8}
+.atg-scroll .au-numberline g[aria-pressed=true] text{font-weight:700}
+.atg-scroll .au-network{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:center;gap:10px}
+.atg-scroll .au-wirebox{max-height:125px;border-radius:6px;background:var(--au-bg);overflow:auto;scrollbar-width:thin}
+.atg-scroll .au-wires{width:100%;display:block}
+.atg-scroll .au-wires [role=button]{cursor:pointer}
+.atg-scroll .au-wires g[aria-pressed=true] rect,.atg-scroll .au-wires g:hover rect{fill:#dae6ff}
+.atg-scroll .au-wires g[aria-pressed=true] circle{stroke:#2356c5;fill:#abc6ff}
+.atg-scroll .au-wires g:hover path:last-child{stroke-width:4}
+.atg-scroll .au-help{color:#2454a4;font-size:11.5px;align-self:start;padding:3px 0}
+.atg-scroll .au-layers{width:100%;height:137px;background:#f3f7fc;border-radius:6px;display:block}.atg-scroll .au-layers g{cursor:pointer}.atg-scroll .au-layers g:focus-visible circle,.atg-scroll .au-layers g:hover circle{stroke:#173e9c;stroke-width:2}.atg-scroll .au-draft-wire{fill:none;stroke:#2967ba;stroke-width:2;stroke-dasharray:4 3;pointer-events:none}.atg-scroll .au-wires .au-leg-target rect,.atg-scroll .au-wires .au-leg-target circle{fill:#cce2ff}
+.atg-scroll .au-basis{display:block;width:100%;height:126px;background:#f4f7fc}.atg-scroll input[type=range]{padding:0;accent-color:#315cec}
+.atg-scroll .au-proof-state .au-metric b{font-size:12px;text-align:center}.atg-scroll .au-proof-state[data-applicability=violated] .au-metric:nth-child(2){background:#fff0e6;color:#82341b}

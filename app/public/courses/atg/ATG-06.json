@@ -1,0 +1,301 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-06",
+  "title": "ATG 06 · 换标签，还是丢信息？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1297,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "06     /     把一个端口上的两个基向量交换，和把一个方向抹掉，表里留下的证据有什么不同？"
+    },
+    {
+      "id": "map",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "局部线性变换",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T5",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "axes": [
+          0
+        ],
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maps": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 443,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "proof",
+      "type": "atg",
+      "x": 886,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "change",
+            "kind": "assumption",
+            "title": "切分两侧分别线性变换",
+            "conditions": "方向与尺寸匹配",
+            "object": "map"
+          },
+          {
+            "id": "word",
+            "kind": "lemma",
+            "title": "展开矩阵变为 PAQᵀ",
+            "explain": "同一侧多个点的局部矩阵按顺序配对相乘。",
+            "object": "map"
+          },
+          {
+            "id": "rank",
+            "kind": "corollary",
+            "title": "在这个切分下秩不增加",
+            "explain": "组合列后再作线性映射，两步都不能增加列空间维数。",
+            "object": "table"
+          },
+          {
+            "id": "guess",
+            "kind": "conjecture",
+            "title": "全部切分秩决定几何谱值？",
+            "source": "预印本引言 L303–334",
+            "explain": "反例方向：Y 与 U 的切分秩相同，几何谱值可相差很大。",
+            "status": "待反驳 · 不是定理"
+          }
+        ],
+        "edges": [
+          {
+            "from": "change",
+            "to": "word",
+            "kind": "logic"
+          },
+          {
+            "from": "word",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "guess",
+            "kind": "read"
+          }
+        ],
+        "removed": [],
+        "focus": "rank",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1297,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "同一份读数可以用不同方向编码。测试变换是否损失信息，最直接的办法是问：只看输出还能恢复原来两个方向的区别吗？先把输入保留，再提出一个可能失败的候选矩阵。\n\n1　把第一轴接到交换矩阵，核对亮格、原表和第一种展开秩。\n2　保留输入不动，只改矩阵为 [[1,0],[0,0]]。比较新旧秩并尝试写出逆操作。\n3　把矩阵改回交换型。打开推理依赖图：能不能仅凭这个切分的秩算出平面成本？",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "局部映射只在指定位置重新组合已有的数。一个可逆换标能被反向还原；一个投影会把原本不同的向量压到一起。输出表不能再自动当作原来的共享结构报价。\n\n第一轴变换的规则是 Bᵤⱼₖ=Σᵢ Mᵤᵢ Aᵢⱼₖ。对每个固定的 (j,k)，把那一小列取出来，乘同一个 M。\n\n一个切分下，局部线性映射让展开矩阵变为 P A Qᵀ。右乘先组合列，左乘再统一作用于列空间，因此秩不会上升。可逆变换的逆映射给出反方向不等式。\n\n为什么还需要平面定理？预印本引言的 Y 与 U 在三个切分上秩都为 d，几何谱值却可相差越来越大。秩只看切分，不编码不同共享组的全部几何关系。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　矩阵的列给出每个旧基向量会被送往哪里，行是输出坐标。\n2　逐列看 M(1,0) 和 M(0,1)，再把另两轴原样抄回。\n3　在展开矩阵左边乘 M，列向量都经过同一个映射，张成空间的维数不会增加。\n\n变式：三通道测量先交换前两路，再只保留第一路。哪一步可逆？能从一路读数唯一恢复另两路吗？",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "交换后亮 100 和 011，展开秩为 2；投影后仅亮 000，秩为 1。交换可逆，投影不可逆。秩不增没有给出平面半周长公式，也没考虑许多项相加的代价。迁移中只留一路，改变被删两路不影响观测。\n\n参考：预印本第 3 页，TeX L303–334。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "基是能唯一拼出每个向量的一组方向。二档用 e₀=(1,0)，e₁=(0,1)。读作“第零、第一基向量”。张量格 010 指 e₀⊗e₁⊗e₀ 的系数；不是二进制整数 2。\n\n矩阵秩是最多能保留多少个线性独立的列。例如两列 (1,0)、(2,0) 只给一个方向，秩 1。加入 (0,1) 后秩 2。展开秩属于指定的切分，不等于一般张量的秩。\n\n内积就是同位置相乘再求和。把第一行 (1,2) 和第二列 (1,0) 对齐，得到 1×1+2×0=1。矩阵相乘的每个格都在问一次这样的问题。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-map-tensor-table-tensor",
+      "from": "map.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-06",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

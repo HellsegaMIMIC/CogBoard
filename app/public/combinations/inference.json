@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 2,
+  "docId": "combo-inference",
+  "title": "序列条件 → 独立推理图",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "growth",
+      "type": "atg",
+      "x": 0,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "解析条件源",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T7",
+      "atgVersion": 1,
+      "config": {
+        "mode": "budget",
+        "n": 16,
+        "start": 1,
+        "end": 20,
+        "scale": "linear",
+        "left": "0",
+        "right": "0",
+        "leftLabel": "A",
+        "rightLabel": "B",
+        "seriesView": "value",
+        "reference": null,
+        "check": null,
+        "m": "n^2",
+        "b": "1",
+        "q": "n",
+        "epsilon": "1/n"
+      }
+    },
+    {
+      "id": "graph",
+      "type": "atg",
+      "x": 530,
+      "y": 0,
+      "w": 430,
+      "h": 392,
+      "name": "条件与命题",
+      "hidden": false,
+      "locked": false,
+      "group": "parts",
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "condition",
+            "title": "项数增长条件",
+            "kind": "assumption",
+            "requires": [
+              {
+                "id": "terms",
+                "method": "analytic"
+              }
+            ]
+          },
+          {
+            "id": "claim",
+            "title": "仅当该条件成立时采用此分支",
+            "kind": "lemma"
+          }
+        ],
+        "edges": [
+          {
+            "from": "condition",
+            "to": "claim",
+            "kind": "logic"
+          }
+        ],
+        "removed": [],
+        "focus": "condition",
+        "collapsed": []
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-1",
+      "from": "growth.conditions",
+      "to": "graph.conditions",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

@@ -1,0 +1,4700 @@
+{
+  "version": 2,
+  "description": "CogBoard LTspice 权威案例目录与旧板读回描述。ltspiceSpec 是新入口的唯一参数登记；solver 与原 params 只用于旧解析对象，不作回退。",
+  "circuits": [
+    {
+      "id": "01",
+      "engine": "builtin",
+      "category": "基础与 IO",
+      "title": "01 上拉按键 RC",
+      "short": "上拉 RC",
+      "ltspice": "ltspice-01",
+      "summary": "3.3 V 上拉电阻与滤波电容充放电，对比按键闭合与松开的时间常数。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-01",
+        "version": "ltspice-native-v1",
+        "title": "01 上拉按键 RC · LTspice",
+        "description": "3.3 V 上拉电阻与滤波电容充放电，对比按键闭合与松开的时间常数。",
+        "channels": [
+          {
+            "id": "sense",
+            "label": "sense",
+            "unit": "V",
+            "spice": "v(sense)"
+          },
+          {
+            "id": "ref",
+            "label": "触点激励",
+            "unit": "V",
+            "spice": "v(ref)"
+          },
+          {
+            "id": "i_r1",
+            "label": "上拉电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_c1",
+            "label": "电容电流 I(C1)",
+            "unit": "A",
+            "spice": "I(C1)"
+          }
+        ],
+        "channelMap": {
+          "v(sense)": "sense",
+          "v(ref)": "ref",
+          "I(R1)": "i_r1",
+          "I(C1)": "i_c1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.0058
+        },
+        "params": {
+          "press": {
+            "type": "enum",
+            "label": "按键动作",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "释放边沿"
+              },
+              {
+                "value": 1,
+                "label": "按下边沿"
+              }
+            ],
+            "default": 0,
+            "unit": ""
+          },
+          "r": {
+            "type": "number",
+            "label": "电阻 R",
+            "min": 100,
+            "max": 1000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 4700,
+                "label": "4700 Ω"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Ω"
+              },
+              {
+                "value": 22000,
+                "label": "22000 Ω"
+              },
+              {
+                "value": 47000,
+                "label": "47000 Ω"
+              },
+              {
+                "value": 100000,
+                "label": "100000 Ω"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "电容 C",
+            "min": 1e-10,
+            "max": 0.0001,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 1e-9,
+                "label": "1e-09 F"
+              },
+              {
+                "value": 1e-8,
+                "label": "1e-08 F"
+              },
+              {
+                "value": 4.7e-8,
+                "label": "4.7e-08 F"
+              },
+              {
+                "value": 1e-7,
+                "label": "1e-07 F"
+              },
+              {
+                "value": 2.2e-7,
+                "label": "2.2e-07 F"
+              },
+              {
+                "value": 0.000001,
+                "label": "1e-06 F"
+              }
+            ]
+          }
+        },
+        "duration": 0.0058,
+        "sourceType": "asc",
+        "snapshotKey": "01",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "01",
+            "label": "已核基准",
+            "params": {
+              "press": 0,
+              "r": 10000,
+              "c": 1e-7
+            },
+            "url": "/circuit-results/01.json"
+          }
+        ],
+        "asset": "01.asc",
+        "defaultProbes": [
+          "sense",
+          "ref"
+        ],
+        "sourceHash": "cb23e16d508b2002de800e63b353a2a72a4d0752b7c5ebb0d5f9b6ccc85416f7",
+        "schematic": {
+          "url": "/circuit-results/01-schematic.svg",
+          "sourceHash": "cb23e16d508b2002de800e63b353a2a72a4d0752b7c5ebb0d5f9b6ccc85416f7"
+        }
+      }
+    },
+    {
+      "id": "02",
+      "engine": "builtin",
+      "category": "基础与 IO",
+      "title": "02 下拉按键 RC",
+      "short": "下拉 RC",
+      "ltspice": "ltspice-02",
+      "summary": "3.3 V 下拉支路与电容充放电，对比上拉/下拉边沿方向。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-02",
+        "version": "ltspice-native-v1",
+        "title": "02 下拉按键 RC · LTspice",
+        "description": "3.3 V 下拉支路与电容充放电，对比上拉/下拉边沿方向。",
+        "channels": [
+          {
+            "id": "sense",
+            "label": "sense",
+            "unit": "V",
+            "spice": "v(sense)"
+          },
+          {
+            "id": "ref",
+            "label": "触点激励",
+            "unit": "V",
+            "spice": "v(ref)"
+          },
+          {
+            "id": "i_r1",
+            "label": "下拉电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_c1",
+            "label": "电容电流 I(C1)",
+            "unit": "A",
+            "spice": "I(C1)"
+          }
+        ],
+        "channelMap": {
+          "v(sense)": "sense",
+          "v(ref)": "ref",
+          "I(R1)": "i_r1",
+          "I(C1)": "i_c1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.0058
+        },
+        "params": {
+          "press": {
+            "type": "enum",
+            "label": "按键动作",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "释放边沿"
+              },
+              {
+                "value": 1,
+                "label": "按下边沿"
+              }
+            ],
+            "default": 0,
+            "unit": ""
+          },
+          "r": {
+            "type": "number",
+            "label": "电阻 R",
+            "min": 100,
+            "max": 1000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 4700,
+                "label": "4700 Ω"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Ω"
+              },
+              {
+                "value": 22000,
+                "label": "22000 Ω"
+              },
+              {
+                "value": 47000,
+                "label": "47000 Ω"
+              },
+              {
+                "value": 100000,
+                "label": "100000 Ω"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "电容 C",
+            "min": 1e-10,
+            "max": 0.0001,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 1e-9,
+                "label": "1e-09 F"
+              },
+              {
+                "value": 1e-8,
+                "label": "1e-08 F"
+              },
+              {
+                "value": 4.7e-8,
+                "label": "4.7e-08 F"
+              },
+              {
+                "value": 1e-7,
+                "label": "1e-07 F"
+              },
+              {
+                "value": 2.2e-7,
+                "label": "2.2e-07 F"
+              },
+              {
+                "value": 0.000001,
+                "label": "1e-06 F"
+              }
+            ]
+          }
+        },
+        "duration": 0.0058,
+        "sourceType": "asc",
+        "snapshotKey": "02",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "02",
+            "label": "已核基准",
+            "params": {
+              "press": 0,
+              "r": 10000,
+              "c": 1e-7
+            },
+            "url": "/circuit-results/02.json"
+          }
+        ],
+        "asset": "02.asc",
+        "defaultProbes": [
+          "sense",
+          "ref"
+        ],
+        "sourceHash": "a376b49e462799050d31b932671ccdb162aa433606d17b151506afa030caf056",
+        "schematic": {
+          "url": "/circuit-results/02-schematic.svg",
+          "sourceHash": "a376b49e462799050d31b932671ccdb162aa433606d17b151506afa030caf056"
+        }
+      }
+    },
+    {
+      "id": "03",
+      "engine": "builtin",
+      "category": "基础与 IO",
+      "title": "03 按键抖动滤波",
+      "short": "按键去抖",
+      "ltspice": "ltspice-03",
+      "summary": "机械触点毫秒级回弹经 RC 积分滤波后的阈值整形。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-03",
+        "version": "ltspice-native-v1",
+        "title": "03 按键抖动滤波 · LTspice",
+        "description": "真实测点：控制激励、触点、RC 后电压与比较器输出。示例为固定规律的 4 ms 回弹，不代表实测触点。",
+        "channels": [
+          {
+            "id": "key",
+            "label": "开关激励",
+            "unit": "V",
+            "spice": "v(key)"
+          },
+          {
+            "id": "raw",
+            "label": "触点",
+            "unit": "V",
+            "spice": "v(raw)"
+          },
+          {
+            "id": "sense",
+            "label": "RC 后电压",
+            "unit": "V",
+            "spice": "v(sense)"
+          },
+          {
+            "id": "logic",
+            "label": "比较器输出",
+            "unit": "V",
+            "spice": "v(logic)"
+          },
+          {
+            "id": "i_r1",
+            "label": "滤波电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          }
+        ],
+        "channelMap": {
+          "v(key)": "key",
+          "v(raw)": "raw",
+          "v(sense)": "sense",
+          "v(logic)": "logic",
+          "I(R1)": "i_r1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.01
+        },
+        "params": {
+          "bounce": {
+            "type": "number",
+            "label": "回弹时长",
+            "min": 0.0005,
+            "max": 0.008,
+            "default": 0.004,
+            "unit": "s",
+            "choices": [
+              {
+                "value": 0.0005,
+                "label": "0.0005 s"
+              },
+              {
+                "value": 0.002,
+                "label": "0.002 s"
+              },
+              {
+                "value": 0.004,
+                "label": "0.004 s"
+              },
+              {
+                "value": 0.008,
+                "label": "0.008 s"
+              }
+            ]
+          },
+          "r": {
+            "type": "number",
+            "label": "电阻 R",
+            "min": 100,
+            "max": 1000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 4700,
+                "label": "4700 Ω"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Ω"
+              },
+              {
+                "value": 22000,
+                "label": "22000 Ω"
+              },
+              {
+                "value": 47000,
+                "label": "47000 Ω"
+              },
+              {
+                "value": 100000,
+                "label": "100000 Ω"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "电容 C",
+            "min": 1e-10,
+            "max": 0.0001,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 1e-9,
+                "label": "1e-09 F"
+              },
+              {
+                "value": 1e-8,
+                "label": "1e-08 F"
+              },
+              {
+                "value": 4.7e-8,
+                "label": "4.7e-08 F"
+              },
+              {
+                "value": 1e-7,
+                "label": "1e-07 F"
+              },
+              {
+                "value": 2.2e-7,
+                "label": "2.2e-07 F"
+              },
+              {
+                "value": 0.000001,
+                "label": "1e-06 F"
+              }
+            ]
+          }
+        },
+        "duration": 0.01,
+        "sourceType": "asc",
+        "snapshotKey": "03",
+        "measurements": {
+          "close1": {
+            "label": "第一次闭合末的滤波电压",
+            "unit": "V"
+          },
+          "open1": {
+            "label": "第一次释放末的滤波电压",
+            "unit": "V"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "03",
+            "label": "已核基准",
+            "params": {
+              "bounce": 0.004,
+              "r": 10000,
+              "c": 1e-7
+            },
+            "url": "/circuit-results/03.json"
+          }
+        ],
+        "asset": "03.asc",
+        "defaultProbes": [
+          "key",
+          "raw",
+          "sense",
+          "logic"
+        ],
+        "sourceHash": "0307a1fbfdf1b58499c2b10ed016dffdab2e1362ef5d8e0ed7cbc88239ed90bc",
+        "schematic": {
+          "url": "/circuit-results/03-schematic.svg",
+          "sourceHash": "0307a1fbfdf1b58499c2b10ed016dffdab2e1362ef5d8e0ed7cbc88239ed90bc"
+        }
+      }
+    },
+    {
+      "id": "04",
+      "engine": "builtin",
+      "category": "基础与 IO",
+      "title": "04 PC13 推挽与 LED",
+      "short": "推挽 LED",
+      "ltspice": "ltspice-04",
+      "summary": "STM32 GPIO 灌电流与拉电流两种接灯路径及限流电阻压降。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-04",
+        "version": "ltspice-native-v1",
+        "title": "04 PC13 推挽与 LED · LTspice",
+        "description": "固定推挽激励和两支路同时装载，510 Ω 为两电阻的默认值。“灌电/拉电”是原始测点选择，不是另造电路。压降不是 LED 压降，也不是电流。理想器件教学近似。",
+        "channels": [
+          {
+            "id": "pin",
+            "label": "PC13 引脚",
+            "unit": "V",
+            "spice": "v(pin)"
+          },
+          {
+            "id": "sd",
+            "label": "灌电支路电阻压降",
+            "unit": "V",
+            "spice": "v(sd)"
+          },
+          {
+            "id": "ld",
+            "label": "拉电支路电阻压降",
+            "unit": "V",
+            "spice": "v(ld)"
+          },
+          {
+            "id": "i_r7",
+            "label": "灌电电流 I(R7)",
+            "unit": "A",
+            "spice": "I(R7)"
+          },
+          {
+            "id": "i_rsource",
+            "label": "拉电电流 I(Rsource)",
+            "unit": "A",
+            "spice": "I(Rsource)"
+          }
+        ],
+        "channelMap": {
+          "v(pin)": "pin",
+          "v(sd)": "sd",
+          "v(ld)": "ld",
+          "I(R7)": "i_r7",
+          "I(Rsource)": "i_rsource"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "r": {
+            "type": "number",
+            "label": "两支路限流电阻",
+            "min": 330,
+            "max": 2200,
+            "default": 510,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 330,
+                "label": "330 Ω"
+              },
+              {
+                "value": 510,
+                "label": "510 Ω"
+              },
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 2200,
+                "label": "2200 Ω"
+              }
+            ]
+          }
+        },
+        "duration": 0.005,
+        "sourceType": "asc",
+        "snapshotKey": "04",
+        "measurements": {
+          "sink_drop": {
+            "label": "2 ms 灌电支路电阻压降",
+            "unit": "V"
+          },
+          "source_drop": {
+            "label": "0.5 ms 拉电支路电阻压降",
+            "unit": "V"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "04",
+            "label": "已核基准",
+            "params": {
+              "r": 510
+            },
+            "url": "/circuit-results/04.json"
+          }
+        ],
+        "asset": "04.asc",
+        "defaultProbes": [
+          "pin",
+          "sd",
+          "ld"
+        ],
+        "sourceHash": "34c7b60218349310b3020b019505491f845aab902819b17db169107f493685c6",
+        "schematic": {
+          "url": "/circuit-results/04-schematic.svg",
+          "sourceHash": "34c7b60218349310b3020b019505491f845aab902819b17db169107f493685c6"
+        }
+      }
+    },
+    {
+      "id": "05",
+      "engine": "builtin",
+      "category": "接口与总线",
+      "title": "05 开漏总线与上拉",
+      "short": "开漏总线",
+      "ltspice": "ltspice-05",
+      "summary": "双开漏器件线与逻辑，以及上拉电阻与寄生电容决定的上升沿。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-05",
+        "version": "ltspice-native-v1",
+        "title": "05 开漏总线与上拉 · LTspice",
+        "description": "固定示范先释放 A、再释放 B；手动保持时 A/B 各可独立设置。无上拉只显示模型采样与状态，不认为释放就是高电平。",
+        "channels": [
+          {
+            "id": "bus",
+            "label": "总线",
+            "unit": "V",
+            "spice": "v(bus)"
+          },
+          {
+            "id": "ga",
+            "label": "Q1 栅极",
+            "unit": "V",
+            "spice": "v(ga)"
+          },
+          {
+            "id": "gb",
+            "label": "Q2 栅极",
+            "unit": "V",
+            "spice": "v(gb)"
+          },
+          {
+            "id": "i_cbus",
+            "label": "总线电容电流 I(Cbus)",
+            "unit": "A",
+            "spice": "I(Cbus)"
+          }
+        ],
+        "channelMap": {
+          "v(bus)": "bus",
+          "v(ga)": "ga",
+          "v(gb)": "gb",
+          "I(Cbus)": "i_cbus"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.00001
+        },
+        "params": {
+          "mode": {
+            "type": "enum",
+            "label": "激励",
+            "values": [
+              "sequence",
+              "manual"
+            ],
+            "choices": [
+              {
+                "value": "sequence",
+                "label": "示范：先释放 A 再释放 B"
+              },
+              {
+                "value": "manual",
+                "label": "手动保持 A／B"
+              }
+            ],
+            "default": "sequence",
+            "unit": ""
+          },
+          "a": {
+            "type": "enum",
+            "label": "Q1",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "释放"
+              },
+              {
+                "value": 1,
+                "label": "拉低"
+              }
+            ],
+            "default": 0,
+            "unit": "",
+            "visibleIf": {
+              "mode": "manual"
+            }
+          },
+          "b": {
+            "type": "enum",
+            "label": "Q2",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "释放"
+              },
+              {
+                "value": 1,
+                "label": "拉低"
+              }
+            ],
+            "default": 0,
+            "unit": "",
+            "visibleIf": {
+              "mode": "manual"
+            }
+          },
+          "pull": {
+            "type": "enum",
+            "label": "上拉",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "断开"
+              },
+              {
+                "value": 1,
+                "label": "接入"
+              }
+            ],
+            "default": 1,
+            "unit": ""
+          },
+          "r": {
+            "type": "number",
+            "label": "上拉电阻",
+            "min": 470,
+            "max": 1000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 4700,
+                "label": "4700 Ω"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Ω"
+              },
+              {
+                "value": 22000,
+                "label": "22000 Ω"
+              },
+              {
+                "value": 47000,
+                "label": "47000 Ω"
+              },
+              {
+                "value": 100000,
+                "label": "100000 Ω"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "总线电容",
+            "min": 1e-11,
+            "max": 1e-8,
+            "default": 1e-10,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 5e-11,
+                "label": "5e-11 F"
+              },
+              {
+                "value": 1e-10,
+                "label": "1e-10 F"
+              },
+              {
+                "value": 4e-10,
+                "label": "4e-10 F"
+              },
+              {
+                "value": 1e-9,
+                "label": "1e-09 F"
+              }
+            ]
+          }
+        },
+        "duration": 0.00001,
+        "sourceType": "asc",
+        "snapshotKey": "05",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "05",
+            "label": "已核基准",
+            "params": {
+              "mode": "sequence",
+              "a": 0,
+              "b": 0,
+              "pull": 1,
+              "r": 10000,
+              "c": 1e-10
+            },
+            "url": "/circuit-results/05.json"
+          }
+        ],
+        "asset": "05.asc",
+        "defaultProbes": [
+          "bus",
+          "ga",
+          "gb"
+        ],
+        "sourceHash": "b43202a3cfbbd7b4a98b93d0e0fe49065aa413813ae17efcd87d073bff15a90e",
+        "schematic": {
+          "url": "/circuit-results/05-schematic.svg",
+          "sourceHash": "b43202a3cfbbd7b4a98b93d0e0fe49065aa413813ae17efcd87d073bff15a90e"
+        }
+      }
+    },
+    {
+      "id": "06",
+      "engine": "builtin",
+      "category": "滤波与信号",
+      "title": "06 RC 低通滤波",
+      "short": "RC 滤波",
+      "ltspice": "ltspice-06",
+      "summary": "方波、窄脉冲与正弦激励经过一阶 RC 低通后的衰减与相移。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-06",
+        "version": "ltspice-native-v1",
+        "title": "06 RC 低通滤波 · LTspice",
+        "description": "周期性激励，默认 200 Hz。与 06 原理图短/长单脉冲案例不同。",
+        "channels": [
+          {
+            "id": "in",
+            "label": "输入",
+            "unit": "V",
+            "spice": "v(in)"
+          },
+          {
+            "id": "out",
+            "label": "输出",
+            "unit": "V",
+            "spice": "v(out)"
+          },
+          {
+            "id": "i_r1",
+            "label": "电阻电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_c1",
+            "label": "电容电流 I(C1)",
+            "unit": "A",
+            "spice": "I(C1)"
+          }
+        ],
+        "channelMap": {
+          "v(in)": "in",
+          "v(out)": "out",
+          "I(R1)": "i_r1",
+          "I(C1)": "i_c1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.015
+        },
+        "params": {
+          "wave": {
+            "type": "enum",
+            "label": "激励",
+            "values": [
+              "square",
+              "pulse",
+              "sine"
+            ],
+            "choices": [
+              {
+                "value": "square",
+                "label": "50% 方波"
+              },
+              {
+                "value": "pulse",
+                "label": "15% 窄脉冲"
+              },
+              {
+                "value": "sine",
+                "label": "正弦"
+              }
+            ],
+            "default": "square",
+            "unit": ""
+          },
+          "f": {
+            "type": "number",
+            "label": "频率",
+            "min": 10,
+            "max": 50000,
+            "default": 200,
+            "unit": "Hz",
+            "choices": [
+              {
+                "value": 10,
+                "label": "10 Hz"
+              },
+              {
+                "value": 50,
+                "label": "50 Hz"
+              },
+              {
+                "value": 100,
+                "label": "100 Hz"
+              },
+              {
+                "value": 200,
+                "label": "200 Hz"
+              },
+              {
+                "value": 500,
+                "label": "500 Hz"
+              },
+              {
+                "value": 1000,
+                "label": "1000 Hz"
+              },
+              {
+                "value": 5000,
+                "label": "5000 Hz"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Hz"
+              }
+            ]
+          },
+          "r": {
+            "type": "number",
+            "label": "电阻 R",
+            "min": 100,
+            "max": 1000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1000,
+                "label": "1000 Ω"
+              },
+              {
+                "value": 4700,
+                "label": "4700 Ω"
+              },
+              {
+                "value": 10000,
+                "label": "10000 Ω"
+              },
+              {
+                "value": 22000,
+                "label": "22000 Ω"
+              },
+              {
+                "value": 47000,
+                "label": "47000 Ω"
+              },
+              {
+                "value": 100000,
+                "label": "100000 Ω"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "电容 C",
+            "min": 1e-10,
+            "max": 0.0001,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 1e-9,
+                "label": "1e-09 F"
+              },
+              {
+                "value": 1e-8,
+                "label": "1e-08 F"
+              },
+              {
+                "value": 4.7e-8,
+                "label": "4.7e-08 F"
+              },
+              {
+                "value": 1e-7,
+                "label": "1e-07 F"
+              },
+              {
+                "value": 2.2e-7,
+                "label": "2.2e-07 F"
+              },
+              {
+                "value": 0.000001,
+                "label": "1e-06 F"
+              }
+            ]
+          }
+        },
+        "duration": 0.015,
+        "sourceType": "asc",
+        "snapshotKey": "06",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "06",
+            "label": "已核基准",
+            "params": {
+              "wave": "square",
+              "f": 200,
+              "r": 10000,
+              "c": 1e-7
+            },
+            "url": "/circuit-results/06.json"
+          }
+        ],
+        "asset": "06.asc",
+        "defaultProbes": [
+          "in",
+          "out"
+        ],
+        "sourceHash": "b284716a593deda00fc17843ee07ea3349645ecacf7e8a868972cd8d72d4edf9",
+        "schematic": {
+          "url": "/circuit-results/06-schematic.svg",
+          "sourceHash": "b284716a593deda00fc17843ee07ea3349645ecacf7e8a868972cd8d72d4edf9"
+        }
+      }
+    },
+    {
+      "id": "07",
+      "engine": "builtin",
+      "category": "功率与驱动",
+      "title": "07 三极管开关",
+      "short": "BJT 开关",
+      "ltspice": "ltspice-07",
+      "summary": "NPN 从截止、放大到饱和区的基极驱动与集电极饱和压降。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-07",
+        "version": "ltspice-native-v1",
+        "title": "07 三极管开关 · LTspice",
+        "description": "有限基极电压与受限集电极电流行为模型，不是具体 BJT 器件数据表。驱动 0 V 是有效输入。",
+        "channels": [
+          {
+            "id": "in",
+            "label": "输入",
+            "unit": "V",
+            "spice": "v(in)"
+          },
+          {
+            "id": "c",
+            "label": "集电极 Vc",
+            "unit": "V",
+            "spice": "v(c)"
+          },
+          {
+            "id": "i_rb",
+            "label": "基极电流 I(RB)",
+            "unit": "A",
+            "spice": "I(RB)"
+          },
+          {
+            "id": "i_rc",
+            "label": "集电极电流 I(RC)",
+            "unit": "A",
+            "spice": "I(RC)"
+          }
+        ],
+        "channelMap": {
+          "v(in)": "in",
+          "v(c)": "c",
+          "I(RB)": "i_rb",
+          "I(RC)": "i_rc"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.004
+        },
+        "params": {
+          "vin": {
+            "type": "number",
+            "label": "驱动上限",
+            "min": 0,
+            "max": 5,
+            "default": 3.3,
+            "unit": "V",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 V"
+              },
+              {
+                "value": 0.5,
+                "label": "0.5 V"
+              },
+              {
+                "value": 0.8,
+                "label": "0.8 V"
+              },
+              {
+                "value": 1,
+                "label": "1 V"
+              },
+              {
+                "value": 1.5,
+                "label": "1.5 V"
+              },
+              {
+                "value": 2,
+                "label": "2 V"
+              },
+              {
+                "value": 2.5,
+                "label": "2.5 V"
+              },
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              }
+            ]
+          },
+          "rb": {
+            "type": "number",
+            "label": "基极电阻 RB",
+            "min": 1000,
+            "max": 1000000,
+            "default": 47000,
+            "unit": "Ω"
+          },
+          "rc": {
+            "type": "number",
+            "label": "集电极电阻 RC",
+            "min": 100,
+            "max": 100000,
+            "default": 1000,
+            "unit": "Ω"
+          },
+          "beta": {
+            "type": "number",
+            "label": "模型增益 β",
+            "min": 10,
+            "max": 500,
+            "default": 100,
+            "unit": ""
+          }
+        },
+        "duration": 0.004,
+        "sourceType": "asc",
+        "snapshotKey": "07",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "07",
+            "label": "已核基准",
+            "params": {
+              "vin": 3.3,
+              "rb": 47000,
+              "rc": 1000,
+              "beta": 100
+            },
+            "url": "/circuit-results/07.json"
+          }
+        ],
+        "asset": "07.asc",
+        "defaultProbes": [
+          "in",
+          "c"
+        ],
+        "sourceHash": "4058b079e9bc00501ad17e282d979a659c316d3f34d76934a5ca4160ac84f3f0",
+        "schematic": {
+          "url": "/circuit-results/07-schematic.svg",
+          "sourceHash": "4058b079e9bc00501ad17e282d979a659c316d3f34d76934a5ca4160ac84f3f0"
+        }
+      }
+    },
+    {
+      "id": "08",
+      "engine": "builtin",
+      "category": "功率与驱动",
+      "title": "08 MOS 栅极充放电",
+      "short": "MOS 驱动",
+      "ltspice": "ltspice-08",
+      "summary": "栅极电阻 RG 与等效栅容 CG 决定的开启阈值延迟与漏极切换。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-08",
+        "version": "ltspice-native-v1",
+        "title": "08 MOS 栅极充放电 · LTspice",
+        "description": "栅极电阻 RG 与等效栅容 CG 决定的开启阈值延迟与漏极切换。",
+        "channels": [
+          {
+            "id": "drv",
+            "label": "驱动",
+            "unit": "V",
+            "spice": "v(drv)"
+          },
+          {
+            "id": "g",
+            "label": "栅极 Vg",
+            "unit": "V",
+            "spice": "v(g)"
+          },
+          {
+            "id": "d",
+            "label": "漏极 Vd",
+            "unit": "V",
+            "spice": "v(d)"
+          },
+          {
+            "id": "i_rg",
+            "label": "栅极电流 I(RG)",
+            "unit": "A",
+            "spice": "I(RG)"
+          },
+          {
+            "id": "i_rl",
+            "label": "漏极负载电流 I(RL)",
+            "unit": "A",
+            "spice": "I(RL)"
+          }
+        ],
+        "channelMap": {
+          "v(drv)": "drv",
+          "v(g)": "g",
+          "v(d)": "d",
+          "I(RG)": "i_rg",
+          "I(RL)": "i_rl"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.000013000000000000003
+        },
+        "params": {
+          "r": {
+            "type": "number",
+            "label": "栅极电阻 RG",
+            "min": 10,
+            "max": 100000,
+            "default": 1000,
+            "unit": "Ω"
+          },
+          "c": {
+            "type": "number",
+            "label": "等效栅容 CG",
+            "min": 1e-11,
+            "max": 0.000001,
+            "default": 1e-9,
+            "unit": "F"
+          },
+          "vg": {
+            "type": "number",
+            "label": "驱动电压",
+            "min": 1,
+            "max": 12,
+            "default": 3.3,
+            "unit": "V"
+          }
+        },
+        "duration": 0.000013000000000000003,
+        "sourceType": "asc",
+        "snapshotKey": "08",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "08",
+            "label": "已核基准",
+            "params": {
+              "r": 1000,
+              "c": 1e-9,
+              "vg": 3.3
+            },
+            "url": "/circuit-results/08.json"
+          }
+        ],
+        "asset": "08.asc",
+        "defaultProbes": [
+          "drv",
+          "g",
+          "d"
+        ],
+        "sourceHash": "a4969cc4d046cb3a2a8af2fb95a35c83a76030774cff8bb295fb1d8b5efc464c",
+        "schematic": {
+          "url": "/circuit-results/08-schematic.svg",
+          "sourceHash": "a4969cc4d046cb3a2a8af2fb95a35c83a76030774cff8bb295fb1d8b5efc464c"
+        }
+      }
+    },
+    {
+      "id": "09",
+      "engine": "builtin",
+      "category": "隔离与抗扰",
+      "title": "09 光耦隔离传输",
+      "short": "光耦隔离",
+      "ltspice": "ltspice-09",
+      "summary": "双参考地隔离光耦的 CTR 电流传输比、限流与传播延迟。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-09",
+        "version": "ltspice-native-v1",
+        "title": "09 光耦隔离传输 · LTspice",
+        "description": "输入侧与输出侧的读数使用各自参考端。CTR 是倍率，不是百分数字段。",
+        "channels": [
+          {
+            "id": "inputa",
+            "label": "输入侧",
+            "unit": "V",
+            "spice": "v(inputa)"
+          },
+          {
+            "id": "out",
+            "label": "输出侧",
+            "unit": "V",
+            "spice": "v(out)"
+          },
+          {
+            "id": "i_rin",
+            "label": "发光管电流 I(Rin)",
+            "unit": "A",
+            "spice": "I(Rin)"
+          },
+          {
+            "id": "i_rl",
+            "label": "接收管电流 I(RL)",
+            "unit": "A",
+            "spice": "I(RL)"
+          }
+        ],
+        "channelMap": {
+          "v(inputa)": "inputa",
+          "v(out)": "out",
+          "I(Rin)": "i_rin",
+          "I(RL)": "i_rl"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.00018
+        },
+        "params": {
+          "r": {
+            "type": "number",
+            "label": "输入电阻",
+            "min": 100,
+            "max": 50000,
+            "default": 1000,
+            "unit": "Ω"
+          },
+          "ctr": {
+            "type": "number",
+            "label": "CTR（倍率）",
+            "min": 0.05,
+            "max": 5,
+            "default": 0.5,
+            "unit": ""
+          },
+          "rl": {
+            "type": "number",
+            "label": "输出电阻",
+            "min": 330,
+            "max": 100000,
+            "default": 4700,
+            "unit": "Ω"
+          },
+          "delay": {
+            "type": "number",
+            "label": "传播延时",
+            "min": 0.000001,
+            "max": 0.0001,
+            "default": 0.00001,
+            "unit": "s"
+          }
+        },
+        "duration": 0.00018,
+        "sourceType": "asc",
+        "snapshotKey": "09",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "09",
+            "label": "已核基准",
+            "params": {
+              "r": 1000,
+              "ctr": 0.5,
+              "rl": 4700,
+              "delay": 0.00001
+            },
+            "url": "/circuit-results/09.json"
+          }
+        ],
+        "asset": "09.asc",
+        "defaultProbes": [
+          "inputa",
+          "out"
+        ],
+        "sourceHash": "f676672da78436b41fcb6cef745635b670572f2d0d926a87c8074441c35eb6f5",
+        "schematic": {
+          "url": "/circuit-results/09-schematic.svg",
+          "sourceHash": "f676672da78436b41fcb6cef745635b670572f2d0d926a87c8074441c35eb6f5"
+        }
+      }
+    },
+    {
+      "id": "10",
+      "engine": "builtin",
+      "category": "隔离与抗扰",
+      "title": "10 迟滞比较器",
+      "short": "迟滞去噪",
+      "ltspice": "ltspice-10",
+      "summary": "带噪信号经过施密特双门限消除误翻转，对比单门限比较器。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-10",
+        "version": "ltspice-native-v1",
+        "title": "10 迟滞比较器 · LTspice",
+        "description": "带噪信号经过施密特双门限消除误翻转，对比单门限比较器。",
+        "channels": [
+          {
+            "id": "noisy",
+            "label": "带噪输入",
+            "unit": "V",
+            "spice": "v(noisy)"
+          },
+          {
+            "id": "hyst",
+            "label": "迟滞输出",
+            "unit": "V",
+            "spice": "v(hyst)"
+          }
+        ],
+        "channelMap": {
+          "v(noisy)": "noisy",
+          "v(hyst)": "hyst"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.01
+        },
+        "params": {
+          "noise": {
+            "type": "number",
+            "label": "噪声峰值设置",
+            "min": 0,
+            "max": 1,
+            "default": 0.18,
+            "unit": "V"
+          },
+          "lo": {
+            "type": "number",
+            "label": "下门限",
+            "min": 0.3,
+            "max": 2,
+            "default": 1.2,
+            "unit": "V"
+          },
+          "hi": {
+            "type": "number",
+            "label": "上门限",
+            "min": 1,
+            "max": 3,
+            "default": 2.1,
+            "unit": "V"
+          }
+        },
+        "duration": 0.01,
+        "sourceType": "asc",
+        "snapshotKey": "10",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "10",
+            "label": "已核基准",
+            "params": {
+              "noise": 0.18,
+              "lo": 1.2,
+              "hi": 2.1
+            },
+            "url": "/circuit-results/10.json"
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "minGap",
+            "lower": "lo",
+            "upper": "hi",
+            "gap": 0.1,
+            "message": "上门限须至少高于下门限 0.10 V"
+          }
+        ],
+        "asset": "10.asc",
+        "defaultProbes": [
+          "noisy",
+          "hyst"
+        ],
+        "sourceHash": "66d633e79be057b461b01642b09134442d67f49405f8778da4e94c9e770858bd",
+        "schematic": {
+          "url": "/circuit-results/10-schematic.svg",
+          "sourceHash": "66d633e79be057b461b01642b09134442d67f49405f8778da4e94c9e770858bd"
+        }
+      }
+    },
+    {
+      "id": "11",
+      "engine": "builtin",
+      "category": "滤波与信号",
+      "title": "11 二阶 RLC 阻尼",
+      "short": "RLC 振荡",
+      "ltspice": "ltspice-11",
+      "summary": "串联 RLC 自由响应，观察欠阻尼、临界阻尼、过阻尼与能量交换。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-11",
+        "version": "ltspice-native-v1",
+        "title": "11 二阶 RLC 阻尼 · LTspice",
+        "description": "初始储能释放，不是信号包中的阶跃激励。实际 R 按阻尼比、L 和 C 确定。",
+        "channels": [
+          {
+            "id": "c",
+            "label": "电容电压 Vc",
+            "unit": "V",
+            "spice": "v(c)"
+          },
+          {
+            "id": "i_l1",
+            "label": "回路电流 I(L1)",
+            "unit": "A",
+            "spice": "I(L1)"
+          }
+        ],
+        "channelMap": {
+          "v(c)": "c",
+          "I(L1)": "i_l1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.0013908423572114542
+        },
+        "params": {
+          "damping": {
+            "type": "enum",
+            "label": "阻尼比",
+            "values": [
+              0.08,
+              1,
+              2.5
+            ],
+            "choices": [
+              {
+                "value": 0.08,
+                "label": "欠阻尼 0.08"
+              },
+              {
+                "value": 1,
+                "label": "临界 1"
+              },
+              {
+                "value": 2.5,
+                "label": "过阻尼 2.5"
+              }
+            ],
+            "default": 0.08,
+            "unit": ""
+          },
+          "l": {
+            "type": "number",
+            "label": "电感",
+            "min": 0.0001,
+            "max": 1,
+            "default": 0.01,
+            "unit": "H"
+          },
+          "c": {
+            "type": "number",
+            "label": "电容",
+            "min": 1e-9,
+            "max": 0.0001,
+            "default": 1e-7,
+            "unit": "F"
+          }
+        },
+        "duration": 0.0013908423572114542,
+        "sourceType": "asc",
+        "snapshotKey": "11",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "11",
+            "label": "已核基准",
+            "params": {
+              "damping": 0.08,
+              "l": 0.01,
+              "c": 1e-7
+            },
+            "url": "/circuit-results/11.json"
+          }
+        ],
+        "asset": "11.asc",
+        "defaultProbes": [
+          "c"
+        ],
+        "sourceHash": "9df8110404ec29bbb67409b99684ae2734753754eb3d75725ea391f185c69ee0",
+        "schematic": {
+          "url": "/circuit-results/11-schematic.svg",
+          "sourceHash": "9df8110404ec29bbb67409b99684ae2734753754eb3d75725ea391f185c69ee0"
+        }
+      }
+    },
+    {
+      "id": "12",
+      "engine": "builtin",
+      "category": "接口与总线",
+      "title": "12 石英晶体扫频",
+      "short": "石英扫频",
+      "ltspice": "ltspice-12",
+      "summary": "石英一端口受迫扫频；保留频率和电流复数。无振荡器起振、负载晶体频偏调谐及 PLL 锁定原生证据。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-12",
+        "version": "ltspice-native-v1",
+        "title": "12 石英晶体 · 交流扫频 · LTspice",
+        "description": "石英一端口受迫扫频；保留频率和电流复数。无振荡器起振、负载晶体频偏调谐及 PLL 锁定原生证据。",
+        "channels": [
+          {
+            "id": "itest",
+            "label": "I(Vtest) 复电流",
+            "unit": "A",
+            "complex": true,
+            "spice": "i(vtest)"
+          }
+        ],
+        "channelMap": {
+          "i(vtest)": "itest"
+        },
+        "analysis": {
+          "kind": "ac",
+          "start": 7990000,
+          "end": 8010000,
+          "points": 4001
+        },
+        "params": {},
+        "duration": 8010000,
+        "sourceType": "asc",
+        "snapshotKey": "12",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "12",
+            "label": "已核基准",
+            "params": {},
+            "url": "/circuit-results/12.json"
+          }
+        ],
+        "asset": "12.asc",
+        "defaultProbes": [
+          "itest"
+        ],
+        "sourceHash": "e0998de809b602463668180f397ea75d6bd67c364eca0e681855eaec289253f8",
+        "schematic": {
+          "url": "/circuit-results/12-schematic.svg",
+          "sourceHash": "e0998de809b602463668180f397ea75d6bd67c364eca0e681855eaec289253f8"
+        }
+      }
+    },
+    {
+      "id": "plc-do",
+      "engine": "declarative",
+      "category": "PLC 硬件仿真",
+      "title": "PLC DO 感性负载续流保护",
+      "short": "DO 续流保护",
+      "ltspice": "ltspice-plc-do",
+      "summary": "24 V 漏型 N-MOS 切断继电器感性线圈，直观对比有无 RS1M 续流二极管与 SMBJ36A 钳位时的漏极反峰。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "solver": {
+        "kind": "rl-flyback",
+        "vcc": 24,
+        "vclamp": 40,
+        "vdiode": 0.85,
+        "duration": 0.008,
+        "turnOffAt": 0.002
+      },
+      "params": [
+        {
+          "key": "flyback",
+          "title": "RS1M 续流",
+          "switch": true,
+          "values": [
+            [
+              0,
+              "断开(有尖峰)"
+            ],
+            [
+              1,
+              "接入(安全续流)"
+            ]
+          ],
+          "init": 1
+        },
+        {
+          "key": "r",
+          "title": "线圈电阻 R",
+          "values": [
+            [
+              400,
+              "400 Ω"
+            ],
+            [
+              600,
+              "600 Ω"
+            ],
+            [
+              1200,
+              "1.2 kΩ"
+            ]
+          ],
+          "init": 600
+        },
+        {
+          "key": "l",
+          "title": "线圈电感 L",
+          "values": [
+            [
+              0.2,
+              "200 mH"
+            ],
+            [
+              0.5,
+              "500 mH"
+            ],
+            [
+              1,
+              "1.0 H"
+            ]
+          ],
+          "init": 0.5
+        }
+      ],
+      "formula": [
+        "V_L = L · di/dt（关断瞬间电流突变产生反向电动势）",
+        "接入 RS1M 续流：V_D ≈ V_CC + V_F ≈ 24.85 V，τ = L / R",
+        "无续流（仅 TVS 钳位）：V_D 冲至 V_clamp ≈ 40 V，击穿未保护 MOS"
+      ],
+      "initial": "t = 0–2 ms 漏型 N-MOS 导通建立线圈稳态电流 I₀ = 24 V / R；t = 2 ms 关断瞬间观察漏极电压 V(drain) 与线圈电流。",
+      "limit": "教学集总 RL + 理想钳位模型；真实继电器含铁芯饱和与分布电容，打样前需用本机 LTspice 复核能量。",
+      "schematic": {
+        "caption": "声明式配置 · PLC 24 V 漏型 DO 切感性继电器（可点元件同步 3D）",
+        "parts": [
+          {
+            "id": "VCC",
+            "kind": "vcc",
+            "x": 150,
+            "y": 54,
+            "label": "24V"
+          },
+          {
+            "id": "L1",
+            "kind": "L",
+            "x": 220,
+            "y": 98,
+            "label": "K1 线圈",
+            "paramKey": "l",
+            "unit": "H"
+          },
+          {
+            "id": "R1",
+            "kind": "R",
+            "x": 335,
+            "y": 98,
+            "label": "R线圈",
+            "paramKey": "r",
+            "unit": "Ω"
+          },
+          {
+            "id": "D1",
+            "kind": "D",
+            "x": 278,
+            "y": 46,
+            "label": "RS1M",
+            "activeKey": "flyback"
+          },
+          {
+            "id": "Q1",
+            "kind": "mos",
+            "x": 420,
+            "y": 175,
+            "label": "Q1 N-MOS"
+          },
+          {
+            "id": "TVS1",
+            "kind": "D",
+            "x": 510,
+            "y": 175,
+            "label": "SMBJ36A",
+            "vertical": true
+          },
+          {
+            "id": "GND",
+            "kind": "gnd",
+            "x": 436,
+            "y": 244,
+            "label": "0V"
+          }
+        ],
+        "wires": [
+          [
+            [
+              150,
+              54
+            ],
+            [
+              150,
+              98
+            ],
+            [
+              180,
+              98
+            ]
+          ],
+          [
+            [
+              260,
+              98
+            ],
+            [
+              295,
+              98
+            ]
+          ],
+          [
+            [
+              375,
+              98
+            ],
+            [
+              436,
+              98
+            ],
+            [
+              436,
+              135
+            ]
+          ],
+          [
+            [
+              150,
+              54
+            ],
+            [
+              238,
+              54
+            ],
+            [
+              238,
+              46
+            ]
+          ],
+          [
+            [
+              318,
+              46
+            ],
+            [
+              436,
+              46
+            ],
+            [
+              436,
+              98
+            ]
+          ],
+          [
+            [
+              436,
+              98
+            ],
+            [
+              510,
+              98
+            ],
+            [
+              510,
+              135
+            ]
+          ],
+          [
+            [
+              510,
+              215
+            ],
+            [
+              510,
+              244
+            ],
+            [
+              436,
+              244
+            ]
+          ],
+          [
+            [
+              436,
+              215
+            ],
+            [
+              436,
+              244
+            ]
+          ]
+        ],
+        "pills": [
+          {
+            "x": 448,
+            "y": 84,
+            "prefix": "VD ",
+            "field": "v",
+            "unit": "V"
+          },
+          {
+            "x": 182,
+            "y": 152,
+            "prefix": "I线圈 ",
+            "field": "i_mA",
+            "unit": "mA",
+            "color": "#ffbf5c"
+          }
+        ]
+      },
+      "board3d": {
+        "silkTitle": "PLC-DO  24V FLYBACK",
+        "traces": [
+          {
+            "pts": [
+              [
+                -44,
+                -14
+              ],
+              [
+                -18,
+                -14
+              ],
+              [
+                12,
+                -14
+              ],
+              [
+                38,
+                -14
+              ]
+            ],
+            "color": "#8edbc2"
+          },
+          {
+            "pts": [
+              [
+                -18,
+                -14
+              ],
+              [
+                -18,
+                12
+              ],
+              [
+                12,
+                12
+              ],
+              [
+                12,
+                -14
+              ]
+            ],
+            "color": "#f6c96b"
+          },
+          {
+            "pts": [
+              [
+                38,
+                -14
+              ],
+              [
+                38,
+                16
+              ],
+              [
+                18,
+                16
+              ]
+            ],
+            "color": "#8edbc2"
+          }
+        ],
+        "parts": [
+          {
+            "id": "J1",
+            "kind": "terminal",
+            "name": "24V / DO 端子",
+            "desc": "外接 24 V 继电器线圈与供电回路",
+            "x": -44,
+            "z": -14
+          },
+          {
+            "id": "L1",
+            "kind": "inductor",
+            "name": "继电器线圈",
+            "desc": "储能电感，关断时产生反向电动势",
+            "x": -14,
+            "z": -14
+          },
+          {
+            "id": "D1",
+            "kind": "diode",
+            "name": "RS1M 续流管",
+            "desc": "并联在线圈两端，关断时提供低阻续流回路",
+            "x": -4,
+            "z": 12,
+            "drive": "flyback"
+          },
+          {
+            "id": "Q1",
+            "kind": "mosfet",
+            "name": "N-MOS 漏型开关",
+            "desc": "低侧开关管，受 MCU 光耦/驱动控制",
+            "x": 20,
+            "z": 14,
+            "drive": "on"
+          },
+          {
+            "id": "TVS1",
+            "kind": "diode",
+            "name": "SMBJ36A TVS",
+            "desc": "二次过压钳位保护，防无续流尖峰击穿 MOS",
+            "x": 38,
+            "z": -14,
+            "color": "#26323f"
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "name": "DO 状态灯",
+            "desc": "指示当前通道导通/尖峰告警",
+            "x": 42,
+            "z": 16,
+            "drive": "on"
+          }
+        ]
+      },
+      "ltspiceSpec": {
+        "id": "ltspice-plc-do",
+        "version": "ltspice-native-v1",
+        "title": "PLC DO 感性负载续流保护 · LTspice",
+        "description": "24 V 固定供电，2 ms 开始关断。只保存漏极电压和驱动电压；未追加真实测点前不显示线圈电流。",
+        "channels": [
+          {
+            "id": "vd",
+            "label": "漏极 VD",
+            "unit": "V",
+            "spice": "v(vd)"
+          },
+          {
+            "id": "drv",
+            "label": "栅极控制",
+            "unit": "V",
+            "spice": "v(drv)"
+          },
+          {
+            "id": "i_l1",
+            "label": "线圈电流 I(L1)",
+            "unit": "A",
+            "spice": "I(L1)"
+          }
+        ],
+        "channelMap": {
+          "v(vd)": "vd",
+          "v(drv)": "drv",
+          "I(L1)": "i_l1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.008
+        },
+        "params": {
+          "r": {
+            "type": "number",
+            "label": "线圈电阻",
+            "min": 100,
+            "max": 10000,
+            "default": 600,
+            "unit": "Ω"
+          },
+          "l": {
+            "type": "number",
+            "label": "线圈电感",
+            "min": 0.01,
+            "max": 5,
+            "default": 0.5,
+            "unit": "H"
+          },
+          "flyback": {
+            "type": "enum",
+            "label": "续流支路",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "断开"
+              },
+              {
+                "value": 1,
+                "label": "接入"
+              }
+            ],
+            "default": 1,
+            "unit": ""
+          }
+        },
+        "duration": 0.008,
+        "sourceType": "asc",
+        "snapshotKey": "plc-do",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "plc-do",
+            "label": "续流接入 · 已核基准",
+            "params": {
+              "r": 600,
+              "l": 0.5,
+              "flyback": 1
+            },
+            "url": "/circuit-results/plc-do.json"
+          },
+          {
+            "key": "plc-do-off",
+            "label": "续流断开 · 已核基准",
+            "params": {
+              "r": 600,
+              "l": 0.5,
+              "flyback": 0
+            },
+            "url": "/circuit-results/plc-do-off.json"
+          }
+        ],
+        "asset": "plc-do.asc",
+        "defaultProbes": [
+          "vd",
+          "drv"
+        ],
+        "sourceHash": "bbeeee24de27f74ab9bebfba5877182ea2ed0afcb78038438f482d64587aad5e",
+        "schematic": {
+          "url": "/circuit-results/plc-do-schematic.svg",
+          "sourceHash": "bbeeee24de27f74ab9bebfba5877182ea2ed0afcb78038438f482d64587aad5e"
+        }
+      }
+    },
+    {
+      "id": "plc-di",
+      "engine": "declarative",
+      "category": "PLC 硬件仿真",
+      "title": "PLC DI 24V 光耦输入与限流降额",
+      "short": "DI 光耦阈值",
+      "ltspice": "ltspice-plc-di",
+      "summary": "0–30 V 现场输入经限流电阻驱动双向光耦，观察 MCU 侧翻转阈值与 1206 电阻稳态发热降额。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "solver": {
+        "kind": "opto-di-threshold",
+        "vcc": 3.3,
+        "vf": 1.2,
+        "duration": 0.01
+      },
+      "params": [
+        {
+          "key": "vin",
+          "title": "现场电压",
+          "values": [
+            [
+              0,
+              "0 V"
+            ],
+            [
+              12,
+              "12 V"
+            ],
+            [
+              24,
+              "24 V"
+            ],
+            [
+              30,
+              "30 V (上限)"
+            ]
+          ],
+          "init": 24
+        },
+        {
+          "key": "rin",
+          "title": "限流电阻 Rin",
+          "values": [
+            [
+              2400,
+              "2.4 kΩ"
+            ],
+            [
+              4800,
+              "4.8 kΩ (2×2.4k)"
+            ],
+            [
+              10000,
+              "10 kΩ"
+            ]
+          ],
+          "init": 4800
+        },
+        {
+          "key": "ctr",
+          "title": "光耦 CTR",
+          "values": [
+            [
+              0.5,
+              "50%"
+            ],
+            [
+              1,
+              "100%"
+            ],
+            [
+              1.5,
+              "150%"
+            ]
+          ],
+          "init": 0.5
+        }
+      ],
+      "formula": [
+        "I_LED = max(V_in − V_F, 0) / R_in（双向光耦 V_F ≈ 1.2 V）",
+        "P_R = I_LED² · R_in（单颗 1206 额定 0.25 W，建议降额 ≤ 0.125 W）",
+        "V_MCU = max(3.3 − I_LED · CTR · R_pullup, 0.2 V)"
+      ],
+      "initial": "输入在 0–10 ms 期间从 0 V 线性斜坡升至设定现场电压再回落，直接读取光耦导通点、MCU 侧低电平与电阻功率。",
+      "limit": "采用线性 CTR 代理模型；真实 30 V 长期工况须按环境温度与器件最小 CTR(min) 核算降额裕量。",
+      "schematic": {
+        "caption": "声明式配置 · PLC 24 V 隔离 DI 通道（点击元件同步 3D 元件板）",
+        "parts": [
+          {
+            "id": "VIN",
+            "kind": "vcc",
+            "x": 100,
+            "y": 98,
+            "label": "DI_IN"
+          },
+          {
+            "id": "Rin",
+            "kind": "R",
+            "x": 195,
+            "y": 98,
+            "label": "Rin",
+            "paramKey": "rin",
+            "unit": "Ω"
+          },
+          {
+            "id": "U1",
+            "kind": "block",
+            "x": 270,
+            "y": 68,
+            "w": 115,
+            "h": 68,
+            "label": "光耦 U1",
+            "sub": "隔离 3.75kV"
+          },
+          {
+            "id": "Rpu",
+            "kind": "R",
+            "x": 455,
+            "y": 54,
+            "label": "Rpu 4.7k"
+          },
+          {
+            "id": "VCC",
+            "kind": "vcc",
+            "x": 455,
+            "y": 32,
+            "label": "3.3V"
+          },
+          {
+            "id": "GND1",
+            "kind": "gnd",
+            "x": 270,
+            "y": 210,
+            "label": "现场 COM"
+          },
+          {
+            "id": "GND2",
+            "kind": "gnd",
+            "x": 385,
+            "y": 210,
+            "label": "MCU GND"
+          }
+        ],
+        "wires": [
+          [
+            [
+              100,
+              98
+            ],
+            [
+              155,
+              98
+            ]
+          ],
+          [
+            [
+              235,
+              98
+            ],
+            [
+              270,
+              98
+            ]
+          ],
+          [
+            [
+              270,
+              136
+            ],
+            [
+              270,
+              210
+            ]
+          ],
+          [
+            [
+              385,
+              136
+            ],
+            [
+              385,
+              210
+            ]
+          ],
+          [
+            [
+              385,
+              98
+            ],
+            [
+              455,
+              98
+            ],
+            [
+              455,
+              70
+            ]
+          ]
+        ],
+        "pills": [
+          {
+            "x": 415,
+            "y": 146,
+            "prefix": "V_MCU ",
+            "field": "v",
+            "unit": "V"
+          },
+          {
+            "x": 120,
+            "y": 168,
+            "prefix": "P_R ",
+            "field": "p_mW",
+            "unit": "mW",
+            "color": "#ffbf5c"
+          }
+        ]
+      },
+      "board3d": {
+        "silkTitle": "PLC-DI  24V OPTO",
+        "traces": [
+          {
+            "pts": [
+              [
+                -46,
+                0
+              ],
+              [
+                -20,
+                0
+              ],
+              [
+                4,
+                0
+              ]
+            ],
+            "color": "#f6c96b"
+          },
+          {
+            "pts": [
+              [
+                24,
+                0
+              ],
+              [
+                46,
+                0
+              ]
+            ],
+            "color": "#8edbc2"
+          }
+        ],
+        "parts": [
+          {
+            "id": "J1",
+            "kind": "terminal",
+            "name": "DI 24V 端子",
+            "desc": "现场 24 V 开关量/接近开关输入接口",
+            "x": -44,
+            "z": 0
+          },
+          {
+            "id": "Rin",
+            "kind": "resistor",
+            "name": "限流电阻 1206",
+            "desc": "串联限流并承担主要压降，需关注 30 V 功耗降额",
+            "x": -20,
+            "z": 0
+          },
+          {
+            "id": "U1",
+            "kind": "opto",
+            "name": "隔离光耦",
+            "desc": "隔离现场 24 V 与 MCU 3.3 V 参考地",
+            "x": 12,
+            "z": 0,
+            "drive": "on"
+          },
+          {
+            "id": "Rpu",
+            "kind": "resistor",
+            "name": "3.3V 上拉 4.7k",
+            "desc": "MCU 侧输出上拉电阻",
+            "x": 34,
+            "z": -14
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "name": "DI 指示灯",
+            "desc": "现场有效信号到达时点亮",
+            "x": 38,
+            "z": 14,
+            "drive": "on"
+          }
+        ]
+      },
+      "ltspiceSpec": {
+        "id": "ltspice-plc-di",
+        "version": "ltspice-native-v1",
+        "title": "PLC DI 24V 光耦输入与限流降额 · LTspice",
+        "description": "V(vin10) 是端子电压 ÷ 10；不当作实际 24 V 端子。V(vmcu) 是 MCU 侧。",
+        "channels": [
+          {
+            "id": "vmcu",
+            "label": "MCU 输出",
+            "unit": "V",
+            "spice": "v(vmcu)"
+          },
+          {
+            "id": "vin",
+            "label": "输入 ÷ 10",
+            "unit": "V",
+            "spice": "v(vin10)"
+          },
+          {
+            "id": "i_rin",
+            "label": "光耦输入电流 I(Rin)",
+            "unit": "A",
+            "spice": "I(Rin)"
+          }
+        ],
+        "channelMap": {
+          "v(vmcu)": "vmcu",
+          "v(vin10)": "vin",
+          "I(Rin)": "i_rin"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.01
+        },
+        "params": {
+          "vin": {
+            "type": "number",
+            "label": "输入峰值",
+            "min": 0,
+            "max": 36,
+            "default": 24,
+            "unit": "V"
+          },
+          "rin": {
+            "type": "number",
+            "label": "输入限流电阻",
+            "min": 1000,
+            "max": 47000,
+            "default": 4800,
+            "unit": "Ω"
+          },
+          "ctr": {
+            "type": "number",
+            "label": "CTR（倍率）",
+            "min": 0.1,
+            "max": 3,
+            "default": 0.5,
+            "unit": ""
+          }
+        },
+        "duration": 0.01,
+        "sourceType": "asc",
+        "snapshotKey": "plc-di",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "plc-di",
+            "label": "已核基准",
+            "params": {
+              "vin": 24,
+              "rin": 4800,
+              "ctr": 0.5
+            },
+            "url": "/circuit-results/plc-di.json"
+          }
+        ],
+        "asset": "plc-di.asc",
+        "defaultProbes": [
+          "vmcu",
+          "vin"
+        ],
+        "sourceHash": "d9489ab574c4530c41fd590cc59935d38a867ffdcb71b1cc6be62fac9569b359",
+        "schematic": {
+          "url": "/circuit-results/plc-di-schematic.svg",
+          "sourceHash": "d9489ab574c4530c41fd590cc59935d38a867ffdcb71b1cc6be62fac9569b359"
+        }
+      }
+    },
+    {
+      "id": "plc-surge",
+      "engine": "declarative",
+      "category": "PLC 硬件仿真",
+      "title": "24V 电源入口防反接与 TVS 浪涌钳位",
+      "short": "电源 TVS 钳位",
+      "ltspice": "ltspice-plc-surge",
+      "summary": "24 V 工业电源遭遇高压浪涌脉冲时，观察 SMBJ28A 钳位电压、稳压输入端应力与 TVS 吸收电流。",
+      "combo": [
+        "circuitBench",
+        "circuit3d",
+        "externalPlot"
+      ],
+      "solver": {
+        "kind": "tvs-surge-clamp",
+        "vnom": 24,
+        "duration": 0.004
+      },
+      "params": [
+        {
+          "key": "vpeak",
+          "title": "浪涌峰值",
+          "values": [
+            [
+              30,
+              "30 V"
+            ],
+            [
+              45,
+              "45 V"
+            ],
+            [
+              60,
+              "60 V (严酷)"
+            ]
+          ],
+          "init": 45
+        },
+        {
+          "key": "tvs",
+          "title": "SMBJ28A",
+          "switch": true,
+          "values": [
+            [
+              0,
+              "未装 TVS"
+            ],
+            [
+              1,
+              "已装 SMBJ28A"
+            ]
+          ],
+          "init": 1
+        },
+        {
+          "key": "rsrc",
+          "title": "线缆源阻",
+          "values": [
+            [
+              2,
+              "2 Ω"
+            ],
+            [
+              5,
+              "5 Ω"
+            ],
+            [
+              10,
+              "10 Ω"
+            ]
+          ],
+          "init": 5
+        }
+      ],
+      "formula": [
+        "有 TVS：V_bus ≈ V_br + I_tvs · R_dyn（SMBJ28A 击穿 ~31 V，钳位在 ~35–42 V）",
+        "无 TVS：V_bus 直冲浪涌峰值（> 45 V 超过下游 DC-DC 绝对最大耐压）",
+        "P_TVS = V_bus · I_tvs（需小于 SMBJ 600 W 瞬态脉冲能力）"
+      ],
+      "initial": "电源平时 24 V；t = 0.5 ms 起施加 1.5 ms 浪涌脉冲，切换「SMBJ28A」对比后端母线电压与瞬态电流。",
+      "limit": "简化源阻与动态电阻模型；实际工业 EMC（IEC 61000-4-5 1.2/50 μs）还需考虑 PCB 回路寄生电感与保险丝配合。",
+      "schematic": {
+        "caption": "声明式配置 · PLC 24 V 入口防反接 + SMBJ28A 浪涌保护",
+        "parts": [
+          {
+            "id": "VS",
+            "kind": "vcc",
+            "x": 95,
+            "y": 98,
+            "label": "24V+浪涌"
+          },
+          {
+            "id": "F1",
+            "kind": "R",
+            "x": 185,
+            "y": 98,
+            "label": "R线/保险",
+            "paramKey": "rsrc",
+            "unit": "Ω"
+          },
+          {
+            "id": "Drev",
+            "kind": "D",
+            "x": 285,
+            "y": 98,
+            "label": "防反接 D1"
+          },
+          {
+            "id": "TVS1",
+            "kind": "D",
+            "x": 380,
+            "y": 165,
+            "label": "SMBJ28A",
+            "vertical": true,
+            "activeKey": "tvs"
+          },
+          {
+            "id": "Cbulk",
+            "kind": "C",
+            "x": 470,
+            "y": 165,
+            "label": "47 µF",
+            "vertical": true
+          },
+          {
+            "id": "GND",
+            "kind": "gnd",
+            "x": 425,
+            "y": 236,
+            "label": "PGND"
+          }
+        ],
+        "wires": [
+          [
+            [
+              95,
+              98
+            ],
+            [
+              145,
+              98
+            ]
+          ],
+          [
+            [
+              225,
+              98
+            ],
+            [
+              245,
+              98
+            ]
+          ],
+          [
+            [
+              325,
+              98
+            ],
+            [
+              470,
+              98
+            ],
+            [
+              470,
+              125
+            ]
+          ],
+          [
+            [
+              380,
+              98
+            ],
+            [
+              380,
+              125
+            ]
+          ],
+          [
+            [
+              380,
+              205
+            ],
+            [
+              380,
+              236
+            ],
+            [
+              470,
+              236
+            ],
+            [
+              470,
+              205
+            ]
+          ]
+        ],
+        "pills": [
+          {
+            "x": 360,
+            "y": 64,
+            "prefix": "V_bus ",
+            "field": "v",
+            "unit": "V"
+          },
+          {
+            "x": 160,
+            "y": 165,
+            "prefix": "I_TVS ",
+            "field": "i_A",
+            "unit": "A",
+            "color": "#ffbf5c"
+          }
+        ]
+      },
+      "board3d": {
+        "silkTitle": "PLC-PWR  24V TVS",
+        "traces": [
+          {
+            "pts": [
+              [
+                -46,
+                -8
+              ],
+              [
+                -22,
+                -8
+              ],
+              [
+                4,
+                -8
+              ],
+              [
+                28,
+                -8
+              ],
+              [
+                44,
+                -8
+              ]
+            ],
+            "color": "#f6c96b"
+          },
+          {
+            "pts": [
+              [
+                4,
+                -8
+              ],
+              [
+                4,
+                16
+              ],
+              [
+                28,
+                16
+              ],
+              [
+                28,
+                -8
+              ]
+            ],
+            "color": "#8edbc2"
+          }
+        ],
+        "parts": [
+          {
+            "id": "J1",
+            "kind": "terminal",
+            "name": "24V 电源端子",
+            "desc": "外部 24 V 工业电源接入",
+            "x": -44,
+            "z": -8
+          },
+          {
+            "id": "F1",
+            "kind": "resistor",
+            "name": "自恢复保险/源阻",
+            "desc": "限流与过流保护",
+            "x": -22,
+            "z": -8
+          },
+          {
+            "id": "Drev",
+            "kind": "diode",
+            "name": "防反接二极管",
+            "desc": "防止 24 V 正负极反接损坏主板",
+            "x": -2,
+            "z": -8
+          },
+          {
+            "id": "TVS1",
+            "kind": "diode",
+            "name": "SMBJ28A TVS",
+            "desc": "双向/单向瞬态电压抑制管，31 V 击穿钳位",
+            "x": 14,
+            "z": 14,
+            "drive": "tvs",
+            "color": "#26323f"
+          },
+          {
+            "id": "Cbulk",
+            "kind": "capacitor",
+            "name": "47 µF 储能电解",
+            "desc": "吸收高频纹波并稳住 DC-DC 输入",
+            "x": 34,
+            "z": -6
+          },
+          {
+            "id": "LED1",
+            "kind": "led",
+            "name": "母线电源灯",
+            "desc": "指示后端母线电压正常/过压",
+            "x": 42,
+            "z": 14,
+            "drive": "on"
+          }
+        ]
+      },
+      "ltspiceSpec": {
+        "id": "ltspice-plc-surge",
+        "version": "ltspice-native-v1",
+        "title": "24V 电源入口防反接与 TVS 浪涌钳位 · LTspice",
+        "description": "V(vsrc) 是源电压；V(vbus) 是钳位后母线电压。",
+        "channels": [
+          {
+            "id": "vbus",
+            "label": "后端母线 Vbus",
+            "unit": "V",
+            "spice": "v(vbus)"
+          },
+          {
+            "id": "vsrc",
+            "label": "浪涌输入",
+            "unit": "V",
+            "spice": "v(vsrc)"
+          },
+          {
+            "id": "i_rsrc",
+            "label": "入口电流 I(Rsrc)",
+            "unit": "A",
+            "spice": "I(Rsrc)"
+          }
+        ],
+        "channelMap": {
+          "v(vbus)": "vbus",
+          "v(vsrc)": "vsrc",
+          "I(Rsrc)": "i_rsrc"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.004
+        },
+        "params": {
+          "vpeak": {
+            "type": "number",
+            "label": "浪涌峰值",
+            "min": 24,
+            "max": 80,
+            "default": 45,
+            "unit": "V"
+          },
+          "rsrc": {
+            "type": "number",
+            "label": "源阻",
+            "min": 1,
+            "max": 50,
+            "default": 5,
+            "unit": "Ω"
+          },
+          "tvs": {
+            "type": "enum",
+            "label": "TVS",
+            "values": [
+              0,
+              1
+            ],
+            "choices": [
+              {
+                "value": 0,
+                "label": "断开"
+              },
+              {
+                "value": 1,
+                "label": "接入"
+              }
+            ],
+            "default": 1,
+            "unit": ""
+          }
+        },
+        "duration": 0.004,
+        "sourceType": "asc",
+        "snapshotKey": "plc-surge",
+        "measurements": {},
+        "snapshots": [
+          {
+            "key": "plc-surge",
+            "label": "已核基准",
+            "params": {
+              "vpeak": 45,
+              "rsrc": 5,
+              "tvs": 1
+            },
+            "url": "/circuit-results/plc-surge.json"
+          }
+        ],
+        "asset": "plc-surge.asc",
+        "defaultProbes": [
+          "vbus",
+          "vsrc"
+        ],
+        "sourceHash": "cae69613bb18bcb34c3122b663092ebd76add5f8d036dbfea6ff98c42e30ce3b",
+        "schematic": {
+          "url": "/circuit-results/plc-surge-schematic.svg",
+          "sourceHash": "cae69613bb18bcb34c3122b663092ebd76add5f8d036dbfea6ff98c42e30ce3b"
+        }
+      }
+    },
+    {
+      "id": "06-asc",
+      "engine": "native",
+      "category": "滤波与信号",
+      "title": "06 原理图 · 短／长脉冲",
+      "short": "短／长脉冲",
+      "summary": "独立图形原理图案例，0.2 ms 与 2 ms 两个单脉冲。与 200 Hz 周期激励不同。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspice": "ltspice-06-asc",
+      "ltspiceSpec": {
+        "id": "ltspice-06-asc",
+        "version": "ltspice-native-v1",
+        "title": "06 原理图 · 短／长脉冲 · LTspice",
+        "description": "独立图形原理图案例，0.2 ms 与 2 ms 两个单脉冲。与 200 Hz 周期激励不同。",
+        "channels": [
+          {
+            "id": "shortin",
+            "label": "0.2 ms 输入",
+            "unit": "V",
+            "spice": "v(shortin)"
+          },
+          {
+            "id": "fast",
+            "label": "0.2 ms 输出",
+            "unit": "V",
+            "spice": "v(fast)"
+          },
+          {
+            "id": "longin",
+            "label": "2 ms 输入",
+            "unit": "V",
+            "spice": "v(longin)"
+          },
+          {
+            "id": "slow",
+            "label": "2 ms 输出",
+            "unit": "V",
+            "spice": "v(slow)"
+          }
+        ],
+        "channelMap": {
+          "v(shortin)": "shortin",
+          "v(fast)": "fast",
+          "v(longin)": "longin",
+          "v(slow)": "slow"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.008
+        },
+        "params": {},
+        "duration": 0.008,
+        "sourceType": "asc",
+        "snapshotKey": "06-asc",
+        "measurements": {
+          "shortpeak": {
+            "label": "0.2 ms 脉冲输出峰值",
+            "unit": "V"
+          },
+          "longpeak": {
+            "label": "2 ms 脉冲输出峰值",
+            "unit": "V"
+          },
+          "delay50": {
+            "label": "长脉冲半幅延时",
+            "unit": "s"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "06-asc",
+            "label": "已核基准",
+            "params": {},
+            "url": "/circuit-results/06-asc.json"
+          }
+        ],
+        "asset": "06-asc.asc",
+        "schematic": {
+          "url": "/circuit-results/06-asc-schematic.svg",
+          "sourceHash": "c21443f439105437cc7d45ee72a070b0887104c6adee1ec98a1344320a059025"
+        },
+        "defaultProbes": [
+          "shortin",
+          "fast",
+          "longin",
+          "slow"
+        ],
+        "sourceHash": "c21443f439105437cc7d45ee72a070b0887104c6adee1ec98a1344320a059025"
+      }
+    }
+  ],
+  "nativeSources": [
+    {
+      "id": "ltspice-rc",
+      "circuitId": "ltspice-rc",
+      "version": "ltspice-native-v1",
+      "title": "RC 阶跃 · LTspice",
+      "description": "一阶受信 RC 阶跃。与历史 rc-live 使用相同元件；后者仍标历史 RK4。无随包原生基准。",
+      "channels": [
+        {
+          "id": "in",
+          "label": "输入",
+          "unit": "V",
+          "spice": "v(in)"
+        },
+        {
+          "id": "out",
+          "label": "电容电压",
+          "unit": "V",
+          "spice": "v(out)"
+        },
+        {
+          "id": "i_r1",
+          "label": "支路电流 I(R1)",
+          "unit": "A",
+          "spice": "I(R1)"
+        }
+      ],
+      "channelMap": {
+        "v(in)": "in",
+        "v(out)": "out",
+        "I(R1)": "i_r1"
+      },
+      "analysis": {
+        "kind": "transient",
+        "start": 0,
+        "end": 0.006
+      },
+      "params": {},
+      "sourceType": "asc",
+      "duration": 0.006,
+      "snapshots": [
+        {
+          "key": "ltspice-rc",
+          "url": "/circuit-results/ltspice-rc.json",
+          "params": {}
+        }
+      ],
+      "measurements": {},
+      "asset": "ltspice-rc.asc",
+      "defaultProbes": [
+        "in",
+        "out"
+      ],
+      "sourceHash": "ba7215c24ecbbc45e40bdd46a7f25c9690d62ef627b0ca4f9bc810e849c8c31a",
+      "schematic": {
+        "url": "/circuit-results/ltspice-rc-schematic.svg",
+        "sourceHash": "ba7215c24ecbbc45e40bdd46a7f25c9690d62ef627b0ca4f9bc810e849c8c31a"
+      }
+    },
+    {
+      "id": "ltspice-rlc-step",
+      "circuitId": "ltspice-rlc-step",
+      "version": "ltspice-native-v1",
+      "title": "RLC 阶跃 · LTspice",
+      "description": "串联二阶阶跃。不同于 11 初始储能释放。无随包原生基准。",
+      "channels": [
+        {
+          "id": "in",
+          "label": "输入",
+          "unit": "V",
+          "spice": "v(in)"
+        },
+        {
+          "id": "out",
+          "label": "电容电压",
+          "unit": "V",
+          "spice": "v(out)"
+        },
+        {
+          "id": "i_l1",
+          "label": "电感电流 I(L1)",
+          "unit": "A",
+          "spice": "I(L1)"
+        }
+      ],
+      "channelMap": {
+        "v(in)": "in",
+        "v(out)": "out",
+        "I(L1)": "i_l1"
+      },
+      "analysis": {
+        "kind": "transient",
+        "start": 0,
+        "end": 0.003
+      },
+      "params": {},
+      "sourceType": "asc",
+      "duration": 0.003,
+      "snapshots": [
+        {
+          "key": "ltspice-rlc-step",
+          "url": "/circuit-results/ltspice-rlc-step.json",
+          "params": {}
+        }
+      ],
+      "measurements": {},
+      "asset": "ltspice-rlc-step.asc",
+      "defaultProbes": [
+        "in",
+        "out"
+      ],
+      "sourceHash": "f9e4e59c0fa66a0086379fdfc5e7dbea2614ccae38bac6dce1b3b5610d83819e",
+      "schematic": {
+        "url": "/circuit-results/ltspice-rlc-step-schematic.svg",
+        "sourceHash": "f9e4e59c0fa66a0086379fdfc5e7dbea2614ccae38bac6dce1b3b5610d83819e"
+      }
+    },
+    {
+      "id": "ltspice-dual-rc",
+      "circuitId": "ltspice-dual-rc",
+      "version": "ltspice-native-v1",
+      "title": "双节点 RC · LTspice",
+      "description": "两节点各 1 kΩ / 1 µF 对地、两节点间 1 kΩ；两个电压经当前游标形成 2×1 向量。无随包原生基准。",
+      "channels": [
+        {
+          "id": "a",
+          "label": "节点 A",
+          "unit": "V",
+          "spice": "v(a)"
+        },
+        {
+          "id": "b",
+          "label": "节点 B",
+          "unit": "V",
+          "spice": "v(b)"
+        },
+        {
+          "id": "i_rlink",
+          "label": "桥臂电流 I(Rlink)",
+          "unit": "A",
+          "spice": "I(Rlink)"
+        }
+      ],
+      "channelMap": {
+        "v(a)": "a",
+        "v(b)": "b",
+        "I(Rlink)": "i_rlink"
+      },
+      "analysis": {
+        "kind": "transient",
+        "start": 0,
+        "end": 0.005
+      },
+      "params": {
+        "a": {
+          "type": "number",
+          "label": "A 初始电压",
+          "min": -1,
+          "max": 1,
+          "default": 1,
+          "unit": "V"
+        },
+        "b": {
+          "type": "number",
+          "label": "B 初始电压",
+          "min": -1,
+          "max": 1,
+          "default": 0,
+          "unit": "V"
+        }
+      },
+      "sourceType": "asc",
+      "duration": 0.005,
+      "snapshots": [
+        {
+          "key": "ltspice-dual-rc",
+          "url": "/circuit-results/ltspice-dual-rc.json",
+          "params": {
+            "a": 1,
+            "b": 0
+          }
+        }
+      ],
+      "measurements": {},
+      "asset": "ltspice-dual-rc.asc",
+      "defaultProbes": [
+        "a",
+        "b"
+      ],
+      "sourceHash": "14614f06c595c7292d3e2d4760e8d041ed18ca18dd542006cb3d3dfb8165ac0b",
+      "schematic": {
+        "url": "/circuit-results/ltspice-dual-rc-schematic.svg",
+        "sourceHash": "14614f06c595c7292d3e2d4760e8d041ed18ca18dd542006cb3d3dfb8165ac0b"
+      }
+    }
+  ],
+  "foundationCircuits": [
+    {
+      "id": "f01",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F01 电位、参考地与回流",
+      "short": "电位与地弹",
+      "ltspice": "ltspice-f01",
+      "summary": "串联分压节点 X 与共用 0.3 Ω 回流线地弹模型，验证参考点切换与大电流回流对 MCU 本地输入电压的影响。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f01",
+        "version": "ltspice-native-v1",
+        "title": "F01 电位、参考地与回流 · LTspice",
+        "description": "分压节点 X 叠加共用回流线 Rret 压降，直观对比真实参考地 0 V 与 MCU 本地地 gnd_loc 偏移。",
+        "sourceType": "asc",
+        "asset": "f01.asc",
+        "channels": [
+          {
+            "id": "x",
+            "label": "分压点 X",
+            "unit": "V",
+            "spice": "v(x)"
+          },
+          {
+            "id": "gnd_loc",
+            "label": "本地地偏移",
+            "unit": "V",
+            "spice": "v(gnd_loc)"
+          },
+          {
+            "id": "vin_local",
+            "label": "MCU 本地输入",
+            "unit": "V",
+            "spice": "v(vin_local)"
+          },
+          {
+            "id": "i_r1",
+            "label": "分压支路 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          }
+        ],
+        "defaultProbes": [
+          "x",
+          "gnd_loc",
+          "vin_local"
+        ],
+        "channelMap": {
+          "v(x)": "x",
+          "v(gnd_loc)": "gnd_loc",
+          "v(vin_local)": "vin_local",
+          "I(R1)": "i_r1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "e": {
+            "type": "enum",
+            "label": "供电电压 E",
+            "values": [
+              1.8,
+              3.3,
+              5
+            ],
+            "choices": [
+              {
+                "value": 1.8,
+                "label": "1.8 V"
+              },
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              },
+              {
+                "value": 5,
+                "label": "5 V"
+              }
+            ],
+            "default": 3.3,
+            "unit": "V"
+          },
+          "iload": {
+            "type": "number",
+            "label": "回流负载电流",
+            "min": 0,
+            "max": 1.5,
+            "default": 1,
+            "unit": "A",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 A"
+              },
+              {
+                "value": 0.6,
+                "label": "0.6 A"
+              },
+              {
+                "value": 1,
+                "label": "1.0 A"
+              },
+              {
+                "value": 1.2,
+                "label": "1.2 A"
+              }
+            ]
+          },
+          "rret": {
+            "type": "number",
+            "label": "共用回流线电阻",
+            "min": 0.01,
+            "max": 1,
+            "default": 0.3,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 0.05,
+                "label": "0.05 Ω"
+              },
+              {
+                "value": 0.3,
+                "label": "0.30 Ω"
+              },
+              {
+                "value": 0.5,
+                "label": "0.50 Ω"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_gnd": {
+            "label": "2.5 ms 本地地抬升",
+            "unit": "V"
+          },
+          "v_local": {
+            "label": "2.5 ms MCU 本地输入",
+            "unit": "V"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f01",
+            "url": "/circuit-results/f01.json",
+            "params": {
+              "e": 3.3,
+              "iload": 1,
+              "rret": 0.3
+            }
+          }
+        ],
+        "sourceHash": "23586c5c2bbaa59b2dcf4b06faee89bfafe2ee2c258ff671b1647cc2264e293a",
+        "schematic": {
+          "url": "/circuit-results/f01-schematic.svg",
+          "sourceHash": "23586c5c2bbaa59b2dcf4b06faee89bfafe2ee2c258ff671b1647cc2264e293a"
+        }
+      }
+    },
+    {
+      "id": "f02",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F02 电压源、电流源与内阻",
+      "short": "电源内阻",
+      "ltspice": "ltspice-f02",
+      "summary": "理想电源串联内阻 Ri，在 1 ms 接入负载 RL，观察空载到带载的端电压跌落与负载电流。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f02",
+        "version": "ltspice-native-v1",
+        "title": "F02 电压源、电流源与内阻 · LTspice",
+        "description": "0–1 ms 空载开路，1–5 ms 接入 RL；直接对比电动势 E 与带载端电压 UAB 及内阻压降。",
+        "sourceType": "asc",
+        "asset": "f02.asc",
+        "channels": [
+          {
+            "id": "out",
+            "label": "端电压 A−B",
+            "unit": "V",
+            "spice": "v(out)"
+          },
+          {
+            "id": "src",
+            "label": "理想源电动势",
+            "unit": "V",
+            "spice": "v(src)"
+          },
+          {
+            "id": "i_rl",
+            "label": "负载电流 I(RL)",
+            "unit": "A",
+            "spice": "I(RL)"
+          }
+        ],
+        "defaultProbes": [
+          "out",
+          "i_rl"
+        ],
+        "channelMap": {
+          "v(out)": "out",
+          "v(src)": "src",
+          "I(RL)": "i_rl"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "e": {
+            "type": "enum",
+            "label": "电动势 E",
+            "values": [
+              3.3,
+              5
+            ],
+            "choices": [
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              },
+              {
+                "value": 5,
+                "label": "5 V"
+              }
+            ],
+            "default": 3.3,
+            "unit": "V"
+          },
+          "ri": {
+            "type": "number",
+            "label": "内阻 Ri",
+            "min": 1,
+            "max": 3300,
+            "default": 330,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 1,
+                "label": "1 Ω"
+              },
+              {
+                "value": 100,
+                "label": "100 Ω"
+              },
+              {
+                "value": 330,
+                "label": "330 Ω"
+              },
+              {
+                "value": 1000,
+                "label": "1 kΩ"
+              }
+            ]
+          },
+          "rl": {
+            "type": "number",
+            "label": "负载电阻 RL",
+            "min": 10,
+            "max": 10000,
+            "default": 330,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 100,
+                "label": "100 Ω"
+              },
+              {
+                "value": 330,
+                "label": "330 Ω"
+              },
+              {
+                "value": 1000,
+                "label": "1 kΩ"
+              },
+              {
+                "value": 3300,
+                "label": "3.3 kΩ"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_open": {
+            "label": "空载端电压",
+            "unit": "V"
+          },
+          "v_load": {
+            "label": "带载端电压",
+            "unit": "V"
+          },
+          "i_load": {
+            "label": "带载电流",
+            "unit": "A"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f02",
+            "url": "/circuit-results/f02.json",
+            "params": {
+              "e": 3.3,
+              "ri": 330,
+              "rl": 330
+            }
+          }
+        ],
+        "sourceHash": "c6ad810786ddfb8b5ae7e5617d406bf5eb756525c60af91c5929204d47e139c0",
+        "schematic": {
+          "url": "/circuit-results/f02-schematic.svg",
+          "sourceHash": "c6ad810786ddfb8b5ae7e5617d406bf5eb756525c60af91c5929204d47e139c0"
+        }
+      }
+    },
+    {
+      "id": "f03",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F03 串并联、分压与负载效应",
+      "short": "分压负载效应",
+      "ltspice": "ltspice-f03",
+      "summary": "R1/R2 串联分压在 1 ms 并入负载 RL（或万用表输入阻抗），直观呈现 1.65 V → 1.10 V 的负载效应。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f03",
+        "version": "ltspice-native-v1",
+        "title": "F03 串并联、分压与负载效应 · LTspice",
+        "description": "0–1 ms 空载分压 1.65 V，1 ms 后接入 RL 并联下臂 R2，演示负载效应与仪表测量误差。",
+        "sourceType": "asc",
+        "asset": "f03.asc",
+        "channels": [
+          {
+            "id": "x",
+            "label": "分压点 X",
+            "unit": "V",
+            "spice": "v(x)"
+          },
+          {
+            "id": "i_r1",
+            "label": "上臂电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_r2",
+            "label": "下臂电流 I(R2)",
+            "unit": "A",
+            "spice": "I(R2)"
+          },
+          {
+            "id": "i_rl",
+            "label": "负载电流 I(RL)",
+            "unit": "A",
+            "spice": "I(RL)"
+          }
+        ],
+        "defaultProbes": [
+          "x"
+        ],
+        "channelMap": {
+          "v(x)": "x",
+          "I(R1)": "i_r1",
+          "I(R2)": "i_r2",
+          "I(RL)": "i_rl"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "e": {
+            "type": "enum",
+            "label": "供电 E",
+            "values": [
+              1.8,
+              3.3,
+              5
+            ],
+            "choices": [
+              {
+                "value": 1.8,
+                "label": "1.8 V"
+              },
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              },
+              {
+                "value": 5,
+                "label": "5 V"
+              }
+            ],
+            "default": 3.3,
+            "unit": "V"
+          },
+          "r1": {
+            "type": "number",
+            "label": "上臂 R1",
+            "min": 1000,
+            "max": 200000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 100000,
+                "label": "100 kΩ"
+              },
+              {
+                "value": 200000,
+                "label": "200 kΩ"
+              }
+            ]
+          },
+          "r2": {
+            "type": "number",
+            "label": "下臂 R2",
+            "min": 1000,
+            "max": 200000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 100000,
+                "label": "100 kΩ"
+              },
+              {
+                "value": 200000,
+                "label": "200 kΩ"
+              }
+            ]
+          },
+          "rl": {
+            "type": "number",
+            "label": "负载 / 仪表 RL",
+            "min": 1000,
+            "max": 10000000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 100000,
+                "label": "100 kΩ"
+              },
+              {
+                "value": 1000000,
+                "label": "1 MΩ"
+              },
+              {
+                "value": 10000000,
+                "label": "10 MΩ"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_open": {
+            "label": "空载中点 X",
+            "unit": "V"
+          },
+          "v_load": {
+            "label": "接入 RL 后 X",
+            "unit": "V"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f03",
+            "url": "/circuit-results/f03.json",
+            "params": {
+              "e": 3.3,
+              "r1": 10000,
+              "r2": 10000,
+              "rl": 10000
+            }
+          }
+        ],
+        "sourceHash": "17e971067eca316046b39dfee844edede8ed27c876173ffe326f951180dac76d",
+        "schematic": {
+          "url": "/circuit-results/f03-schematic.svg",
+          "sourceHash": "17e971067eca316046b39dfee844edede8ed27c876173ffe326f951180dac76d"
+        }
+      }
+    },
+    {
+      "id": "f04",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F04 KCL、KVL 与节点法",
+      "short": "节点法查漏电",
+      "ltspice": "ltspice-f04",
+      "summary": "三电阻分压阶梯叠加节点 A 漏电流 Ileak，验证 KCL 电流守恒及 A/B 保持 2:1 的漏电诊断特征。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f04",
+        "version": "ltspice-native-v1",
+        "title": "F04 KCL、KVL 与节点法 · LTspice",
+        "description": "0–1 ms 无漏电（A=2.2 V、B=1.1 V），1 ms 后在 A 点引入漏电流 Ileak，用节点方程核对电压与电流分配。",
+        "sourceType": "asc",
+        "asset": "f04.asc",
+        "channels": [
+          {
+            "id": "a",
+            "label": "节点 A",
+            "unit": "V",
+            "spice": "v(a)"
+          },
+          {
+            "id": "b",
+            "label": "节点 B",
+            "unit": "V",
+            "spice": "v(b)"
+          },
+          {
+            "id": "i_r1",
+            "label": "上臂电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_r2",
+            "label": "中臂电流 I(R2)",
+            "unit": "A",
+            "spice": "I(R2)"
+          },
+          {
+            "id": "i_leak",
+            "label": "A 点漏电 I(Ileak)",
+            "unit": "A",
+            "spice": "I(Ileak)"
+          }
+        ],
+        "defaultProbes": [
+          "a",
+          "b"
+        ],
+        "channelMap": {
+          "v(a)": "a",
+          "v(b)": "b",
+          "I(R1)": "i_r1",
+          "I(R2)": "i_r2",
+          "I(Ileak)": "i_leak"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "e": {
+            "type": "enum",
+            "label": "供电 E",
+            "values": [
+              3.3,
+              5
+            ],
+            "choices": [
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              },
+              {
+                "value": 5,
+                "label": "5 V"
+              }
+            ],
+            "default": 3.3,
+            "unit": "V"
+          },
+          "r": {
+            "type": "number",
+            "label": "阶梯电阻 R",
+            "min": 1000,
+            "max": 100000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 4700,
+                "label": "4.7 kΩ"
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 47000,
+                "label": "47 kΩ"
+              }
+            ]
+          },
+          "ileak": {
+            "type": "number",
+            "label": "A 点漏电流",
+            "min": 0,
+            "max": 0.00025,
+            "default": 0.00006,
+            "unit": "A",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 μA"
+              },
+              {
+                "value": 0.00006,
+                "label": "60 μA"
+              },
+              {
+                "value": 0.00009,
+                "label": "90 μA"
+              },
+              {
+                "value": 0.00015,
+                "label": "150 μA"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "va_leak": {
+            "label": "漏电后节点 A",
+            "unit": "V"
+          },
+          "vb_leak": {
+            "label": "漏电后节点 B",
+            "unit": "V"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f04",
+            "url": "/circuit-results/f04.json",
+            "params": {
+              "e": 3.3,
+              "r": 10000,
+              "ileak": 0.00006
+            }
+          }
+        ],
+        "sourceHash": "7d98044ecce5cebe1e0cdb9fdc7a1e745fff6190223a15383bf22a0636a74d64",
+        "schematic": {
+          "url": "/circuit-results/f04-schematic.svg",
+          "sourceHash": "7d98044ecce5cebe1e0cdb9fdc7a1e745fff6190223a15383bf22a0636a74d64"
+        }
+      }
+    },
+    {
+      "id": "f05",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F05 戴维南与诺顿等效",
+      "short": "戴维南与诺顿",
+      "ltspice": "ltspice-f05",
+      "summary": "原网络（6 V / 2 kΩ / 2 kΩ）、戴维南（3 V 串 1 kΩ）与诺顿（3 mA 并 1 kΩ）同图接相同负载 RL，实证端口完全重合。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f05",
+        "version": "ltspice-native-v1",
+        "title": "F05 戴维南与诺顿等效 · LTspice",
+        "description": "三组模型同步在 1 ms 接入 RL：端口电压曲线重合到数值精度，切电流探针可对比内部电流差异。",
+        "sourceType": "asc",
+        "asset": "f05.asc",
+        "channels": [
+          {
+            "id": "v_orig",
+            "label": "原网络端口",
+            "unit": "V",
+            "spice": "v(v_orig)"
+          },
+          {
+            "id": "v_th",
+            "label": "戴维南端口",
+            "unit": "V",
+            "spice": "v(v_th)"
+          },
+          {
+            "id": "v_nor",
+            "label": "诺顿端口",
+            "unit": "V",
+            "spice": "v(v_nor)"
+          },
+          {
+            "id": "i_rl1",
+            "label": "负载电流 I(RL1)",
+            "unit": "A",
+            "spice": "I(RL1)"
+          },
+          {
+            "id": "i_rn",
+            "label": "诺顿内阻 I(Rn)",
+            "unit": "A",
+            "spice": "I(Rn)"
+          }
+        ],
+        "defaultProbes": [
+          "v_orig",
+          "v_th",
+          "v_nor"
+        ],
+        "channelMap": {
+          "v(v_orig)": "v_orig",
+          "v(v_th)": "v_th",
+          "v(v_nor)": "v_nor",
+          "I(RL1)": "i_rl1",
+          "I(Rn)": "i_rn"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "rl": {
+            "type": "number",
+            "label": "外接负载 RL",
+            "min": 250,
+            "max": 10000,
+            "default": 1000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 500,
+                "label": "500 Ω"
+              },
+              {
+                "value": 1000,
+                "label": "1 kΩ"
+              },
+              {
+                "value": 2000,
+                "label": "2 kΩ"
+              },
+              {
+                "value": 4000,
+                "label": "4 kΩ"
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_port": {
+            "label": "带载端口电压",
+            "unit": "V"
+          },
+          "i_load": {
+            "label": "负载电流 IL",
+            "unit": "A"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f05",
+            "url": "/circuit-results/f05.json",
+            "params": {
+              "rl": 1000
+            }
+          }
+        ],
+        "sourceHash": "bdb91d8c1338a1ada31bdbb9ed82fca050442e1c6edab1a541259e4a505c2ec6",
+        "schematic": {
+          "url": "/circuit-results/f05-schematic.svg",
+          "sourceHash": "bdb91d8c1338a1ada31bdbb9ed82fca050442e1c6edab1a541259e4a505c2ec6"
+        }
+      }
+    },
+    {
+      "id": "f06",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F06 输入输出阻抗与数字电平",
+      "short": "上拉与电平窗",
+      "ltspice": "ltspice-f06",
+      "summary": "3.3 V 上拉电阻 Rp 叠加 200 pF 走线电容与输入漏电流 Ileak，检验按下限流与释放后 5 μs 是否跨过 VIH = 2.31 V。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f06",
+        "version": "ltspice-native-v1",
+        "title": "F06 输入输出阻抗与数字电平 · LTspice",
+        "description": "0–2 μs 按键拉低检查限流，2 μs 释放后观察漏电流压降与 5 μs 判高裕量。",
+        "sourceType": "asc",
+        "asset": "f06.asc",
+        "channels": [
+          {
+            "id": "x",
+            "label": "输入引脚 X",
+            "unit": "V",
+            "spice": "v(x)"
+          },
+          {
+            "id": "i_rp",
+            "label": "上拉电流 I(Rp)",
+            "unit": "A",
+            "spice": "I(Rp)"
+          },
+          {
+            "id": "i_cbus",
+            "label": "走线电容 I(Cbus)",
+            "unit": "A",
+            "spice": "I(Cbus)"
+          }
+        ],
+        "defaultProbes": [
+          "x"
+        ],
+        "channelMap": {
+          "v(x)": "x",
+          "I(Rp)": "i_rp",
+          "I(Cbus)": "i_cbus"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.000012
+        },
+        "params": {
+          "rp": {
+            "type": "number",
+            "label": "上拉电阻 Rp",
+            "min": 2000,
+            "max": 60000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 4700,
+                "label": "4.7 kΩ"
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 22000,
+                "label": "22 kΩ"
+              },
+              {
+                "value": 33000,
+                "label": "33 kΩ"
+              },
+              {
+                "value": 47000,
+                "label": "47 kΩ"
+              }
+            ]
+          },
+          "ileak": {
+            "type": "number",
+            "label": "输入漏电流",
+            "min": 0,
+            "max": 0.0001,
+            "default": 0.00002,
+            "unit": "A",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 μA"
+              },
+              {
+                "value": 0.00002,
+                "label": "20 μA"
+              },
+              {
+                "value": 0.00005,
+                "label": "50 μA"
+              }
+            ]
+          },
+          "cbus": {
+            "type": "number",
+            "label": "走线总电容",
+            "min": 5e-11,
+            "max": 1e-9,
+            "default": 2e-10,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 1e-10,
+                "label": "100 pF"
+              },
+              {
+                "value": 2e-10,
+                "label": "200 pF"
+              },
+              {
+                "value": 4.7e-10,
+                "label": "470 pF"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_5us": {
+            "label": "释放 5 μs 电压",
+            "unit": "V"
+          },
+          "i_hold": {
+            "label": "按下稳态电流",
+            "unit": "A"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f06",
+            "url": "/circuit-results/f06.json",
+            "params": {
+              "rp": 10000,
+              "ileak": 0.00002,
+              "cbus": 2e-10
+            }
+          }
+        ],
+        "sourceHash": "60a02533eb18fe5f22cf762f679bdf404ba59a64bce036e9d91fe9a2dce1140e",
+        "schematic": {
+          "url": "/circuit-results/f06-schematic.svg",
+          "sourceHash": "60a02533eb18fe5f22cf762f679bdf404ba59a64bce036e9d91fe9a2dce1140e"
+        }
+      }
+    },
+    {
+      "id": "f07",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F07 电容、电感与储能",
+      "short": "容感储能释放",
+      "ltspice": "ltspice-f07",
+      "summary": "同图对比电容 C₁(3.3 V)→C₂(0 V) 合并电荷重分配与电感 L₁(33 mA) 闭环放能，实证电容电压与电感电流不可突变。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f07",
+        "version": "ltspice-native-v1",
+        "title": "F07 电容、电感与储能 · LTspice",
+        "description": "左路 0.5 ms 闭合合并电容验证 Uf=C1·U0/(C1+C2) 与能量耗散；右路展示电感放能时电流连续、电压反向跳变。",
+        "sourceType": "asc",
+        "asset": "f07.asc",
+        "channels": [
+          {
+            "id": "c1",
+            "label": "满电电容 C₁",
+            "unit": "V",
+            "spice": "v(c1)"
+          },
+          {
+            "id": "c2",
+            "label": "空电容 C₂",
+            "unit": "V",
+            "spice": "v(c2)"
+          },
+          {
+            "id": "ul",
+            "label": "电感放能电压",
+            "unit": "V",
+            "spice": "v(ul)"
+          },
+          {
+            "id": "i_r1",
+            "label": "合并电流 I(R1)",
+            "unit": "A",
+            "spice": "I(R1)"
+          },
+          {
+            "id": "i_l1",
+            "label": "电感电流 I(L1)",
+            "unit": "A",
+            "spice": "I(L1)"
+          }
+        ],
+        "defaultProbes": [
+          "c1",
+          "c2",
+          "ul"
+        ],
+        "channelMap": {
+          "v(c1)": "c1",
+          "v(c2)": "c2",
+          "v(ul)": "ul",
+          "I(R1)": "i_r1",
+          "I(L1)": "i_l1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.003
+        },
+        "params": {
+          "c2": {
+            "type": "number",
+            "label": "第二电容 C₂",
+            "min": 2.5e-8,
+            "max": 4e-7,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 5e-8,
+                "label": "50 nF"
+              },
+              {
+                "value": 1e-7,
+                "label": "100 nF"
+              },
+              {
+                "value": 2e-7,
+                "label": "200 nF"
+              },
+              {
+                "value": 4e-7,
+                "label": "400 nF"
+              }
+            ]
+          },
+          "r": {
+            "type": "number",
+            "label": "合并电阻 R1",
+            "min": 100,
+            "max": 10000,
+            "default": 1000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 100,
+                "label": "100 Ω"
+              },
+              {
+                "value": 1000,
+                "label": "1 kΩ"
+              },
+              {
+                "value": 4700,
+                "label": "4.7 kΩ"
+              }
+            ]
+          },
+          "l": {
+            "type": "number",
+            "label": "放能电感 L1",
+            "min": 0.01,
+            "max": 0.5,
+            "default": 0.1,
+            "unit": "H",
+            "choices": [
+              {
+                "value": 0.05,
+                "label": "50 mH"
+              },
+              {
+                "value": 0.1,
+                "label": "100 mH"
+              },
+              {
+                "value": 0.2,
+                "label": "200 mH"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "v_final": {
+            "label": "合并终压 Uf",
+            "unit": "V"
+          },
+          "il_1tau": {
+            "label": "1 ms 电感电流",
+            "unit": "A"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f07",
+            "url": "/circuit-results/f07.json",
+            "params": {
+              "c2": 1e-7,
+              "r": 1000,
+              "l": 0.1
+            }
+          }
+        ],
+        "sourceHash": "5279b69c84789a175d187060701e8477845877614a6bbebc95a7264595c2d1e8",
+        "schematic": {
+          "url": "/circuit-results/f07-schematic.svg",
+          "sourceHash": "5279b69c84789a175d187060701e8477845877614a6bbebc95a7264595c2d1e8"
+        }
+      }
+    },
+    {
+      "id": "f08",
+      "engine": "declarative",
+      "category": "电路基础 F01–F08",
+      "title": "F08 一阶暂态与初始条件",
+      "short": "非零初值暂态",
+      "ltspice": "ltspice-f08",
+      "summary": "可调初值 U₀、终值 U∞ 与 R/C 的一阶 RC 暂态模型，实测过门限时刻及最坏容差角。",
+      "combo": [
+        "circuitBench",
+        "externalPlot"
+      ],
+      "ltspiceSpec": {
+        "id": "ltspice-f08",
+        "version": "ltspice-native-v1",
+        "title": "F08 一阶暂态与初始条件 · LTspice",
+        "description": "默认 U₀=0.8 V → U∞=3.3 V、10 kΩ × 100 nF，实测 u(1τ)=2.380 V、到达 2.31 V 时刻 0.926 ms。",
+        "sourceType": "asc",
+        "asset": "f08.asc",
+        "channels": [
+          {
+            "id": "u",
+            "label": "电容电压 u(t)",
+            "unit": "V",
+            "spice": "v(u)"
+          },
+          {
+            "id": "src",
+            "label": "终值激励 U∞",
+            "unit": "V",
+            "spice": "v(src)"
+          },
+          {
+            "id": "i_c1",
+            "label": "电容电流 I(C1)",
+            "unit": "A",
+            "spice": "I(C1)"
+          }
+        ],
+        "defaultProbes": [
+          "u",
+          "src"
+        ],
+        "channelMap": {
+          "v(u)": "u",
+          "v(src)": "src",
+          "I(C1)": "i_c1"
+        },
+        "analysis": {
+          "kind": "transient",
+          "start": 0,
+          "end": 0.005
+        },
+        "params": {
+          "u0": {
+            "type": "number",
+            "label": "初值 U₀",
+            "min": 0,
+            "max": 3.3,
+            "default": 0.8,
+            "unit": "V",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 V"
+              },
+              {
+                "value": 0.8,
+                "label": "0.8 V"
+              },
+              {
+                "value": 1.65,
+                "label": "1.65 V"
+              },
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              }
+            ]
+          },
+          "uinf": {
+            "type": "number",
+            "label": "终值 U∞",
+            "min": 0,
+            "max": 3.3,
+            "default": 3.3,
+            "unit": "V",
+            "choices": [
+              {
+                "value": 0,
+                "label": "0 V"
+              },
+              {
+                "value": 1.65,
+                "label": "1.65 V"
+              },
+              {
+                "value": 3.3,
+                "label": "3.3 V"
+              }
+            ]
+          },
+          "r": {
+            "type": "number",
+            "label": "串联电阻 R1",
+            "min": 1000,
+            "max": 47000,
+            "default": 10000,
+            "unit": "Ω",
+            "choices": [
+              {
+                "value": 4700,
+                "label": "4.7 kΩ"
+              },
+              {
+                "value": 9500,
+                "label": "9.5 kΩ (-5%)"
+              },
+              {
+                "value": 10000,
+                "label": "10 kΩ"
+              },
+              {
+                "value": 10500,
+                "label": "10.5 kΩ (+5%)"
+              },
+              {
+                "value": 20000,
+                "label": "20 kΩ"
+              }
+            ]
+          },
+          "c": {
+            "type": "number",
+            "label": "电容 C1",
+            "min": 1e-8,
+            "max": 2.2e-7,
+            "default": 1e-7,
+            "unit": "F",
+            "choices": [
+              {
+                "value": 8e-8,
+                "label": "80 nF (-20%)"
+              },
+              {
+                "value": 1e-7,
+                "label": "100 nF"
+              },
+              {
+                "value": 1.2e-7,
+                "label": "120 nF (+20%)"
+              },
+              {
+                "value": 2.2e-7,
+                "label": "220 nF"
+              }
+            ]
+          }
+        },
+        "measurements": {
+          "u_1tau": {
+            "label": "1τ 时刻电压",
+            "unit": "V"
+          },
+          "t_th": {
+            "label": "过门限时刻",
+            "unit": "s"
+          }
+        },
+        "snapshots": [
+          {
+            "key": "f08",
+            "url": "/circuit-results/f08.json",
+            "params": {
+              "u0": 0.8,
+              "uinf": 3.3,
+              "r": 10000,
+              "c": 1e-7
+            }
+          }
+        ],
+        "sourceHash": "3bbf1a26bc959e486b37c11d7ec4e3df4df1b928c456750e3ec7170c1c1cd899",
+        "schematic": {
+          "url": "/circuit-results/f08-schematic.svg",
+          "sourceHash": "3bbf1a26bc959e486b37c11d7ec4e3df4df1b928c456750e3ec7170c1c1cd899"
+        }
+      }
+    }
+  ]
+}

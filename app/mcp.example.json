@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mathboard": {
+      "command": "node",
+      "args": ["D:\\MathBoard\\app\\mcp.mjs"]
+    }
+  }
+}

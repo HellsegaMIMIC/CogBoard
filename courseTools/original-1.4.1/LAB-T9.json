@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-LAB-T9",
+  "title": "T9 · 证明依赖图实验室",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "T9     /     临时撤下一条假设，哪些结论还可保留？"
+    },
+    {
+      "id": "lab",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "base",
+            "title": "共享指标的成本",
+            "kind": "definition",
+            "quantifier": "每个独立指标各算一次",
+            "conditions": "固定有限非空平面点集 S，Y 是共享指标乘积",
+            "conclusion": "w(Y) = Σ Δ(I) log₂ d",
+            "source": "main.tex L175–188",
+            "explain": "单点的半周长为 0，线段取长度。只对共享指标直接计价，不给一般 Z 赋这个值。",
+            "object": "ATG-05",
+            "status": "定义"
+          },
+          {
+            "id": "planar",
+            "title": "两种误差的平面估计",
+            "kind": "theorem",
+            "quantifier": "每个满足条件的分解",
+            "conditions": "Y=Z+G+L，2ᵇZ 为整数，G∈2ᑫℤ，b≥0、q≥1 均为整数，t = α+β < 1",
+            "conclusion": "(1−t)(𝒫(Y)−𝒫(Z)) ≤ t·diam(S)·log₂D + Δ(S)·log₂3",
+            "source": "thm:geometric-cost · L234–268",
+            "explain": "共享 Y 有 𝒫(Y)=w(Y)。α=log₂(1+3‖L‖/‖Y‖)，β=b/(b+q)。平面结果引用第三部分存在性，不由一刀的秩直接推出。",
+            "object": "ATG-09",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "vanish",
+            "title": "误差按份消失",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "固定 Y 的 n 次幂，满足逐格分解条件",
+            "conclusion": "bₙ/qₙ → 0 且 ‖Lₙ‖/‖Y‖ⁿ → 0",
+            "source": "cor:no-saving · L279–284",
+            "explain": "于是 α、β 均趋于 0，充分大时分母为正。不能靠有限表格证明这一点。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "spectrum",
+            "title": "每份谱下界",
+            "kind": "corollary",
+            "quantifier": "取 n 的下极限",
+            "conditions": "Dₙ=Dⁿ，w(Y⊗ⁿ)=nw(Y)",
+            "conclusion": "liminf 𝒫(Zₙ)/n ≥ w(Y)",
+            "source": "cor:no-saving · L279–293",
+            "explain": "将平面估计除以 n。含 t 的项因 t→0 而趋零，常数项被 n 摊薄。此步不需要限制求和项数。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "sum",
+            "title": "分块直和给出上界",
+            "kind": "lemma",
+            "quantifier": "对每个兼容泛函，界与泛函无关",
+            "conditions": "Zₙ 是 mₙ 项线乘积分别在各点做局部线性映射后的和",
+            "conclusion": "𝒫(Zₙ) ≤ 最大单项线成本 + Δ(S) log₂mₙ",
+            "source": "cor:no-saving · L294–301",
+            "explain": "先分块，再在各点把各块映到共同输出。限制单调性和取对数前的可加性给出逐泛函上界，统一上界可取上确界；单点情形单独平凡。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "terms",
+            "title": "求和项数次指数",
+            "kind": "assumption",
+            "quantifier": "n → ∞",
+            "conditions": "mₙ 为正整数",
+            "conclusion": "log₂mₙ = o(n)",
+            "source": "cor:no-saving · L285–287",
+            "explain": "删除这一条，谱下界仍在，但除以 n 后的项数损失不一定消失。",
+            "object": "ATG-07",
+            "status": "待核实的前提"
+          },
+          {
+            "id": "max",
+            "title": "至少有一项不能省",
+            "kind": "corollary",
+            "quantifier": "对每个充分大的 n，至少存在一项；它可以随 n 改变",
+            "conditions": "谱下界、直和上界和次指数项数假设同时有效",
+            "conclusion": "最大单项线成本 ≥ n w(Y) − o(n)",
+            "source": "cor:no-saving · L279–302",
+            "explain": "并未说每一项都贵，也没有给出精确有限最优值或可达构造。",
+            "object": "ATG-10",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "rank",
+            "title": "固定切分的秩估计",
+            "kind": "theorem",
+            "quantifier": "任取一个非平凡切分",
+            "conditions": "逐格分解，实相对误差 ε < 1",
+            "conclusion": "R ≥ (1−ε²)r·(q−log₂(1+ε/√(1−ε²)))/(q+b)",
+            "source": "thm:robust-cut-rank · L458–473",
+            "explain": "整除给非零子式下界；实范数给上界。这与平面估计是两条不同的路径。",
+            "object": "ATG-11",
+            "status": "预印本陈述 · 未独立复证"
+          },
+          {
+            "id": "experiment",
+            "title": "一个可动的分解",
+            "kind": "example",
+            "quantifier": "一个例子",
+            "conditions": "可自行更换各格",
+            "conclusion": "仅用于检查条件，不确认一般命题",
+            "source": "白板 T8",
+            "explain": "试将 256 改成 255；再恢复并把 1/4 改成 1/2。观察两种失败分别发生在哪里。",
+            "object": "ATG-09",
+            "status": "例证，非证明"
+          }
+        ],
+        "edges": [
+          {
+            "from": "base",
+            "to": "planar",
+            "kind": "logic"
+          },
+          {
+            "from": "planar",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "vanish",
+            "to": "spectrum",
+            "kind": "logic"
+          },
+          {
+            "from": "spectrum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "sum",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "terms",
+            "to": "max",
+            "kind": "logic"
+          },
+          {
+            "from": "base",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "planar",
+            "kind": "read"
+          },
+          {
+            "from": "experiment",
+            "to": "planar",
+            "kind": "example"
+          }
+        ],
+        "removed": [],
+        "focus": "max",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "换题 · 勾股与逆命题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "right",
+            "title": "已知夹角为直角",
+            "kind": "assumption",
+            "conditions": "欧氏三角形，夹边 a、b，对边 c",
+            "status": "给定"
+          },
+          {
+            "id": "pyth",
+            "title": "勾股定理",
+            "kind": "theorem",
+            "quantifier": "每个欧氏直角三角形",
+            "conclusion": "a²+b²=c²",
+            "explain": "作斜边上的高，用相似三角形得到 a²、b² 分别是斜边长乘两段投影长。两式相加。",
+            "status": "几何课例 · 需自证"
+          },
+          {
+            "id": "length",
+            "title": "已知三边平方关系",
+            "kind": "assumption",
+            "conditions": "欧氏三角形的三条边为 a、b、c",
+            "conclusion": "a²+b²=c²",
+            "status": "给定"
+          },
+          {
+            "id": "inverse",
+            "title": "逆命题",
+            "kind": "theorem",
+            "conclusion": "边 c 所对角为直角",
+            "explain": "另造以 a、b 为直角边的三角形。由已证勾股定理及给定关系，斜边相同；三边全等。",
+            "status": "几何课例 · 使用另一张直角三角形"
+          },
+          {
+            "id": "ex",
+            "title": "3、4、5",
+            "kind": "example",
+            "conclusion": "3²+4²=5²",
+            "status": "算例"
+          }
+        ],
+        "edges": [
+          {
+            "from": "right",
+            "to": "pyth",
+            "kind": "logic"
+          },
+          {
+            "from": "length",
+            "to": "inverse",
+            "kind": "logic"
+          },
+          {
+            "from": "ex",
+            "to": "inverse",
+            "kind": "example"
+          },
+          {
+            "from": "pyth",
+            "to": "inverse",
+            "kind": "read"
+          }
+        ],
+        "removed": [],
+        "focus": "inverse",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在研习栏",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "左：最小实例      右：勾股与逆命题     ·     两者独立，可任意修改。"
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "LAB-T9",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

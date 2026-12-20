@@ -1,0 +1,213 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-03",
+  "title": "ATG 03 · 同时选，还是二选一？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1191,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "03     /     两只二档开关的“积”和“直和”都给四个位置，它们相同吗？"
+    },
+    {
+      "id": "A",
+      "type": "matrix",
+      "x": 0,
+      "y": 64,
+      "w": 305,
+      "h": 199,
+      "name": "红 · A",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "B",
+      "type": "matrix",
+      "x": 0,
+      "y": 275,
+      "w": 305,
+      "h": 199,
+      "name": "蓝 · B",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "combine",
+      "type": "atg",
+      "x": 337,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "product",
+        "pairs": [],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 780,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1191,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-A-value-combine-left",
+      "from": "A.value",
+      "to": "combine.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-B-value-combine-right",
+      "from": "B.value",
+      "to": "combine.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-combine-tensor-table-tensor",
+      "from": "combine.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-03",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

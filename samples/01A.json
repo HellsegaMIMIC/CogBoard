@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-0b2b0b1c-b330",
+  "title": "01A · 两个电容，三种初态",
+  "revision": 2,
+  "viewport": {
+    "x": 45,
+    "y": 76.21851851851852,
+    "zoom": 0.937037037037037
+  },
+  "nodes": [
+    {
+      "id": "head",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1080,
+      "h": 60,
+      "name": "01 A    /    只",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dbe9ff",
+      "text": "01 A    /    只给 A 充电，B 的电压为什么会先升后降？     ·     先预测，再播放"
+    },
+    {
+      "id": "experiment",
+      "type": "rc",
+      "x": 0,
+      "y": 82,
+      "w": 722,
+      "h": 470,
+      "name": "实验台 · 三个电阻均为 R，两个电容均为 C",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "initial": [
+        1,
+        0
+      ],
+      "time": 0,
+      "speed": 1,
+      "step": 0
+    },
+    {
+      "id": "predict",
+      "type": "rect",
+      "x": 744,
+      "y": 82,
+      "w": 336,
+      "h": 144,
+      "name": "①  单侧充电\n初态 (1,",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e7efff",
+      "text": "①  单侧充电\n初态 (1, 0) V。刚接通时，B 从哪条支路获得电流？什么时候停止上升？"
+    },
+    {
+      "id": "compare",
+      "type": "rect",
+      "x": 744,
+      "y": 246,
+      "w": 336,
+      "h": 150,
+      "name": "②  同向等幅  vs  反",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d7f4ec",
+      "text": "②  同向等幅  vs  反向等幅\n分别回到起点，比较相同时间内 |A| 的下降幅度。中间电阻上各有多大压差？"
+    },
+    {
+      "id": "transfer",
+      "type": "rect",
+      "x": 744,
+      "y": 416,
+      "w": 336,
+      "h": 136,
+      "name": "③  交换两端\n先猜两条曲线",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e7efff",
+      "text": "③  交换两端\n先猜两条曲线怎样变化，再验证。能否只看电路的对称性来解释？"
+    },
+    {
+      "id": "note",
+      "type": "rect",
+      "x": 0,
+      "y": 574,
+      "w": 722,
+      "h": 100,
+      "name": "我的判断  ·  双击写下理",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff1cf",
+      "text": "我的判断  ·  双击写下理由，再做实验。"
+    },
+    {
+      "id": "next",
+      "type": "rect",
+      "x": 744,
+      "y": 574,
+      "w": 336,
+      "h": 100,
+      "name": "下一张  →  01 B\n用",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e9e3ff",
+      "text": "下一张  →  01 B\n用两个数描述整个电路的状态。"
+    }
+  ],
+  "edges": [],
+  "selection": []
+}

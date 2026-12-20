@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-03",
+  "title": "ATG 03 · 同时选，还是二选一？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1191,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "03     /     两只二档开关的“积”和“直和”都给四个位置，它们相同吗？"
+    },
+    {
+      "id": "A",
+      "type": "matrix",
+      "x": 0,
+      "y": 64,
+      "w": 305,
+      "h": 199,
+      "name": "红 · A",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "B",
+      "type": "matrix",
+      "x": 0,
+      "y": 275,
+      "w": 305,
+      "h": 199,
+      "name": "蓝 · B",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "combine",
+      "type": "atg",
+      "x": 337,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "product",
+        "pairs": [],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 780,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1191,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "给红开关和蓝开关各一张共享表。现在有两种接单方法：每张单都填红、蓝两个读数；或者先选红单或蓝单，然后只填一种读数。两种表偶然一样宽，不能说明规则相同。\n\n1　在组合卡比对“积”和“直和”的输出格。用两种颜色标出一对索引及一个分块索引。\n2　把第二张输入矩阵改成 3×3 单位矩阵。重新比较输出的行数。\n3　改一个输入的非零值，让输出不再只由 0 和 1 组成。点一格解释它来自相乘还是原块照搬。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "看表格尺寸往往不够。给每个位置写上来源标签，才分得清是同时做两件事，还是在两种方案之间选一件。\n\nA⊗B 读“张量积”。按点配对时，行号用 (i,k)，列号用 (j,l)，格子是 AᵢⱼBₖₗ。例如 A₁₁=2、B₀₀=3，配对格得到 6。\n\nA⊕B 读“分块直和”。先给每个点两个不重叠的编号段。行列都选 A 就读 A，都选 B 就读 B，混合就填零。它与逐格的 A+B 不同。\n\n两张二阶单位矩阵的积与直和恰好都能写成四阶单位矩阵。若据此断言规则相同，换尺寸或改一个系数便能推翻。后面要把多种方案相加时，会先用直和保留项的身份。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　每一行的标签是“一对档位”，还是“块号加一个档位”？\n2　先写完整的 (红,蓝) 标签，再写红 0、红 1、蓝 0、蓝 1、蓝 2。\n3　直和的行列如果落在不同块，没有任何一项能同时供给它们。\n\n变式：两批传感器分别有 3 和 5 个编号。同步读一对设备需要几个标签？只需记录哪批的哪台设备又要几个？",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "二、三档对应 6 对和 5 个带批次的单项。直和混合块为零，不是把原块逐项相乘。迁移：15 与 8。可以追问用 8 个编号怎样表示第 10 对，逼出两类问题的差别。\n\n参考：预印本第 2 页，TeX L234–251。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "基是能唯一拼出每个向量的一组方向。二档用 e₀=(1,0)，e₁=(0,1)。读作“第零、第一基向量”。张量格 010 指 e₀⊗e₁⊗e₀ 的系数；不是二进制整数 2。\n\n端口是读数位置。两个端口读同一只开关，就算电线有两根，也只作一次选择。0 和 1 在这里是档位编号，不是电压值。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-A-value-combine-left",
+      "from": "A.value",
+      "to": "combine.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-B-value-combine-right",
+      "from": "B.value",
+      "to": "combine.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-combine-tensor-table-tensor",
+      "from": "combine.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-03",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

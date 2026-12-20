@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-LAB-T6",
+  "title": "T6 · 多重度量实验室",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "T6     /     因子 2 的全体次数，够证明一个数是整数吗？"
+    },
+    {
+      "id": "lab",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "多重度量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "8",
+        "b": "1/8",
+        "p": 2,
+        "q": 3,
+        "trace": false
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "换题 · 周期余数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "37",
+        "b": "13",
+        "p": 2,
+        "q": 4,
+        "trace": false
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在研习栏",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "左：最小实例      右：周期余数     ·     两者独立，可任意修改。"
+    },
+    {
+      "id": "teach-experiment",
+      "type": "text",
+      "name": "实验与迁移",
+      "text": "比较 8、1/8、8/3。判定整数倍之前先约分。\n\n周期余数：两个计数器读数 37 与 13。按 2、4、8、16 的余数逐层比较，在哪一层首次分离？",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "差为 24，v₂=3，模 8 仍相同，模 16 不同。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "LAB-T6",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-12",
+  "title": "ATG 12 · 把共轭的读数加起来",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "12     /     为什么一个嵌入上的好近似，可能限制另一些嵌入上的选择？"
+    },
+    {
+      "id": "metric",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "ℚ(√2) · 观察两个嵌入",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "1",
+        "b": "1",
+        "p": 2,
+        "q": 3,
+        "trace": true
+      }
+    },
+    {
+      "id": "proof",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "target",
+            "title": "目标与规模",
+            "kind": "assumption",
+            "conditions": "X 共享乘积，支撑之并 S。K 的次数、判别式及 P、H、g 满足 §16。",
+            "conclusion": "1≤Δ(S)≤3，w=𝒫(X)，T 与 X 同型且 size(T)≤H",
+            "source": "L5595–5705，L5827–5849",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "certificate",
+            "title": "全部嵌入的证书",
+            "kind": "assumption",
+            "conditions": "每个数域嵌入 σ:K→ℂ 下的张量 σ(T)",
+            "conclusion": "具有界 w+1 的多项式证书，要求对全部复赋值有效",
+            "source": "L5931–5947 (i)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "distinguished",
+            "title": "特殊嵌入",
+            "kind": "assumption",
+            "conditions": "一个特殊嵌入 ι；取第一种情形",
+            "conclusion": "‖ι(T)−X‖F≤2^(−P^(1/5))",
+            "source": "L5931–5947 (ii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "others",
+            "title": "其他地方同时改善",
+            "kind": "assumption",
+            "conditions": "排除特殊地方的总权重 ρ>0 的阿基米德地方；ρQ≥H/g⁴，Q≤2^poly",
+            "conclusion": "达到 Q 比特近似，并且近似项有界 w−g 的证书",
+            "source": "L5931–5947 (iii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "bound",
+            "title": "模障碍引理",
+            "kind": "lemma",
+            "conditions": "前面双误差估计及引理的增长、精度条件",
+            "conclusion": "排除满足全部界的一族分解",
+            "source": "L5720–5826",
+            "object": "ATG-09",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "trace",
+            "title": "两个嵌入的小例",
+            "kind": "example",
+            "conditions": "K=ℚ(√2)",
+            "conclusion": "迹 2a 帮助理解整数约束，并不验证增长和精度假设。",
+            "source": "教学例，不是原文论证",
+            "object": "metric",
+            "quantifier": "一个二次数域的教学例",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "transfer",
+            "title": "定理 16.4 · 阿基米德转移",
+            "kind": "theorem",
+            "conditions": "假定这样的序列存在，经张量幂、迹乘子和截断构造被排除的分解。",
+            "conclusion": "不存在同时满足条件的序列。另有同余目标版本，见原文。",
+            "source": "L5931–6072",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          }
+        ],
+        "edges": [
+          {
+            "from": "target",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "certificate",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "distinguished",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "others",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "bound",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "trace",
+            "to": "transfer",
+            "kind": "example"
+          }
+        ],
+        "removed": [],
+        "focus": "transfer",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "同一个代数数在不同嵌入下会有不同读数，却不能任意分别指定。先观察一对共轭数的迹，再回到论文：它要排除的不是某个单点的读数，而是一整组同时成立的近似与证书条件。\n\n1　在迹实验令 a=1、b=1，分别读出两个嵌入，先在纸上相加再对照。\n2　令 a=1/3、b=0，不要改变所在数域。把 b 改为 1，观察为什么迹不变。\n3　在依赖图找到定理 16.4，分出目标、证书、特殊嵌入和其他地方上的条件。移除一条，区分“不能引用”和“反例”。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "迹提供不同嵌入之间的联系。教学小例只说明为什么会出现整数约束。论文对张量幂另选乘子、截断并控制误差，才能把近似问题送回双误差下界。\n\n在 K=ℚ(√2) 中，Tr(a+b√2)=(a+b√2)+(a−b√2)=2a。“迹”是全部嵌入值之和。代数整数的迹必为整数，但“迹是整数”不是充分条件，例如 1/2 的迹是 1，它不是代数整数。\n\n预印本第四部分定理 16.4 的第一种情形：J 趋于无穷，X 是非空共享乘积，支撑并集为 S；1≤Δ(S)≤3，log₂Dₓ 受多项式界。设 w=𝒫(X)，P 超多项式而 log₂P 受多项式界；数域次数和判别式根的对数满足原文增长条件。\n\n令 1/poly≤g=o(1)、P≤H≤2^poly。假想同型 K 上张量 T 的大小不超过 H，各嵌入均有界为 w+1 的多项式证书；在一个特殊嵌入对 X 的 F 范数误差不超过 2^(−P^(1/5))。\n\n在排除该特殊地方之外、总权重 ρ>0 的阿基米德地方上，还要有 Q 比特近似，近似张量有 w−g 证书，Q≤2^poly 且 ρQ≥H/g⁴。定理排除同时满足这些条件的序列。证书界要对参数的每个复赋值都有效，规模限制见定义及原文。\n\n局限：这里仅展开第一种情形。原文另允许同余整数目标，须追加条件。本课的两个数不是这种序列；没有证明任意共轭值都不能一起逼近，也没有解决黎曼猜想。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　两个嵌入都固定有理数，改变的是 √2 的符号。\n2　代数整数满足首一整系数多项式。1+√2 满足 x²−2x−1=0。\n3　看原文条件 (iii) 里的 ρQ。一个精度很好的点，与足够权重的一组地方不是同一要求。\n\n变式：仍在 ℚ(√2) 中，比较 3−2√2 与 1/2 的迹。只知道迹是整数，能否推出 16.4 的证书与精度条件？",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "初始迹 2；1/3 的迹 2/3。迁移中迹是 6 和 1，后者不是代数整数。不能从整数迹得到多项式证书或各地方的精度。能说清“与其他条件不能同时存在”而非“任意近似不可能”，才抓住了排除结论。\n\n参考：预印本第 79 页，TeX L5931–5958。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "数域是有理数域 ℚ 的有限次扩张。ℚ(√2) 里的数可写成 a+b√2，a,b 都是有理数。保持加乘和 1 的嵌入只能把 √2 送往 x²=2 的根：+√2 或 −√2。迹取全部嵌入之和。\n\nF 范数：把所有格子的绝对值平方、相加、开方。单位矩阵 I₂ 只有两个非零格，所以 ‖I₂‖F=√2。相对误差除以目标的范数，目标为零时这个比值不定义。\n\n逻辑箭头从用到的前提指向结论；阅读顺序只帮助学习。P⇒Q 不自动给 Q⇒P。删掉 P 后，这条论证失去依据，不等于已找到 Q 的反例。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "ATG-12",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

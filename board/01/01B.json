@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-2401656e-7092",
+  "title": "01B · 从节点电压到矩阵",
+  "revision": 2,
+  "viewport": {
+    "x": 86.25672371638143,
+    "y": 40,
+    "zoom": 0.8606356968215159
+  },
+  "nodes": [
+    {
+      "id": "head",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1130,
+      "h": 60,
+      "name": "01 B    /    哪",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dbe9ff",
+      "text": "01 B    /    哪些电压组合在放电时保持原来的比例？     ·     蓝 v 是电压，橙 Av 是候选模型的预测"
+    },
+    {
+      "id": "time",
+      "type": "formula",
+      "x": 0,
+      "y": 80,
+      "w": 212,
+      "h": 122,
+      "name": "黑板推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#192239",
+      "latex": "\\tau=\\frac{t}{RC},\\quad v=\\binom{u_A}{u_B}"
+    },
+    {
+      "id": "rule",
+      "type": "formula",
+      "x": 232,
+      "y": 80,
+      "w": 212,
+      "h": 122,
+      "name": "黑板推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#192239",
+      "latex": "\\frac{dv}{d\\tau}=A v"
+    },
+    {
+      "id": "law",
+      "type": "formula",
+      "x": 464,
+      "y": 80,
+      "w": 212,
+      "h": 122,
+      "name": "原电路 · 两行系数的由来（静态）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#192239",
+      "latex": "Av=\\binom{u_B-2u_A}{u_A-2u_B}"
+    },
+    {
+      "id": "hint",
+      "type": "rect",
+      "x": 696,
+      "y": 80,
+      "w": 434,
+      "h": 122,
+      "name": "公式只描述原电路",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0f3fb",
+      "text": "左侧公式只描述原电路，不随矩阵改变。\n节点 A：流入 (u_B − u_A)/R，流向地 u_A/R。\n两者相减再除以 C，得到对 t 的变化率。"
+    },
+    {
+      "id": "M",
+      "type": "matrix",
+      "x": 0,
+      "y": 224,
+      "w": 292,
+      "h": 224,
+      "name": "A · 候选系数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "u",
+      "type": "vector",
+      "x": 0,
+      "y": 478,
+      "w": 292,
+      "h": 224,
+      "name": "u · 双击修改两个电压",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "values": [
+        1,
+        0
+      ],
+      "orientation": "column",
+      "precision": "approx"
+    },
+    {
+      "id": "plot",
+      "type": "vectorPlot",
+      "x": 428,
+      "y": 238,
+      "w": 390,
+      "h": 406,
+      "name": "状态与模型预测",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "v": [
+        1,
+        0
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "q1",
+      "type": "rect",
+      "x": 840,
+      "y": 224,
+      "w": 290,
+      "h": 132,
+      "name": "①  从 (1, 0) 开始",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e7efff",
+      "text": "①  从 (1, 0) 开始\n读出橙箭头的两个分量。模型预测哪个电压上升，哪个下降？"
+    },
+    {
+      "id": "q2",
+      "type": "rect",
+      "x": 840,
+      "y": 374,
+      "w": 290,
+      "h": 150,
+      "name": "②  双击左下角向量\n依次改",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d7f4ec",
+      "text": "②  双击左下角向量\n依次改为 1,1 和 1,-1。橙箭头是蓝箭头的几倍？负号表示什么？"
+    },
+    {
+      "id": "q3",
+      "type": "rect",
+      "x": 840,
+      "y": 542,
+      "w": 290,
+      "h": 122,
+      "name": "③  再试 2,1\n橙箭头还",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e7efff",
+      "text": "③  再试 2,1\n橙箭头还和蓝箭头共线吗？怎么用两个数证明？"
+    },
+    {
+      "id": "note",
+      "type": "rect",
+      "x": 0,
+      "y": 732,
+      "w": 710,
+      "h": 86,
+      "name": "我的判断  ·  双击写下理",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff1cf",
+      "text": "我的判断  ·  双击写下理由，再做实验。"
+    },
+    {
+      "id": "bonus",
+      "type": "rect",
+      "x": 732,
+      "y": 732,
+      "w": 398,
+      "h": 86,
+      "name": "挑战   用 (1,1) 与",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e9e3ff",
+      "text": "挑战   用 (1,1) 与 (1,−1) 的线性组合拼出 (1,0)。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "mat",
+      "from": "M.value",
+      "to": "plot.matrix",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "vec",
+      "from": "u.value",
+      "to": "plot.vector",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

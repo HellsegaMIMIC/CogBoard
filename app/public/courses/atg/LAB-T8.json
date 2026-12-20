@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-LAB-T8",
+  "title": "T8 · 双误差检查实验室",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "T8     /     分解配平后，为什么还要检查两种误差？"
+    },
+    {
+      "id": "lab",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "双误差与下界",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": null,
+        "G": [
+          [
+            256,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            "1/4",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 2,
+        "q": 8,
+        "solve": "Z",
+        "source": "unit",
+        "cut": []
+      }
+    },
+    {
+      "id": "reuse",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "换题 · 近似残差",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "Z": [
+          [
+            "7/4",
+            1
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        "G": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            "1/4",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 2,
+        "q": 1,
+        "solve": "check",
+        "source": "array",
+        "cut": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在研习栏",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "左：最小实例      右：近似残差     ·     两者独立，可任意修改。"
+    },
+    {
+      "id": "teach-experiment",
+      "type": "text",
+      "name": "实验与迁移",
+      "text": "保持求 Z，改 G 首格或 L 首格，查失败条件。\n\n近似残差：改动近似矩阵 Z 的一个格子，哪些格的残差变化？能套用平面估计吗？",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "初始左上 2 = 7/4 + 0 + 1/4，残差为零；普通数组没有可追溯的共享结构，只作数值检查。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 180,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "LAB-T8",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

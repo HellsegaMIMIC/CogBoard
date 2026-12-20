@@ -1,0 +1,16 @@
+* 12 / Driven quartz motional model; normalized AC probe, not an oscillator.
+* Illustrative parameters only. Terminal B is AC ground for this one-port sweep.
+Vtest a 0 DC 0 AC 1
+Rm a x 40
+Lm x y 19.789294m
+Cm y 0 20f
+C0 a 0 3p
+* Two identical 22 pF load caps via a floating common point + 2 pF stray.
+C10 a common 22p
+C11 common 0 22p
+Rref common 0 1T
+Cstray a 0 2p
+.ac lin 4001 7.99Meg 8.01Meg
+* Add trace mag(I(Vtest)) to inspect the resonance near 8 MHz.
+.save I(Vtest)
+.end

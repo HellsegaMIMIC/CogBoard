@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-12",
+  "title": "ATG 12 · 把共轭的读数加起来",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "12     /     为什么一个嵌入上的好近似，可能限制另一些嵌入上的选择？"
+    },
+    {
+      "id": "metric",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "ℚ(√2) · 观察两个嵌入",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "1",
+        "b": "1",
+        "p": 2,
+        "q": 3,
+        "trace": true
+      }
+    },
+    {
+      "id": "proof",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "target",
+            "title": "目标与规模",
+            "kind": "assumption",
+            "conditions": "X 共享乘积，支撑之并 S。K 的次数、判别式及 P、H、g 满足 §16。",
+            "conclusion": "1≤Δ(S)≤3，w=𝒫(X)，T 与 X 同型且 size(T)≤H",
+            "source": "L5595–5705，L5827–5849",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "certificate",
+            "title": "全部嵌入的证书",
+            "kind": "assumption",
+            "conditions": "每个数域嵌入 σ:K→ℂ 下的张量 σ(T)",
+            "conclusion": "具有界 w+1 的多项式证书，要求对全部复赋值有效",
+            "source": "L5931–5947 (i)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "distinguished",
+            "title": "特殊嵌入",
+            "kind": "assumption",
+            "conditions": "一个特殊嵌入 ι；取第一种情形",
+            "conclusion": "‖ι(T)−X‖F≤2^(−P^(1/5))",
+            "source": "L5931–5947 (ii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "others",
+            "title": "其他地方同时改善",
+            "kind": "assumption",
+            "conditions": "排除特殊地方的总权重 ρ>0 的阿基米德地方；ρQ≥H/g⁴，Q≤2^poly",
+            "conclusion": "达到 Q 比特近似，并且近似项有界 w−g 的证书",
+            "source": "L5931–5947 (iii)",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "bound",
+            "title": "模障碍引理",
+            "kind": "lemma",
+            "conditions": "前面双误差估计及引理的增长、精度条件",
+            "conclusion": "排除满足全部界的一族分解",
+            "source": "L5720–5826",
+            "object": "ATG-09",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "trace",
+            "title": "两个嵌入的小例",
+            "kind": "example",
+            "conditions": "K=ℚ(√2)",
+            "conclusion": "迹 2a 帮助理解整数约束，并不验证增长和精度假设。",
+            "source": "教学例，不是原文论证",
+            "object": "metric",
+            "quantifier": "一个二次数域的教学例",
+            "status": "论文索引 · 未独立复证"
+          },
+          {
+            "id": "transfer",
+            "title": "定理 16.4 · 阿基米德转移",
+            "kind": "theorem",
+            "conditions": "假定这样的序列存在，经张量幂、迹乘子和截断构造被排除的分解。",
+            "conclusion": "不存在同时满足条件的序列。另有同余目标版本，见原文。",
+            "source": "L5931–6072",
+            "object": "",
+            "quantifier": "沿参数 J 的无界序列",
+            "status": "论文索引 · 未独立复证"
+          }
+        ],
+        "edges": [
+          {
+            "from": "target",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "certificate",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "distinguished",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "others",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "bound",
+            "to": "transfer",
+            "kind": "logic"
+          },
+          {
+            "from": "trace",
+            "to": "transfer",
+            "kind": "example"
+          }
+        ],
+        "removed": [],
+        "focus": "transfer",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [],
+  "selection": [],
+  "study": {
+    "key": "ATG-12",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

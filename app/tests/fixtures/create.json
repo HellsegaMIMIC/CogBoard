@@ -1,0 +1,42 @@
+{
+  "docId": "demo",
+  "baseRevision": 0,
+  "requestId": "create-01",
+  "ops": [
+    {
+      "op": "create",
+      "type": "matrix",
+      "id": "A",
+      "x": 80,
+      "y": 100,
+      "rows": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    {
+      "op": "create",
+      "type": "vectorPlot",
+      "id": "plot",
+      "x": 450,
+      "y": 100,
+      "v": [
+        1,
+        2
+      ]
+    },
+    {
+      "op": "connect",
+      "id": "edge",
+      "kind": "data",
+      "from": "A.value",
+      "to": "plot.matrix"
+    }
+  ]
+}

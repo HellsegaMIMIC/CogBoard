@@ -1,0 +1,210 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-cd348fb7-903a",
+  "title": "01C · 电路与候选矩阵对照",
+  "revision": 0,
+  "viewport": {
+    "x": 20,
+    "y": 16,
+    "zoom": 0.76
+  },
+  "nodes": [
+    {
+      "id": "fr-exp",
+      "type": "frame",
+      "x": 20,
+      "y": 118,
+      "w": 1232,
+      "h": 772,
+      "name": "分区一 · 电路实测状态 vs 候选矩阵 A 实时预测",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#00847a",
+      "text": "① 真实电路电压向量 v(t) 实时送入右侧向量图，对照候选矩阵 A 算出的变化率 Av",
+      "style": "solid"
+    },
+    {
+      "id": "fr-guide",
+      "type": "frame",
+      "x": 1278,
+      "y": 118,
+      "w": 388,
+      "h": 772,
+      "name": "分区二 · 取样验证与参数改写",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "text": "② 两步对照实验\n先找 B 峰值处的斜率，再改一个矩阵元素观察偏离",
+      "style": "dashed"
+    },
+    {
+      "id": "head",
+      "type": "rect",
+      "x": 20,
+      "y": 20,
+      "w": 1646,
+      "h": 76,
+      "name": "01C · 电路与候选矩阵对照",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e8f1ff",
+      "text": "01C · B 的电压到达峰值时，候选矩阵也能预测出这个转折吗？\n左侧运行或拖动时间游标，右侧实时对比真实电压 v 与矩阵预测变化率 Av。"
+    },
+    {
+      "id": "experiment",
+      "type": "rc",
+      "x": 42,
+      "y": 188,
+      "w": 704,
+      "h": 458,
+      "name": "固定电路 · 节点 A、B 的电压",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "initial": [
+        1,
+        0
+      ],
+      "time": 0,
+      "speed": 1,
+      "step": 0
+    },
+    {
+      "id": "M",
+      "type": "matrix",
+      "x": 42,
+      "y": 664,
+      "w": 316,
+      "h": 204,
+      "name": "A · 候选矩阵",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          -2,
+          1
+        ],
+        [
+          1,
+          -2
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "legend",
+      "type": "sticky",
+      "x": 378,
+      "y": 664,
+      "w": 368,
+      "h": 204,
+      "name": "读图 · 状态与预测",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f8fafc",
+      "text": "【读图 · τ = t/(RC)】\n• 蓝 v：此刻的节点电压对 (A, B)，单位 V。\n• 橙 Av：候选矩阵对 dv/dτ 的预测，不是下一时刻的电压，也不能直接当成 V/s。"
+    },
+    {
+      "id": "plot",
+      "type": "vectorPlot",
+      "x": 836,
+      "y": 244,
+      "w": 394,
+      "h": 404,
+      "name": "电压与候选变化率",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "v": [
+        0,
+        0
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "sample",
+      "type": "sticky",
+      "x": 1300,
+      "y": 188,
+      "w": 344,
+      "h": 180,
+      "name": "① 在峰值两侧取样",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "【① 拖到 B 电压峰值附近】\n在两侧等距取样，估算 B 对 τ 的斜率。观察橙箭头 Av 的第二分量是否也接近零？"
+    },
+    {
+      "id": "challenge",
+      "type": "sticky",
+      "x": 1300,
+      "y": 388,
+      "w": 344,
+      "h": 180,
+      "name": "② 只改一个系数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dcfce7",
+      "text": "【② 改写候选矩阵】\n双击左侧矩阵 A，把第 2 行第 1 列从 1 改为 0.5。同一时刻，哪些量改变了？真实电路变了吗？"
+    },
+    {
+      "id": "note",
+      "type": "sticky",
+      "x": 1300,
+      "y": 588,
+      "w": 344,
+      "h": 280,
+      "name": "我的判断 · 双击记录",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "【我的判断 · 双击或手写记录】\n• 我原先猜……，因为……\n• 取样时刻与证据：\n• 我会保留或修正……，下次检验……"
+    },
+    {
+      "id": "tip-01c",
+      "type": "callout",
+      "x": 1610,
+      "y": 130,
+      "w": 40,
+      "h": 40,
+      "name": "对照要点 · 悬浮核对",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#059669",
+      "text": "【参考核对】\n• B 峰值出现在 τ = ln(3)/2 ≈ 0.549 ms，此时 u_A = 2 u_B，矩阵算出 Av 第二分量 = u_A − 2 u_B = 0，精准命中峰值转折！\n• 改矩阵 A 只改变右侧橙色「候选模型预测」，真实电路电压（蓝色 v）不受影响——这正是区分“真实系统”与“数学模型”的核心。",
+      "tone": "ok",
+      "collapsed": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "mat",
+      "from": "M.value",
+      "to": "plot.matrix",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "vec",
+      "from": "experiment.value",
+      "to": "plot.vector",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

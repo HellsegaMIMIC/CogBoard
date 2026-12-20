@@ -1,0 +1,100 @@
+/* Only controls beneath [data-math] consume experiment gestures.
+   Native dimensions are scaled by the host in world space. */
+.math-content {font-size:13px;line-height:1.45;color:#162239;font-variant-numeric:tabular-nums}
+.math-content :where(.mb-vector,.mb-matrix,.mb-fn,.mb-rc,.mb-formula) {width:100%;height:100%;box-sizing:border-box}
+.math-content .katex-display {margin:0}
+.math-content .mb-line {display:flex;align-items:center;justify-content:space-between;gap:12px}
+.math-content .mb-line>* {min-width:0}
+.math-content .mb-teal {color:#00786d}
+.math-content .mb-blue {color:#315cec}
+.math-content .mb-amber {color:#b55506}
+.math-content svg[data-plot], .math-content .mb-instruments svg {display:block;flex:none;width:100%;overflow:visible}
+.math-content [data-math] {touch-action:none;user-select:none;pointer-events:auto}
+.math-content [data-math]:focus-visible {outline:2px solid #315cec;outline-offset:2px}
+.math-content .mb-formula {display:flex;align-items:safe center;justify-content:safe center;overflow:auto;padding:8px 10px;font-size:18px}
+.math-content .mb-formula .katex-display {margin:auto;flex:none}
+.math-content .mb-matrix {padding:12px 15px 10px;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.math-content .mb-matrix-top {display:flex;align-items:center;justify-content:space-between;width:100%;font-size:13px}
+.mb-matrix-top>b {white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:140px}
+.mb-matrix-top>span,.mb-matrix-bottom {font-size:12px;color:#617187}
+.math-content .mb-array {display:grid;align-items:center;text-align:center;grid-template-columns:1fr 1fr;column-gap:20px;position:relative;min-width:118px;max-width:184px;font:500 23px/1.53 "Cambria Math",Georgia,serif;padding:2px 16px}
+.mb-array::before,.mb-array::after {content:"";position:absolute;top:0;bottom:0;border:1.8px solid #253751;width:8px}
+.mb-array::before {left:0;border-right:0}
+.mb-array::after {right:0;border-left:0}
+.math-content .mb-vector {padding:0 12px 10px}
+.math-content .mb-vector-note {height:29px;font-size:12px;padding:0 5px;color:#637288}
+.mb-vector-note .mb-teal::before {content:"";display:inline-block;background:currentColor;width:12px;height:2px;vertical-align:middle;margin-right:6px}
+.math-content svg[data-plot=vector] {height:232px}
+.math-content [data-handle=v] {cursor:grab}
+.math-content [data-handle=v]:hover {stroke:#dfe7ff;stroke-width:3.5}
+.math-content [data-handle=v]:active {cursor:grabbing}
+.math-content .mb-values {padding:4px 12px;background:#f5f7fb;border-radius:7px;height:33px;font-size:14px;white-space:nowrap}
+.mb-values b {font:italic 700 17px Georgia,serif;margin-right:4px}
+.math-content .mb-fn {padding:0 14px}
+.math-content .mb-fn-note {height:53px;gap:10px}
+.math-content .mb-fn-note>div {overflow:auto;scrollbar-width:thin;max-height:52px;flex:0 1 auto;font-size:14px}
+.mb-fn-note .katex-display .katex {text-align:left}
+.mb-fn-note .mb-teal {white-space:nowrap;flex:none;font-weight:500;font-size:12px}
+.math-content svg[data-plot=function] {height:178px}
+.math-content .mb-controls {height:45px;gap:18px;padding:0 8px}
+.mb-controls>b {font:italic bold 18px Georgia,serif}
+.mb-controls output {min-width:30px;text-align:right;color:#315cec;font-weight:600}
+.math-content .mb-track {height:26px;display:flex;align-items:center;cursor:ew-resize;position:relative;flex:1 1 auto}
+.mb-track::before {content:"";width:100%;height:4px;border-radius:4px;background:linear-gradient(to right,#315cec var(--progress),#dce4ef var(--progress))}
+.math-content .mb-track i {position:absolute;left:var(--progress);transform:translateX(-50%);border:2px solid #315cec;background:white;width:14px;height:14px;border-radius:50%;box-shadow:0 1px 3px #152e6e38}
+.mb-track:hover i {box-shadow:0 0 0 4px #315cec20}
+.math-content .mb-rc {padding:0 15px 12px;display:grid;grid-template-rows:43px 207px 48px 98px;gap:4px}
+.math-content .mb-rc button {cursor:pointer;display:inline-flex;align-items:center;justify-content:center;min-height:0;height:28px;border:1px solid #dce4ef;border-radius:6px;background:white;color:#30405a;padding:0 10px;line-height:1;font-size:12px;white-space:nowrap}
+.math-content .mb-rc button:hover {background:#edf2ff;border-color:#afbff1;color:#2248c5}
+.math-content .mb-presets>div {display:flex;align-items:center;gap:4px}
+.math-content .mb-presets>span {font-size:12px;color:#5c6980}
+.math-content .mb-presets [aria-pressed=true] {background:#eaf0ff;border-color:#ccdaff;color:#264eca;font-weight:600}
+.math-content .mb-instruments {display:grid;grid-template-columns:196px 290px 196px;gap:4px;align-items:stretch}
+.mb-instruments>div {display:flex;flex-direction:column;align-items:stretch;padding:6px 4px;border-radius:7px;border:1px solid #e1e7f0;gap:2px;text-align:center;overflow:hidden}
+.math-content .mb-instruments svg {height:150px}
+.mb-instruments>div>b {display:flex;align-items:center;justify-content:space-between;text-align:left;padding:0 6px;line-height:20px;font-size:13px}
+.mb-instruments>div>span {font-size:12px;line-height:18px;white-space:nowrap}
+.mb-instruments small {font-size:11px;font-weight:400;color:#617187}
+.mb-instruments strong {font-size:12px;font-weight:550}
+.math-content svg[data-rc=phase] {cursor:crosshair}
+.math-content .mb-timing {justify-content:start;gap:8px}
+.math-content .mb-timing [data-rc=play] {background:#315cec;border-color:#315cec;color:white}
+.math-content .mb-timing [data-rc=play]:hover {background:#2449ca}
+.math-content .mb-timing>.mb-track {margin:0 11px}
+.mb-timing>span {font-size:13px;font-weight:550}
+.mb-timing>span:last-child {font-size:12px;color:#617187}
+.math-content .mb-steps {display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 14px;background:#f3f6fa;border-radius:8px}
+.math-content .mb-steps-tools {display:flex;flex-direction:column;gap:5px;flex:none}
+.math-content .mb-steps b {font-size:13px}
+.math-content .mb-steps p {margin:5px 0 0;font-size:12px;line-height:1.5;color:#566478}
+.math-content .mb-steps .katex-display {margin:5px 0 0}
+.math-content .mb-steps .katex-display>.katex {text-align:left}
+.math-content .mb-steps button {color:#2449ca}
+.node.locked .math-content [data-math] {cursor:not-allowed;pointer-events:none}
+
+
+/* Formulas, including older unmodified boards: reserve a real header row.
+   --iz counters camera zoom; the cap preserves room on very small nodes. */
+.node[data-type=formula] .sheet {
+  --formula-unit:min(max(.6,var(--iz,1)),var(--formula-label-cap));
+  --formula-band:calc(20px * var(--formula-unit));
+}
+.mb-static-label {
+  position:absolute; left:calc(7px * var(--formula-unit)); top:calc(2px * var(--formula-unit));
+  width:calc(100% - 14px * var(--formula-unit)); z-index:2; pointer-events:none;
+}
+.mb-static-label .cg-role.cg-role-mark {
+  width:calc(17px * var(--formula-unit)); height:calc(17px * var(--formula-unit)); pointer-events:auto;
+}
+.mb-static-label .cg-role-mark svg {
+  width:calc(12px * var(--formula-unit)); height:calc(12px * var(--formula-unit));
+}
+.mb-static-label .cg-role-tip {
+  left:0; top:calc(19px * var(--formula-unit)); max-width:100%;
+  font-size:calc(11px * var(--formula-unit));
+}
+.node[data-type=formula] .native {top:var(--formula-band)}
+.node[data-type=formula] .math-content .mb-formula {
+  height:calc(100% - (var(--formula-band) + 2px) * var(--formula-inverse-y));
+  padding:1px 6px 3px; scrollbar-width:thin;
+}

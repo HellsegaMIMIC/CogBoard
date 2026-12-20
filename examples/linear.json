@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-bbcad7a6-47f7",
+  "title": "线性变换 · 矩阵如何移动向量？",
+  "revision": 0,
+  "viewport": {
+    "x": 36,
+    "y": 24,
+    "zoom": 0.9
+  },
+  "nodes": [
+    {
+      "id": "fr-lab",
+      "type": "frame",
+      "x": 20,
+      "y": 168,
+      "w": 756,
+      "h": 434,
+      "name": "分区一 · 互动矩阵变换台",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#00847a",
+      "text": "① 互动矩阵变换台\n拖动向量图中的蓝色箭头 v，或双击左侧矩阵 A 改元素，观察网格与橙色结果 Av",
+      "style": "solid"
+    },
+    {
+      "id": "fr-guide",
+      "type": "frame",
+      "x": 802,
+      "y": 168,
+      "w": 386,
+      "h": 434,
+      "name": "分区二 · 猜想与变式实验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "text": "② 猜想、提示与变式\n先猜结果再动手，悬浮右上角小气泡查看提示与参考答案",
+      "style": "dashed"
+    },
+    {
+      "id": "n-05992557-9351",
+      "type": "rect",
+      "x": 20,
+      "y": 20,
+      "w": 660,
+      "h": 82,
+      "name": "线性变换 · 矩阵如何移动向量？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e8f1ff",
+      "text": "01 · 矩阵如何移动向量？\n核心问题：把蓝色箭头拖到 (2, 0)，变换结果 Av 会落在哪里？"
+    },
+    {
+      "id": "step-1",
+      "type": "ellipse",
+      "x": 702,
+      "y": 40,
+      "w": 148,
+      "h": 44,
+      "name": "① 猜结果",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dbeafe",
+      "text": "① 先猜落点"
+    },
+    {
+      "id": "step-2",
+      "type": "rect",
+      "x": 872,
+      "y": 40,
+      "w": 148,
+      "h": 44,
+      "name": "② 拖向量改矩阵",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "② 拖箭头改矩阵"
+    },
+    {
+      "id": "step-3",
+      "type": "ellipse",
+      "x": 1042,
+      "y": 40,
+      "w": 146,
+      "h": 44,
+      "name": "③ 悬浮对答案",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dcfce7",
+      "text": "③ 绿气泡对答案"
+    },
+    {
+      "id": "div-top",
+      "type": "divider",
+      "x": 20,
+      "y": 120,
+      "w": 1168,
+      "h": 34,
+      "name": "分割线",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#64748b",
+      "text": "把 v 的两个坐标看作矩阵 A 两列的权重"
+    },
+    {
+      "id": "n-a8422208-1edf",
+      "type": "matrix",
+      "x": 44,
+      "y": 244,
+      "w": 244,
+      "h": 186,
+      "name": "矩阵 A",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          2,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "n-ff77fb09-7b93",
+      "type": "vectorPlot",
+      "x": 362,
+      "y": 236,
+      "w": 390,
+      "h": 348,
+      "name": "线性变换",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "v": [
+        1,
+        2
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "n-scratch",
+      "type": "sticky",
+      "x": 44,
+      "y": 448,
+      "w": 274,
+      "h": 136,
+      "name": "手写推演区",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "【先猜一猜】\n如果 v = (2, 0)，Av = ？\n改第二行为 [4, 2] 后，整个网格会塌成什么？"
+    },
+    {
+      "id": "n-8d7c5228-79d2",
+      "type": "sticky",
+      "x": 824,
+      "y": 240,
+      "w": 342,
+      "h": 152,
+      "name": "任务一 · 拖动蓝色箭头",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f8fafc",
+      "text": "【动手 1 · 追踪基向量】\n把蓝色箭头依次拖到 (1, 0)、(0, 1) 和 (2, 0)，观察橙色结果 Av 与矩阵 A 两列的关系。"
+    },
+    {
+      "id": "n-60dfd08e-a6b7",
+      "type": "sticky",
+      "x": 824,
+      "y": 412,
+      "w": 342,
+      "h": 168,
+      "name": "任务二 · 矩阵奇异变式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dbeafe",
+      "text": "【动手 2 · 矩阵变式】\n双击矩阵 A，把第二行改为 [4, 2]，观察蓝色网格如何被压扁，所有输出向量落在了哪条直线上？"
+    },
+    {
+      "id": "n-b05356e1-5fda",
+      "type": "callout",
+      "x": 1088,
+      "y": 180,
+      "w": 40,
+      "h": 40,
+      "name": "列组合提示",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "text": "【提示 · 列视角】\n把向量 v 的两个坐标分别乘上矩阵 A 的第一列和第二列，再把两个结果相加：Av = v₁·列₁ + v₂·列₂。",
+      "tone": "note",
+      "collapsed": true
+    },
+    {
+      "id": "n-916be612-ae08",
+      "type": "callout",
+      "x": 1136,
+      "y": 180,
+      "w": 40,
+      "h": 40,
+      "name": "参考答案 · 悬浮核对",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#059669",
+      "text": "【参考答案】\n• v = (2, 0) 取两倍第一列，得到 Av = (4, 2)。\n• 第二行改为 [4, 2] 后，第二行是第一行的 2 倍（行列式为 0），整个二维网格塌缩到直线 y = 2x 上。",
+      "tone": "ok",
+      "collapsed": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-75ae32f1-750a",
+      "from": "n-a8422208-1edf.value",
+      "to": "n-ff77fb09-7b93.matrix",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-flow-1",
+      "from": "step-1.right",
+      "to": "step-2.left",
+      "kind": "visual",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-flow-2",
+      "from": "step-2.right",
+      "to": "step-3.left",
+      "kind": "visual",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

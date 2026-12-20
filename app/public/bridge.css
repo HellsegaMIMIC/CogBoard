@@ -1,0 +1,64 @@
+.mb-bridge{padding:15px 14px 22px;line-height:1.62;font-size:12px;color:#36455e;overflow-wrap:anywhere}
+.mb-bridge .mbb-top,.mb-bridge .mbb-log-head{display:flex;align-items:center;justify-content:space-between;gap:6px;color:#162239}
+.mb-bridge strong{font-size:13px;font-weight:650}
+.mb-bridge #aiStatus{display:flex;align-items:center;gap:5px;font-size:11px;color:#69798f}
+.mb-bridge #aiStatus::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mb-bridge #aiStatus[data-status=connected]{color:#00847a}
+.mb-bridge #aiStatus[data-status=error],.mb-bridge .mbb-failed{color:#ad441b}
+.mb-bridge #aiStatus[data-status=connecting]{color:#315cec}
+.mb-bridge p{margin:8px 0 12px;color:#5b687e}
+.mb-bridge .mbb-scope{display:grid;gap:2px;padding:10px 11px;margin:11px 0;background:#f3f6fb;border:1px solid #e5ebf3;border-radius:9px}
+.mb-bridge .mbb-scope b{color:#1c2d4a;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.mb-bridge .mbb-scope span,.mb-bridge .mbb-scope small,.mb-bridge .mbb-log-head span,.mb-bridge time{font-size:11px;color:#64748b}
+.mb-bridge button:not([hidden]){display:flex;justify-content:center;align-items:center;width:100%;height:34px;font-size:12px;border-radius:7px;font-weight:550;cursor:pointer}
+.mb-bridge button[hidden]{display:none}
+.mb-bridge #aiConnect{background:#315cec;color:white;border:1px solid #315cec}
+.mb-bridge #aiConnect:hover{background:#274bc6}
+.mb-bridge #aiDisconnect{background:#fff;color:#284393;border:1px solid #d4deef}
+.mb-bridge #aiDisconnect:hover{background:#edf3ff}
+.mb-bridge .mbb-detail{font-size:11.5px;margin:7px 0 14px}
+.mb-bridge details{padding:10px 0;border-top:1px solid #e2e8f0;border-bottom:1px solid #e2e8f0}
+.mb-bridge summary{cursor:pointer;color:#3154c4;font-weight:550}
+.mb-bridge details ol{margin:9px 0;padding-left:18px}
+.mb-bridge details li{margin:5px 0}
+.mb-bridge .mbb-log-head{margin:14px 0 6px}
+.mb-bridge #aiEvents{list-style:none;padding:0;margin:0;font-size:11.5px}
+.mb-bridge #aiEvents li{display:flex;align-items:baseline;gap:6px;padding:4px 0}
+.mb-bridge #aiEvents time{flex:none;white-space:nowrap;font-family:ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.mb-bridge #aiEvents:empty::after{content:"尚无工具调用";color:#68768e}
+
+/* The grant remains visible even when the inspector is collapsed. */
+body:has(#aiStatus[data-status=connected]) #aiToggle{box-shadow:inset 0 -3px #00847a;color:#006b65;border-color:#a3dad1;background:#effbf8}
+body:has(#aiStatus[data-status=error]) #aiToggle{box-shadow:inset 0 -3px #c56b37}
+
+/* Ink grants: exact preview before any geometry leaves the page. */
+.mbb-grant{margin:8px 0 6px;padding:9px 10px;background:#eff8f6;color:#175c52;border-radius:8px}
+.mbb-grant small{display:block;color:inherit;overflow-wrap:anywhere}
+#inkPermitOpen{border:1px solid #c0e1d8;background:white;margin-top:6px}
+#inkBanner{position:absolute;right:8px;top:48px;z-index:4;display:flex;gap:4px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:min(330px,95%);padding:6px;background:white;border:1px solid #bcded3;border-radius:10px;box-shadow:0 3px 14px #16356518;font-size:12px}
+#inkRevoke{color:#006959;background:#edf8f5}
+#inkDialog{width:min(815px,95vw);max-height:93vh;overflow:auto}
+#inkClose{font-size:20px}
+.inka-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;padding:18px 20px 8px}
+.inka-controls,.inka-sheet{display:flex;flex-direction:column;gap:9px;min-width:0}
+.inka-controls p{margin:2px 0;line-height:1.75}
+.inka-sheet>div{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+#inkPhoto{display:block;width:100%;height:clamp(150px,30vh,285px);object-fit:contain;background:#fff;border:1px solid #e3e8ee;border-radius:10px}
+#inkDraftRaw{width:100%;font:15px/1.55 Consolas,monospace;resize:vertical}
+#inkTyped{background:#f7f9fd;padding:9px 12px;border-radius:9px;overflow:auto;max-height:24vh;min-height:54px}
+#inkTyped table{border-spacing:0;margin:5px auto;text-align:center;border:1px solid #b8c9e7;border-radius:6px}
+#inkTyped td{padding:3px 11px;border:1px solid #e0e6ef;font-family:Consolas,monospace}
+#inkIssue{margin:6px 20px 12px;min-height:1.6em;overflow-wrap:anywhere;color:#ad381a}
+#inkDialog footer{flex-wrap:wrap;position:sticky;bottom:0;background:white}
+@media(max-width:600px){.inka-grid{grid-template-columns:minmax(0,1fr);gap:12px}#inkPhoto{height:17vh}#inkDialog footer{gap:3px;padding:8px}#inkDialog footer button{min-width:auto}}
+
+/* Keep the grant control inside the canvas, never on top of the pen tray.
+   At narrow widths the right inspector floats over the canvas. */
+@media(max-width:1040px){
+ #center:has(+#right:not([hidden])) #inkBanner{right:273px;max-width:max(122px,min(330px,100% - 284px))}
+ #inkBanner button{font-size:11px;padding:6px}
+}
+@media(max-width:540px){
+ #center:has(+#right:not([hidden])) #inkBanner{right:8px;top:auto;bottom:8px;z-index:6;max-width:246px}
+ #inkDialog footer{position:static}
+}

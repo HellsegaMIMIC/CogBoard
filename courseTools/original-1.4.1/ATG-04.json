@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-04",
+  "title": "ATG 04 · 一条连线吃掉了什么？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1191,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "04     /     把两个矩阵接起来后，中间的编号为什么不见了？"
+    },
+    {
+      "id": "A",
+      "type": "matrix",
+      "x": 0,
+      "y": 64,
+      "w": 305,
+      "h": 199,
+      "name": "A · 行 i，列 k",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "B",
+      "type": "matrix",
+      "x": 0,
+      "y": 275,
+      "w": 305,
+      "h": 199,
+      "name": "B · 行 l，列 j",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "network",
+      "type": "atg",
+      "x": 337,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "contract",
+        "pairs": [
+          [
+            1,
+            0
+          ]
+        ],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 780,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 1191,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-A-value-network-left",
+      "from": "A.value",
+      "to": "network.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-B-value-network-right",
+      "from": "B.value",
+      "to": "network.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-04",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

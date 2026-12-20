@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CogBoard · 工具身份样张</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:32px 4%;max-width:1240px;background:#f5f7fa;color:#182e43;font:15px/1.6 "Microsoft YaHei",sans-serif}h1{font-size:27px;margin:4px 0}h2{font-size:19px;margin:30px 0 12px}small,p,footer{font-size:13px;color:#506579}p{margin:6px 0}section,.row,header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}section{align-items:stretch;gap:16px}article{flex:1;min-width:270px;border:1px solid #d4dee7;background:white;border-radius:12px;box-shadow:0 4px 10px #243d5410}header,footer{padding:10px 14px}header{border-bottom:1px solid #e5eaf1;font-size:14px}footer{border-top:1px solid #e5eaf1}aside{padding:15px}strong{display:block;font-size:17px}i{font-style:normal;font-weight:bold;padding:4px 10px;border-radius:6px;font-size:13px}a{float:right;color:#176953}em{font-style:normal;margin-left:auto;color:#596b7c}label{display:inline-block;background:#153e54;color:white;font-size:14px;padding:7px 14px;border-radius:8px}label.alt{background:white;border:1px solid #326b69;color:#145e50}.d{color:#174C99;background:#E7F0FF}.c{color:#66359B;background:#F2EAFE}.m{color:#11654F;background:#DFF5EB}.v{color:#075E78;background:#E0F4FA}.s{color:#874000;background:#FFF0D9}.a{color:#41448D;background:#EBEDFF}.board{padding:22px;border-radius:18px;border:1px dashed #65948a;background:radial-gradient(#ccdce0 1px,transparent 1px) 0 0/17px 17px,#eef5f5}.board article{display:flex;flex-direction:column}.board aside{flex:1}.board .row{margin-bottom:14px}.on{outline:2px solid #3579b6}svg{width:100%;height:76px}.tiny{background:white;padding:6px 12px;border:1px solid #cad7e1;border-radius:7px}.flow{color:#16665f;margin:13px 0;font-weight:bold}.note{background:#fff6d9;padding:12px 15px;border-radius:9px;color:#795119} @media print{article,.board{break-inside:avoid}body{padding:10px}}
+</style>
+<small>CogBoard　 /　 DOT 视觉规范　 /　 01　　静态样张 · 所有按钮与数据仅供示意</small>
+<h1>改名以后，仍能认出每张卡</h1>
+<div class="row"><i class=d>▤ 数据源</i><i class=c>∑ 运算</i><i class=m>◇ 模型</i><i class=v>▣ 视图</i><i class=s>∿ 仪表</i><i class=a>☑ 分析验证</i></div>
+<h2>01　点击前区分单卡、组合和课程</h2>
+<section><article><header><i class=m>◇ 模型</i><b>电路模型</b></header><aside>调节电路参数，查看节点电压。<p>输出　状态、解析波形、标量电压</p><label>插入 1 张</label></aside></article>
+<article><header><i class=v>▥ 实验组合</i><b>PLC 输出保护</b></header><aside>电路模型 → 3D 视图、示波器<p>3 张卡 · 2 条数据线 · 可拆改</p><label>插入组合</label> <label class=alt>含 LTspice · 4 张</label></aside></article>
+<article><header><i class=a>▧ 课程</i><b>两个电容，三种初态</b></header><aside>先预测电流方向，再观察节点电压。<p>打开新课板 · 当前白板保持原样</p><label class=alt>打开副本</label></aside></article></section>
+<h2>02　同一实验里，三张卡片都叫 A</h2>
+<div class=board><div class=row><b>来自 PLC 输出保护</b>　同次插入 · 3 张卡 <em>临时高亮，可独立移动　×</em></div>
+<section><article><header><i class=m>◇ 模型</i><b>电路模型</b><em>ⓘ　⠿</em></header><aside><strong>A</strong><p>PLC DO · 感性负载续流保护</p>供电电压　24 V<br>RS1M　　 已接入</aside><footer>解析模型 · 2 条输出连线</footer></article>
+<article><header><i class=v>▣ 视图</i><b>3D 元件视图</b><em>ⓘ　⠿</em></header><aside><strong>A</strong><svg viewBox="0 0 220 90"><path fill="#7fa99c" d="M14 44L100 5L209 41L122 87Z"/><path fill="#39536a" d="M62 25L98 10L140 24V53L103 70L62 54Z"/><path stroke="white" fill="none" d="M62 25L103 41L140 24M103 41V70"/><path stroke="#e8d5a7" stroke-width="9" d="M140 60L170 44"/></svg></aside><footer>联动 · 接收电路状态</footer></article>
+<article class=on><header><i class=s>∿ 仪表</i><b>双通道示波器</b><em>ⓘ　⠿</em></header><aside><strong>A</strong><svg viewBox="0 0 240 90"><path stroke="#dce5ee" fill="none" d="M10 7V80H235M10 40H235"/><path fill="none" stroke="#16665f" stroke-width="3" d="M12 73H86L89 19Q93 41 135 41H235"/></svg></aside><footer>A 解析波形　 B 未连接</footer></article></section>
+<div class=flow>模型 ── 状态 → 3D 视图　　　模型 ── 解析波形 → 示波器 A</div>
+<small>选中详情　 /　 仪表 · 双通道示波器　 /　 信号与测量　 /　 A 接电路模型的 series，单位 V　 /　 B 可接第二路</small></div>
+<h2>03　缩小时先保留类型，断线后显示实际状态</h2>
+<div class=row><span class=tiny><i class=m>◇ 模型</i>　电路模型</span> → <span class=tiny><i class=v>▣ 视图</i>　3D 元件视图</span>　 <span class=tiny><i class=s>∿ 仪表</i>　双通道示波器 · 未连接</span></div>
+<p>概览时可用「◇ 电路模型」「▣ 3D 元件视图」「∿ 双通道示波器」。选中展开完整信息。不要对整块内容简单等比缩小。</p>
+<div class=note>冲突样例　　B 已连接 CSV 采样源。保留原通道。　 <label class=alt>另建对照</label>　取消</div>
+<h2>04　同一个旧编号下，按职责提供不同入口</h2>
+<section><article><header><i class=d>▤ 数据源</i><b>点集编辑</b><em>T4</em></header><aside>编辑点的坐标，供测量卡使用。<p>输出　点集</p></aside></article><article><header><i class=s>∿ 仪表</i><b>凸包测量</b><em>T4</em></header><aside>测量所选点集的凸包边界。<p>输入　点集</p></aside></article><article><header><i class=c>∑ 运算</i><b>分组成本</b><em>T4</em></header><aside>根据点集和分组条件计算成本。<p>用途　比较分组结果</p></aside></article></section></html>

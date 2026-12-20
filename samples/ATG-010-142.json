@@ -1,0 +1,169 @@
+{
+  "schemaVersion": 2,
+  "docId": "lesson-010",
+  "title": "01 · 只有中间的灯能亮吗？",
+  "revision": 0,
+  "viewport": {
+    "x": 300,
+    "y": 98,
+    "zoom": 0.8
+  },
+  "nodes": [
+    {
+      "id": "b1s1-sw",
+      "type": "atg",
+      "x": 0,
+      "y": 148,
+      "w": 448,
+      "h": 420,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b1s1-table",
+      "type": "atg",
+      "x": 492,
+      "y": 148,
+      "w": 448,
+      "h": 420,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "title",
+      "type": "rect",
+      "name": "01",
+      "x": 0,
+      "y": 0,
+      "w": 940,
+      "h": 54,
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#dceaff",
+      "text": "01　三个指示灯，几只开关？　　今天只追踪 010 这一格"
+    },
+    {
+      "id": "read",
+      "type": "rect",
+      "name": "从左到右读 x、w、y，",
+      "x": 0,
+      "y": 62,
+      "w": 940,
+      "h": 76,
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#edf3fa",
+      "text": "从左到右读 x、w、y，0 是灭，1 是亮。010 表示只有中间亮。\n右表记的是「能不能出现」。格子里的 1 表示允许，0 表示不允许。"
+    },
+    {
+      "id": "try",
+      "type": "rect",
+      "name": "动手",
+      "x": 0,
+      "y": 580,
+      "w": 448,
+      "h": 108,
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e0f4ee",
+      "text": "动手　先猜再点左图中间的 w，观察右表。\n找第 0 行、第 (1,0) 列。它为什么变了？\n点「全共享」可以复原。"
+    },
+    {
+      "id": "mine",
+      "type": "rect",
+      "name": "换你试",
+      "x": 492,
+      "y": 580,
+      "w": 448,
+      "h": 108,
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff0cd",
+      "text": "换你试　复原后只拆最右边的 y。\n010 和 001 哪个能出现？\n双击写下你的理由，再动手验证。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "b1s1-e-sw-tensor-table-tensor",
+      "from": "b1s1-sw.tensor",
+      "to": "b1s1-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

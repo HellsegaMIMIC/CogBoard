@@ -1,0 +1,73 @@
+name: Build Windows Portable Release
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify-and-package:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Verify core architecture and unit tests
+        shell: pwsh
+        run: |
+          node tests/dependencies.mjs .
+          node tests/verify.mjs
+          node --test tests/catalog.test.mjs
+
+      - name: Build Windows x64 Portable ZIP
+        shell: pwsh
+        run: |
+          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'v1.5.0-dev' }
+          powershell -ExecutionPolicy Bypass -File .\scripts\build-windows-portable.ps1 -Version $ver
+
+      - name: Smoke-test extracted portable ZIP with bundled runtime only
+        shell: pwsh
+        run: |
+          $zip = Get-ChildItem .\dist\*.zip | Select-Object -First 1
+          $tmp = Join-Path $env:RUNNER_TEMP 'cogboard-portable-smoke'
+          Expand-Archive -Path $zip.FullName -DestinationPath $tmp -Force
+          $pkg = Get-ChildItem $tmp -Directory | Select-Object -First 1
+          $nodeExe = Join-Path $pkg.FullName 'runtime\node.exe'
+          $launch = Join-Path $pkg.FullName 'launcher\portable-launch.mjs'
+          & $nodeExe $launch --no-browser --port=4398
+          try {
+            $r1 = Invoke-WebRequest -Uri 'http://127.0.0.1:4398/?view=home' -UseBasicParsing
+            $r2 = Invoke-WebRequest -Uri 'http://127.0.0.1:4398/courses/thumbs.json' -UseBasicParsing
+            $r3 = Invoke-WebRequest -Uri 'http://127.0.0.1:4398/home-ui.js' -UseBasicParsing
+            if ($r1.StatusCode -ne 200 -or $r2.StatusCode -ne 200 -or $r3.StatusCode -ne 200) {
+              throw "Smoke test HTTP failure"
+            }
+            Write-Host "Portable smoke test PASSED"
+          } finally {
+            & $nodeExe $launch --stop
+          }
+
+      - name: Upload portable ZIP artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: cogboard-win-x64-portable
+          path: |
+            dist/*.zip
+            dist/*.sha256
+
+      - name: Attach portable ZIP to GitHub Release on tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.zip
+            dist/*.sha256

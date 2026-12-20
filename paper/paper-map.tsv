@@ -1,0 +1,47 @@
+source_line	kind	title_or_label
+107	section	Introduction
+234	label	thm:geometric-cost
+279	label	cor:no-saving
+430	part	Spectral functionals and shared indices
+432	section	A rank bound with two errors
+458	label	thm:robust-cut-rank
+583	section	Spectral points and distances between points
+714	label	spatial:thm:cat0-midpoint
+729	section	Copying an index within a Euclidean region
+819	label	spatial:thm:flatlaw
+910	part	Comparing tensors with two kinds of error
+912	section	Modular comparison and Euclidean flats
+1279	label	modular:thm:flat
+1438	section	A lower bound for shared indices at high precision
+1483	label	modular:thm:diagonals
+1700	section	Recovering a lower bound from boundary data
+2000	section	The two-error bound for products of shared indices
+2030	label	modular:thm:modular-hyper
+2381	label	modular:thm:hyperedge
+2526	part	Existence of modular spectral flats
+2528	section	Induction on the dimension of a flat
+2675	label	modular:thm:accelerate
+2866	section	Compressing the internal wires of a replicated network
+3857	section	Reducing compression to exact permutation calls
+4089	section	Local distance tests for permutation routing
+4253	label	modular:thm:activation
+4253	label	thm:layered-activation
+4363	section	Routing tagged permutations with shorter calls
+4778	section	Iterating the compression step
+5102	section	Recovering the identity on the original rails
+5558	part	Tensor approximation over number fields
+5560	section	Spectral bounds and approximation across places
+5931	label	thm:archimedean-transfer
+6074	label	thm:cut-transfer
+6207	label	thm:A3
+6401	label	cor:finite-cut-transfer
+6425	label	cor:line-transfer
+6448	section	Spectral bounds for matrix products
+6991	section	The Gaussian cut formula for abelian codes
+7023	label	thm:code-cut
+7023	label	thm:cut
+7165	label	cor:zonotope
+7399	section	Spectral values of scored exterior powers
+7463	label	thm:scored-exterior
+7463	label	thm:flat
+7825	label	cor:scalar-lift

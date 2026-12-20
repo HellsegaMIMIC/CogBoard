@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 74 页为何重要？ · 算术张量几何原文路标</title>
+<style>* {box-sizing:border-box}
+:root {--ink:#172640;--quiet:#445671;--edge:#dce3ef;--paper:#f7f9fd;--blue:#234cc6;--teal:#08665f;--wire:#5573bc;font:14px/1.65 Inter,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+body, h1, h2, h3, p {margin:0}
+main {max-width:1560px;margin:auto;padding:18px 3% 12px}
+header,footer,.where,.entry {display:flex;align-items:center;justify-content:space-between;gap:12px}
+header {border-bottom:1px solid var(--edge);padding-bottom:10px}
+nav {display:flex;gap:18px}
+a {color:var(--blue);text-decoration:none;transition:background-color .12s}
+a:hover {text-decoration:underline}
+a:focus-visible,summary:focus-visible {outline:3px solid #c06300;outline-offset:1px;border-radius:3px}
+.eyebrow {font-size:13px;font-weight:600;color:var(--quiet);letter-spacing:.015em}
+h1 {margin-top:10px;font-size:clamp(21px,2vw,30px);letter-spacing:.01em;line-height:1.48}
+.intro {color:var(--quiet);margin:2px 0 13px}
+.diagram {display:grid;grid-template-columns:1.12fr 4.5% .85fr 4.5% 1.78fr 4.5% 1fr;align-items:center}
+.stack,.hub {display:grid;gap:5px}
+.pair {display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.diagram a:not(.proof) {display:block;text-align:center;background:white;border:1px solid #ccd6ea;border-radius:7px;padding:5px;color:var(--ink);line-height:1.5}
+.diagram a:not(.proof):hover {background:#eaf0ff;text-decoration:none;border-color:var(--blue)}
+.stack b {font-size:14px;color:var(--blue);margin-right:7px}
+.hub {align-content:center;text-align:center}
+.diagram .main:not(.proof),.diagram .conclusion:not(.proof) {padding:13px 4px;background:#e4ecff;border-color:#b7c9f9;color:#173480}
+.diagram .conclusion:not(.proof) {background:#e1f3ed;border-color:#acd8cb;color:#104e4b}
+.diagram .main b,.diagram .conclusion b {display:block;font-size:17px}
+.diagram .conclusion span {font-family:Georgia,serif;font-weight:600;font-size:17px}
+.proof {font-size:13px}
+.join,.line {position:relative;height:66%;background:linear-gradient(var(--wire),var(--wire)) center right / 56% 2px no-repeat}
+.join:before {content:"";position:absolute;inset:0 55% 0 0;border:solid var(--wire);border-width:2px 2px 2px 0}
+.join:after,.line:after {content:"";position:absolute;right:0;top:calc(50% - 5px);border:5px solid transparent;border-left:8px solid var(--wire);border-right:none}
+.diagram>.join:nth-child(2) {background-size:100% 2px}
+.line {background-size:100% 2px;transform:translateY(-18%)}
+.diagram>.join:nth-child(6) {height:50%}
+.why {font-size:13px;color:var(--quiet);line-height:1.6;margin-top:11px;padding-left:12px;border-left:3px solid #8ca2d7}
+.why strong {color:var(--ink)}
+.where {justify-content:start;margin:15px 0 8px}
+.where strong {font-size:17px}
+.where span,small,.pg,aside,footer {color:var(--quiet);font-size:13px}
+.parts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+section {padding:10px 12px;border:1px solid var(--edge);border-top:3px solid var(--blue);border-radius:5px;background:white}
+section:last-child {border-top-color:var(--teal)}
+h2 {font-size:16px;line-height:1.5}
+h2 b {font:700 19px Georgia,serif;margin-right:10px;color:var(--blue)}
+section:last-child h2 b {color:var(--teal)}
+small {display:block;margin:1px 0 8px}
+h3 {font-size:13px;margin:12px 0 6px;color:var(--teal)}
+.entry {border-top:1px solid #edf0f6;align-items:flex-start;gap:1px}
+.entry details {flex:1}
+summary {display:flex;gap:6px;align-items:baseline;cursor:pointer;line-height:1.55;padding:5px 2px}
+summary:hover,.pg:hover {background:#edf2ff}
+summary::-webkit-details-marker {display:none}
+summary:before {content:"+";font:16px/1 monospace;color:var(--quiet)}
+details[open]>summary:before {content:"−"}
+summary b {font-weight:650;color:var(--blue);white-space:nowrap}
+.entry p,aside,.deeper p {font-size:13px;color:var(--quiet);padding:6px 6px 10px 12px;line-height:1.75}
+.pg {color:var(--blue);padding:6px 2px 5px}
+aside {margin-top:10px;background:#f4f7fc;padding:9px}
+.deeper {margin-top:9px;font-size:13px}
+footer {font-size:12px;border-top:1px solid var(--edge);margin-top:7px;padding-top:8px}
+@media(max-width:1150px){
+ .parts {grid-template-columns:1fr 1fr}
+ .diagram {font-size:13px}
+ main {padding:14px 2%}
+}
+@media(max-width:840px){
+ header,footer,.where {flex-wrap:wrap;gap:4px}
+ .diagram {display:flex;flex-direction:column;gap:0}
+ .diagram>* {width:100%}
+ .diagram>.join,.diagram>.line {height:22px!important;width:2px;transform:none;background:var(--wire)}
+ .join:before {display:none}
+ .join:after,.line:after {inset:auto auto 0 -4px;border:5px solid transparent;border-top:7px solid var(--wire);border-bottom:none}
+ main {padding:14px}
+}
+@media(max-width:620px){.parts{grid-template-columns:1fr}.deeper summary{flex-wrap:wrap}}
+@media print{main{padding:0}body{background:white}.parts{grid-template-columns:repeat(4,1fr)}section{break-inside:avoid}.diagram{display:grid}.deeper{display:none}@page{size:A3 landscape;margin:14mm}}
+@media(prefers-reduced-motion:reduce){a{transition:none}}
+</style></head>
+<body><main>
+<header><div class="eyebrow">MathBoard &nbsp; / &nbsp; 原文路标 &nbsp; · &nbsp; Arithmetic tensor geometry &nbsp; / &nbsp; 预印本</div>
+<nav><a class="" href="paper.pdf#page=1" target="_blank" rel="noopener" title="在新窗口打开原文第 1 页">§1 · 引言</a><a class="" href="paper.pdf#page=5" target="_blank" rel="noopener" title="在新窗口打开原文第 5 页">目录 · 5</a><a class="" href="paper.pdf#page=103" target="_blank" rel="noopener" title="在新窗口打开原文第 103 页">文献 · 103</a></nav></header>
+<h1>共享同一份选择，能靠便宜的两两连线近似吗？</h1>
+<p class="intro">沿箭头读：先问“近似目标至少要多少成本”，再问“这些项合起来最多能提供多少”。用两条不等式夹住同一个量，就知道为什么结论是“至少一项”。</p>
+<div class="diagram" aria-label="主要推理路径，点击各块可定位相应原文">
+ <div class="stack">
+ <div class="pair"><a class="" href="paper.pdf#page=8" target="_blank" rel="noopener" title="在新窗口打开原文第 8 页"><b>3.1</b>扩张</a><a class="" href="paper.pdf#page=10" target="_blank" rel="noopener" title="在新窗口打开原文第 10 页"><b>4.2</b>计价</a></div>
+ <a class="" href="paper.pdf#page=16" target="_blank" rel="noopener" title="在新窗口打开原文第 16 页"><b>5.8</b>存在模谱平面</a>
+ <a class="" href="paper.pdf#page=33" target="_blank" rel="noopener" title="在新窗口打开原文第 33 页"><b>§8.4</b>取迹用的估计</a>
+ </div>
+ <div class="join" aria-hidden="true"></div>
+ <div class="hub"><a class="main" href="paper.pdf#page=2" target="_blank" rel="noopener" title="在新窗口打开原文第 2 页"><b>定理 1.1</b>平面谱下界</a>
+ <a class="proof" href="paper.pdf#page=74" target="_blank" rel="noopener" title="在新窗口打开原文第 74 页">三路汇合 · 证明 p.74</a></div>
+ <div class="line" aria-hidden="true"></div>
+ <div class="stack wide">
+ <a class="" href="paper.pdf#page=3" target="_blank" rel="noopener" title="在新窗口打开原文第 3 页"><b>张量幂，除以 n</b><br>误差比例趋零 ⇒ 每份谱值的下极限 ≥ w(Y)</a>
+ <a class="" href="paper.pdf#page=3" target="_blank" rel="noopener" title="在新窗口打开原文第 3 页"><b>另用直和与局部映射</b><br>谱值 ≤ 最大单项成本 + Δ(S) log₂ mₙ</a>
+ </div>
+ <div class="join" aria-hidden="true"></div>
+ <a class="conclusion" href="paper.pdf#page=3" target="_blank" rel="noopener" title="在新窗口打开原文第 3 页"><b>推论 1.2</b>项数为次指数时<br>至少有一项成本<br><span>≥ n w(Y) − o(n)</span></a>
+</div>
+<p class="why">固定平面点集和共享指标乘积 Y。谱值指 𝒫(Zₙ)；假定逐格分解与两道格点条件成立，bₙ/qₙ 和相对误差都趋零。最后还要 mₙ 个合法线乘积限制项满足 log₂ mₙ=o(n)。<strong>没有这条，只剩上方两界，不能把项数代价抹去。</strong></p>
+<div class="where"><strong>按原文查找</strong><span>下面按章序排列，不是证明顺序。选标题看问题与去向，选页码打开原文。</span></div>
+<div class="parts"><section><h2><b>I</b>先定一把尺</h2><small>区分切分秩与平面成本。</small><div class="entry"><details><summary><b>§2</b><span>一刀看秩，容许两种误差</span></summary><p>一刀展开的秩会掉多少？定理 2.1 给出双误差下保秩的估计；去看第 11 课手算，或 §16 的切分转移。它不是平面定理的直接推导。</p></details><a class="pg" href="paper.pdf#page=6" target="_blank" rel="noopener" title="在新窗口打开原文第 6 页">p.6</a></div><div class="entry"><details><summary><b>§3</b><span>谱点与距离</span></summary><p>怎样在不同点集间比较？命题 3.1 给谱点的比较与标量扩张，命题 3.3 和定理 3.4 给几何延拓及中点控制；供 §4–6 和最终平面证明调用。</p></details><a class="pg" href="paper.pdf#page=7" target="_blank" rel="noopener" title="在新窗口打开原文第 7 页">p.7</a></div><div class="entry"><details><summary><b>§4</b><span>共享指标的几何价格</span></summary><p>多点共享如何计价？定理 4.2 在等距嵌入谱空间的欧氏凸区域内固定对角值，用归一化平均宽度表示；平面上即凸包半周长。看 L520–550 与 L819–885，再回第 05 课拖顶点。</p></details><a class="pg" href="paper.pdf#page=9" target="_blank" rel="noopener" title="在新窗口打开原文第 9 页">p.9</a></div><aside><strong>另一路</strong> <a class="" href="paper.pdf#page=6" target="_blank" rel="noopener" title="在新窗口打开原文第 6 页">2.1 切分秩</a> → <a class="" href="paper.pdf#page=81" target="_blank" rel="noopener" title="在新窗口打开原文第 81 页">16.5</a><br>只量一刀并不能推出平面估计。</aside></section><section><h2><b>II</b>在条件下估计</h2><small>先假设存在 k 维模谱平坦空间。</small><div class="entry"><details><summary><b>§5</b><span>模比较与存在性目标</span></summary><p>怎样让通常的小误差与整除误差共存？引入模比较，命题 5.7 给出直线与缺维时的立方体障碍。定理 5.8 在此陈述，证明要到第 74 页。</p></details><a class="pg" href="paper.pdf#page=12" target="_blank" rel="noopener" title="在新窗口打开原文第 12 页">p.12</a></div><div class="entry"><details><summary><b>§6</b><span>高精度下界</span></summary><p>精度远高于标签位数时，近似有多贵？定理 6.1 给出高精度下界和分母代价；供 §7 解码后使用。</p></details><a class="pg" href="paper.pdf#page=18" target="_blank" rel="noopener" title="在新窗口打开原文第 18 页">p.18</a></div><div class="entry"><details><summary><b>§7</b><span>用边界通量恢复信息</span></summary><p>收缩盒子内部后，边界还保留什么？引理 7.1 用各方向的入射指标数量和位置形成通量，约束统一上界；供 §8 作反证。</p></details><a class="pg" href="paper.pdf#page=22" target="_blank" rel="noopener" title="在新窗口打开原文第 22 页">p.22</a></div><div class="entry"><details><summary><b>§8</b><span>从高精度回到双误差</span></summary><p>如何从高精度回到固定误差？用引理 8.2 的探针、格点盒与边界通量证明定理 8.1。§8.4 为取迹给出较松的估计；推论 8.5 保留更精细的熵项，另供第三部分使用。不要把这两个结果互换。</p></details><a class="pg" href="paper.pdf#page=26" target="_blank" rel="noopener" title="在新窗口打开原文第 26 页">p.26</a></div><aside><strong>读到 §8 再分流</strong><br><a class="" href="paper.pdf#page=33" target="_blank" rel="noopener" title="在新窗口打开原文第 33 页">§8.4</a> 供 1.1 和后面的取迹使用。<br><a class="" href="paper.pdf#page=33" target="_blank" rel="noopener" title="在新窗口打开原文第 33 页">推论 8.5</a> 供 §15 反证时使用。</aside></section><section><h2><b>III</b>补上存在性</h2><small>若缺下一维，已有的下界会被推翻。</small><div class="entry"><details><summary><b>§9</b><span>维数归纳与加速</span></summary><p>已有 k 维，若没有 k+1 维会怎样？提出带误差控制的加速定理 9.1，任务是造出过于便宜的恒等张量。先读本节提纲，再读 §15 的矛盾。</p></details><a class="pg" href="paper.pdf#page=34" target="_blank" rel="noopener" title="在新窗口打开原文第 34 页">p.34</a></div><div class="entry"><details><summary><b>§10</b><span>压缩复制网络的内部线</span></summary><p>怎样缩短复制网络的内部线？引理 10.1 把它改成可控制精度和负载的有界任务，送往 §11 和 §15。</p></details><a class="pg" href="paper.pdf#page=38" target="_blank" rel="noopener" title="在新窗口打开原文第 38 页">p.38</a></div><div class="entry"><details><summary><b>§11</b><span>归约到精确置换</span></summary><p>如何准确核对压缩计算中的数据去向？引理 11.1 把访存核验等转成带标签的精确置换调用，在 §14 与短调用结合。</p></details><a class="pg" href="paper.pdf#page=50" target="_blank" rel="noopener" title="在新窗口打开原文第 50 页">p.50</a></div><div class="entry"><details><summary><b>§12</b><span>局部距离检测</span></summary><p>距离过大时如何逼出变化？定理 12.1 用局部探针控制势函数的增益，供 §13 的置换路由使用。</p></details><a class="pg" href="paper.pdf#page=53" target="_blank" rel="noopener" title="在新窗口打开原文第 53 页">p.53</a></div><div class="entry"><details><summary><b>§13</b><span>用短调用处理置换</span></summary><p>怎样以更短的地址处理带标签置换？引理 13.1 分离保留项与可丢弃项，记录误差和传输量，供 §14 迭代。</p></details><a class="pg" href="paper.pdf#page=57" target="_blank" rel="noopener" title="在新窗口打开原文第 57 页">p.57</a></div><div class="entry"><details><summary><b>§14</b><span>在原轨道上迭代压缩</span></summary><p>多次替换后还能比较原来的端口吗？引理 14.1 在原轨道上记账，迭代下降，L5044 起证明加速定理 9.1。</p></details><a class="pg" href="paper.pdf#page=65" target="_blank" rel="noopener" title="在新窗口打开原文第 65 页">p.65</a></div><div class="entry"><details><summary><b>§15</b><span>恢复恒等，导出矛盾</span></summary><p>怎样迫使差值近似恒等？控制程序在原轨道上恢复恒等。L5516–5532 用已有 k 维的推论 8.5 反驳线性节省，完成 5.8。L5539–5555 最后把 k 取为 2，完成 1.1。</p></details><a class="pg" href="paper.pdf#page=69" target="_blank" rel="noopener" title="在新窗口打开原文第 69 页">p.69</a></div></section><section><h2><b>IV</b>把下界用到数域</h2><small>此处是应用，不是定理 1.1 的前提。</small><div class="entry"><details><summary><b>§16</b><span>不同位置间的近似限制</span></summary><p>一个嵌入处极准，其他位置还能多便宜？多项式证书、模障碍、覆盖和迹给出定理 16.4 与 16.7；切分秩替代路线见 16.5 与 16.8，第 12 课用一个二次数域作起点。</p></details><a class="pg" href="paper.pdf#page=75" target="_blank" rel="noopener" title="在新窗口打开原文第 75 页">p.75</a></div><div class="entry"><details><summary><b>§17</b><span>矩阵乘积的证书</span></summary><p>什么矩阵乘积能提供所需的证书？从线路得到谱上界，安排路由并用退化选择转移；可回 §16 检查证书是否真有严格间隙。</p></details><a class="pg" href="paper.pdf#page=85" target="_blank" rel="noopener" title="在新窗口打开原文第 85 页">p.85</a></div><h3>附录 · 拓展阅读</h3><div class="entry"><details><summary><b>附A</b><span>阿贝尔码的高斯切分</span></summary><p>特例：高斯切分可以求出阿贝尔码张量的谱值。这里的公式不是对任意张量或任意相加方式都成立。</p></details><a class="pg" href="paper.pdf#page=92" target="_blank" rel="noopener" title="在新窗口打开原文第 92 页">p.92</a></div><div class="entry"><details><summary><b>附B</b><span>带评分的外幂</span></summary><p>扩展：如何把分配给外幂基的评分转换成谱值？这里给出期望公式和有限长度误差。</p></details><a class="pg" href="paper.pdf#page=97" target="_blank" rel="noopener" title="在新窗口打开原文第 97 页">p.97</a></div></section></div>
+<details class="deeper"><summary><b>为什么没有循环论证？</b> 5.8 在前面提出，到最后才证明。</summary>
+<p>§5 的命题 5.7 给一维。假定已经有 k 维，§6–8 给出这一维的双误差界及推论 8.5。若没有下一维，§9–15 就能把成本降到与这一维的 8.5 冲突：上界 2E−δE/2，下界 2E−O(log h)，其中 δ&gt;0、E=2^(h+o(h))。所以不能缺下一维。最后取 k=2，才把存在性用于平面定理。<a class="" href="paper.pdf#page=74" target="_blank" rel="noopener" title="在新窗口打开原文第 74 页">看反证收尾 · p.74</a></p>
+<p>以上省略了中间引理，未独立认证外部文献。要在白板上试着拿掉条件，回到第 10 课的证明依赖图，暂移除“求和项数次指数”，检查谁失去了依据。</p></details>
+<footer><span>OpenAI · 2026-12-11 版 · 文稿署期 12 月 9 日 · 教学解读，不是论文复证</span><span>若浏览器只下载 PDF，请按标注的页码打开。关闭本页返回白板。</span></footer>
+</main></body></html>

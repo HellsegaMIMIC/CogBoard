@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CogBoard · LTspice 课板</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:#152e45;background:#eff4f7;margin:0;font-variant-numeric:tabular-nums}
+header{background:#fff;border-bottom:1px solid #d9e3e9}header>div,main{max-width:1250px;margin:auto;padding:0 24px}header>div,.row,.tags,.actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header>div{min-height:66px}header b{font-size:20px;letter-spacing:-.6px}header span{border-left:1px solid #cad9e1;padding-left:14px}
+a{color:#076960;text-decoration:none}header a{margin-left:auto;font-weight:600;font-size:14px}a:hover{text-decoration:underline}
+main{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;padding-top:28px;padding-bottom:25px}
+nav{padding:4px 0}small,p,footer,nav{color:#526978;font-size:13px}nav small{display:block;font-weight:600;letter-spacing:.07em;margin-bottom:10px}
+button{font:inherit;background:transparent;border:none;color:#394f64;text-align:left;width:100%;display:block;cursor:pointer;padding:8px 11px;font-size:14px;border-radius:7px}
+button[aria-pressed=true]{background:#d4ebe8;color:#075e55;font-weight:700}button:hover{background:#e1e9f0}
+article{background:#fff;padding:25px 30px;border:1px solid #d8e4eb;border-radius:15px}
+h1{font-size:26px;letter-spacing:-.03em;line-height:1.35;margin:0}h2{font-size:16px;font-weight:600;background:#ebf7f3;color:#09594d;padding:14px;border-radius:8px;margin:12px 0 16px}
+p{margin:6px 0}.row{justify-content:space-between}.row small{color:#076a61;padding:4px 10px;background:#ecf7f4;border-radius:6px}
+.tags{margin:22px 0 6px;min-height:25px;font-weight:600;font-size:14px}.tags span{display:flex;gap:7px;align-items:center}
+.tags i{width:22px;border-top:3px solid #1866bb}.tags span+span i{border-top:3px dashed #bf5816}
+svg{width:100%;height:auto;display:block;overflow:visible;touch-action:pan-y}svg text{font:13px "Segoe UI","Microsoft YaHei",sans-serif;fill:#576e80}
+input{width:100%;accent-color:#0a736b;cursor:ew-resize}#probe{min-height:32px;font-size:14px;color:#253f54}#probe span{display:inline-block;margin-right:20px}
+.actions{margin-top:18px;gap:16px;font-size:14px}.actions a:first-child{padding:9px 16px;border-radius:8px;background:#10685f;color:white;font-weight:600}
+footer{padding:14px 4px 0;line-height:1.8}select{display:none}#note:empty{display:none}#note{color:#934411}
+@media(max-width:880px){main{display:block;padding:12px}.wrap{padding:0 12px}nav{display:none}select{display:block;width:100%;padding:10px;background:#fff;color:#123b4a;font-size:16px;border:1px solid #cadce7;border-radius:7px;margin-bottom:13px}article{padding:18px 13px}h1{font-size:22px}header>div{gap:8px;padding:10px 12px}header a{font-size:13px}svg text{font-size:17px}.tags{margin-top:12px}h2{font-size:15px}.actions{gap:12px}}
+</style>
+<header><div><b>CogBoard</b><span>LTspice 课板</span><a download href="boards/06-live.json">下载可运行的 RC 实验 ↓</a></div></header>
+<main><nav><small>仿真记录　/　16 组</small><div id="list"></div></nav>
+<section><select id="menu" aria-label="选择实验"></select>
+<article><div class="row"><h1 id="title"></h1><small id="mode"></small></div>
+<p id="params"></p><div class="tags" id="tags"></div>
+<svg id="plot" role="img" aria-label="LTspice 波形" viewBox="0 0 830 314"></svg>
+<input type="range" min="0" max="1000" step="1" id="cursor" value="256" aria-label="移动读数游标">
+<div id="probe"></div>
+<h2 id="metric"></h2><p id="source"></p><p id="note"></p>
+<div class="actions" id="actions"></div></article>
+<footer>在 CogBoard 的白板菜单选择「导入」，打开课板 JSON。结果课板可离线查看，右上角的 RC 实验需本机启用 LTspice，导入后分别启动 A、B。<br>本页回放仿真数据。拖动游标可读各曲线最近的保留采样点，曲线经过精简，统计值取自原始数据或 LTspice 测量日志。</footer>
+</section></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),data=JSON.parse($('data').textContent)
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const colors=['#1866bb','#bf5816']
+const fmt=(n,p=4)=>Number(n.toFixed(p)).toString()
+const notes={
+ '12':'频率响应只覆盖晶体受迫扫频。导入白板后保留频率图，复数结果在本机 RAW 中。',
+ '05':'这里使用固定的双路释放时序。现有模板未接入 Q1、Q2、上拉开关。',
+ '07':'这里使用 3.3 V 驱动。现有模板的 0 V 选项会回退到默认值。',
+ '06-asc':'本组用 LTspice 从原理图生成网表并测量。右上角的可运行实验另用 200 Hz 周期激励。',
+ '04':'纵轴是两只 510 Ω 电阻的压降。此教学模型未包含 MCU 电气极限。',
+ 'plc-do':'两条曲线来自同一模板的两次 LTspice 仿真。唯一改动为续流支路的接入状态。'
+}
+let probe
+function select(i){
+ const c=data[i],s=c.signals,xy=s.flatMap(a=>a.points)
+ const xs=xy.map(p=>p[0]),ys=xy.map(p=>p[1])
+ const low=Math.min(...xs),high=Math.max(...xs),floor=Math.min(0,...ys),ceil=Math.max(...ys),step=(ceil-floor||1)*1.1
+ const unit=c.ac?'MHz':high<.001?'μs':'ms',scale=c.ac?1e-6:high<.001?1e6:1e3
+ const X=x=>63+(x-low)*734/(high-low),Y=y=>264-(y-floor)*232/step
+ $('menu').value=i
+ ;[...$('list').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ $('title').textContent=c.title
+ $('mode').textContent=c.ac?'交流扫频':'瞬态分析'
+ $('params').textContent=c.params
+ $('tags').innerHTML=s.map(a=>'<span><i></i>'+esc(a.name)+'</span>').join('')
+ $('metric').textContent=c.metric
+ $('source').textContent=c.engine+'　·　'+c.stamp+'（北京时间）　·　'+c.count+' 点　·　'+c.calc
+ $('note').textContent=notes[c.id]||''
+ $('actions').innerHTML='<a download href="boards/'+c.id+'.json">下载当前课板 ↓</a>'+[...new Set(s.map(a=>a.id))].map(id=>'<a download href="'+encodeURIComponent(id)+(id==='06-asc'?'.asc':'.cir')+'">'+(id==='06-asc'?'原始电路 .asc':id+' .cir')+'</a>').join('')
+ const marks=[0,.25,.5,.75,1]
+ $('plot').innerHTML='<text x="15" y="18">'+esc(s[0].unit)+'</text>'+marks.map(t=>{
+  const y=264-232*t,x=63+734*t
+  return '<path stroke="#dce5ed" d="M63 '+y+'H797M'+x+' 32V264"/><text x="53" y="'+(y+5)+'" text-anchor="end">'+fmt(floor+t*step,2)+'</text><text text-anchor="middle" x="'+x+'" y="287">'+fmt((low+(high-low)*t)*scale,3)+'</text>'
+ }).join('')+'<text text-anchor="middle" x="430" y="309">'+(c.ac?'频率':'时间')+' / '+unit+'</text>'+
+ s.map((a,j)=>'<polyline fill="none" stroke="'+colors[j]+'" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="'+(j?'6 4':'none')+'" points="'+a.points.map(p=>X(p[0]).toFixed(2)+','+Y(p[1]).toFixed(2)).join(' ')+'"/>').join('')+'<g id="guide"></g>'
+ probe=()=>{
+  const time=low+(high-low)*$('cursor').value/1000
+  let guide='<path d="M'+X(time)+' 28V264" stroke="#516e7e" stroke-dasharray="3 4"/>'
+  $('probe').innerHTML=s.map((a,j)=>{
+   const p=a.points.reduce((k,v)=>Math.abs(k[0]-time)<Math.abs(v[0]-time)?k:v)
+   guide+='<circle cx="'+X(p[0])+'" cy="'+Y(p[1])+'" r="4.5" stroke="white" fill="'+colors[j]+'"/>'
+   return '<span>'+esc(a.name)+'　'+fmt(p[0]*scale,c.ac?6:4)+' '+unit+'　<b style="color:'+colors[j]+'">'+fmt(p[1])+' '+esc(a.unit)+'</b></span>'
+  }).join('')
+  $('guide').innerHTML=guide
+ }
+ $('cursor').value=c.ac?500:c.id==='plc-do'?256:365
+ probe()
+}
+data.forEach((c,i)=>{const b=document.createElement('button');b.textContent=c.title;b.onclick=()=>select(i);$('list').append(b);$('menu').add(new Option(c.title,i))})
+$('cursor').oninput=()=>probe()
+$('menu').onchange=e=>select(+e.target.value)
+$('plot').onpointermove=$('plot').onclick=e=>{
+ const box=$('plot').getBoundingClientRect()
+ $('cursor').value=Math.round(((e.clientX-box.left)/box.width*830-63)*1000/734)
+ probe()
+}
+select(0)
+</script></html>

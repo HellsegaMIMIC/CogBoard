@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CogBoard · 通用工具用法</title>
+<style>body{font:17px/1.65 system-ui,sans-serif;color:#172642;background:#f4f8fb;max-width:780px;margin:40px auto;padding:0 22px}article{background:white;padding:18px 24px;border:1px solid #cfdbea;border-radius:10px;margin:14px 0}h2{margin:0}nav{display:flex;gap:12px;flex-wrap:wrap}a{color:#1756a4}article:target{border:2px solid #3279c7}</style>
+<h1>通用工具用法</h1><p>从「工具库 → 张量与推理」插入。点输出端再点兼容输入端，或从右侧属性绑定。实体、输入、运算和视图是可复用数据；教学文字不在工具里。</p>
+<nav><a href="#T1">张量</a><a href="#T2">约束</a><a href="#T3">网络</a><a href="#T4">凸包</a><a href="#T5">变换</a><a href="#T6">度量</a><a href="#T7">序列</a><a href="#T8">残差</a><a href="#T9">推理</a></nav>
+<article id="T1"><h2>T1 张量数据</h2><p>按最后一轴最快的次序输入数值。配置也支持稀疏值、轴名和基序。固定多余轴再看层图，切换表格不改变原坐标。展开秩只适用于指定的行列切分，查看算法与浮点阈值。</p></article>
+<article id="T2"><h2>T2 索引约束生成器</h2><p>增加端口后设置域，选择同一个组可绑定，解除只创建独立变量，不删端口、不求和。只有域兼容的端口能共用变量。点元组可检查冲突及具体取值，指示张量可送入 T1。</p></article>
+<article id="T3"><h2>T3 张量网络收缩</h2><p>左、右两个张量的腿有维数。收缩要求相配维数；断开后源张量不变。配对积把相应轴长度相乘，分块直和把长度相加。输出格可以逐项查看乘加来源。格次是规模估计。</p></article>
+<article id="T4"><h2>T4 凸包测量</h2><p>用蓝点拖拽或方向键微调，精确输入在「点集」。重合点只占一个几何地点，共线线段的周长是往返长度；面积使用平方坐标单位。成本组合从参与点组和同一份点集取数，其结果不是实测电缆长度。</p></article>
+<article id="T5"><h2>T5 张量局部变换</h2><p>每列对应输入，每行对应输出。联合轴顺序决定复合下标。方阵可看从单位矩阵到目标矩阵的线性插值；这不是物理运动。展开秩不是张量秩，一般变换后的张量不一定满足原构造条件。</p></article>
+<article id="T6"><h2>T6 有理数度量</h2><p>输入有理数及素数。零的赋值为 +∞，p 进绝对值为 0；整数格点还要求本身是整数。精确分数与屏幕数轴近似要区分。二次域共轭可选。</p></article>
+<article id="T7"><h2>T7 序列增长比较</h2><p>选整数范围和序列。数值点只说明当前 n，不证明极限。条件输出来自受支持的解析规则；缺源、无法推导时为未知。预算组合使用对数计算极大幂而不先展开。</p></article>
+<article id="T8"><h2>T8 残差与条件下界</h2><p>普通同形数组可独立核对残差、范数、相对误差及整除。零基准下不能用相对误差。下界规则只对证据及相应前提成立的实例可用；下界不等于真实值。</p></article>
+<article id="T9"><h2>T9 推理依赖图</h2><p>新工具从空图开始。定义命题、条件、引用与例证，区分逻辑边和阅读边。结构无缺口、当前实例适用、证明已核验是三件事。切断条件来源时为未知，不把定理标假。</p></article>

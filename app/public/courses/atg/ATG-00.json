@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-00",
+  "title": "ATG 00 · 一个开关，为什么要为几何付费？",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1297,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "00     /     多个端口共享一份选择，能靠便宜的两两连线近似出来吗？"
+    },
+    {
+      "id": "sw",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "table",
+      "type": "atg",
+      "x": 443,
+      "y": 64,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "plot",
+      "type": "atg",
+      "x": 886,
+      "y": 382,
+      "w": 411,
+      "h": 205,
+      "name": "共享组加权成本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ],
+        "groups": [
+          {
+            "id": "a",
+            "ports": [
+              "x",
+              "w",
+              "y"
+            ],
+            "d": 2
+          }
+        ],
+        "extra": [],
+        "mode": "cost"
+      }
+    },
+    {
+      "id": "definition",
+      "type": "rect",
+      "x": 0,
+      "y": 489,
+      "w": 423,
+      "h": 78,
+      "name": "导读 · 非实时计算",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#def3ef",
+      "text": "共享一次  /  Δ(I) × log₂ d\n各独立组的费用相加。"
+    },
+    {
+      "id": "bound",
+      "type": "rect",
+      "x": 437,
+      "y": 489,
+      "w": 423,
+      "h": 78,
+      "name": "导读 · 非实时计算",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "两种误差受控，项数次指数增长\n至少一项线成本 ≥ nw(Y) − o(n)"
+    },
+    {
+      "id": "reasoning",
+      "type": "rect",
+      "x": 874,
+      "y": 489,
+      "w": 423,
+      "h": 78,
+      "name": "导读 · 非实时计算",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e9e9fb",
+      "text": "10 读量词 → 11 追证明 → 12 看应用\n例子不能替代证明。"
+    },
+    {
+      "id": "plot-points",
+      "type": "atg",
+      "x": 886,
+      "y": 64,
+      "w": 411,
+      "h": 300,
+      "name": "点集与独立凸包测量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ]
+      }
+    },
+    {
+      "id": "teach-setup",
+      "type": "text",
+      "name": "预测与实验",
+      "text": "同一档位要在三个位置同时出现。先把其中一个端口拆开，再只移动顶点。前者改变允许出现的读数，后者不改读数，却会改变价格。为什么这两种操作不能混为一谈？\n\n1　保持三个端口共享，把三角形压成单位线段。检查表格和价格是否一起改变。\n2　撤销位置变化，改为只解除中间端。比较允许的元组以及每组的点集。\n3　到 10 课把“至少一项”换成“每一项”，判断结论能否变强。",
+      "x": 0,
+      "y": 914,
+      "w": 620,
+      "h": 235,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-derivation",
+      "type": "text",
+      "name": "推导与边界",
+      "text": "目标 Y 要让多个端口读取同一次选择。允许先搭多组两两相连的线，再逐点作局部线性变换，最后把多种方案的结果相加。单条便宜不代表合起来就能低成本逼近目标。\n\n定义：共享组 I 的 d 档选择贡献 Δ(I)log₂d。所有独立组的贡献相加得到 w(Y)。仅对共享指标乘积有这个直接算法。\n\n预印本的约束：固定平面布局；近似写成具有二进分母预算的项、可整除误差与小范数误差。若预算比及相对误差趋零，且求和项数次指数增长，至少一项线成本 ≥ nw(Y)−o(n)。\n\n不能反读为每项都贵，不能推出某个有限 n 上的精确最优成本或构造。第 09 课检验条件；第 10 课读量词；第 11 课反查证明；第 12 课分开应用。",
+      "x": 652,
+      "y": 914,
+      "w": 640,
+      "h": 316,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "提示 · 教师材料",
+      "text": "1　分清端口档数和端口坐标。\n2　看每个共享组的凸包，而不是所有端口的外框。\n3　各组分别算半周长 × log₂ 档数，再相加。\n\n变式：把三点整体平移，再把中端独立。哪一步只改读数的规则？",
+      "x": 0,
+      "y": 1180,
+      "w": 620,
+      "h": 200,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "平移不改距离或元组。解绑改变规则，还可能改变价格；后者要按剩余共享组重新算。\n\n参考：预印本第 2 页，TeX L107–307。",
+      "x": 652,
+      "y": 1250,
+      "w": 640,
+      "h": 205,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-terms",
+      "type": "text",
+      "name": "术语手记",
+      "text": "端口是读数位置。两个端口读同一只开关，就算电线有两根，也只作一次选择。0 和 1 在这里是档位编号，不是电压值。\n\nlog₂ d 读作“以 2 为底，d 的对数”，问 2 的多少次方是 d。log₂4=2；对正数，log₂(ab)=log₂a+log₂b。三档的 log₂3≈1.585 是权重，不是单次固定长度编码的位数。\n\n凸包像平面上一根收紧的橡皮筋围住所有点。Δ 读“德尔塔”，取其半周长。单点为 0；共线时沿线段往返，半周长为两端的距离。辅助平面的单位与实物线长无关。",
+      "x": 0,
+      "y": 1410,
+      "w": 620,
+      "h": 230,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-sw-tensor-table-tensor",
+      "from": "sw.tensor",
+      "to": "table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-sw-groups-plot-groups",
+      "from": "sw.groups",
+      "to": "plot.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "via-plot-points",
+      "from": "plot-points.points",
+      "to": "plot.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-00",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}

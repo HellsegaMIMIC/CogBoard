@@ -1,0 +1,76 @@
+#header{height:47px;min-height:47px}
+#header #docs{width:auto;flex:none;height:36px;gap:6px;padding:3px 6px;border:1px solid transparent;background:transparent;justify-content:center}
+#header #docs img{width:28px;height:28px;flex:none}
+@media(max-width:825px){#header #docs b{display:none}}
+#header #docs:hover{background:#edf2f7}
+#header #docs:focus-visible{outline:2px solid #395ec6;outline-offset:2px}
+#header #docs svg{width:22px;height:22px}
+#header #title{font-size:13px;width:clamp(118px,18vw,250px)}
+#viewbar{position:absolute;z-index:4;top:8px;left:8px;right:8px;height:auto;justify-content:space-between;align-items:start;padding:0;border:0;background:transparent;pointer-events:none;gap:4px}
+#viewbar .view-island{display:flex;align-items:center;gap:1px;padding:2px;border:1px solid #e0e7f0;border-radius:9px;background:#fffffff5;box-shadow:0 2px 6px #162f5510;pointer-events:auto}
+#viewbar button{min-height:25px;padding:4px 6px;font-size:11.5px}#viewbar button.icon{width:26px;height:26px}
+#viewbar #zoom{min-width:43px}#viewbar .sep{height:15px;margin:0 3px}
+#viewbar #tip:not(:empty){background:#fffffff5;border:1px solid #e0e7f0;border-radius:6px;color:#526a87;padding:4px 7px;max-width:40vw;margin:2px auto}
+#viewbar #tip:empty{display:none}
+#tools{container-type:inline-size;justify-content:safe center;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;gap:0;padding:3px 4px;height:65px}
+#tools .tool-group{max-width:none;flex:0 0 auto;padding:0 4px;grid-template-rows:14px 43px}
+#tools .tool-group>span{line-height:14px;font-size:10px;display:block}
+#tools .tool-group button{flex:0 0 auto;min-width:34px;max-width:52px;height:43px;font-size:10.5px;white-space:nowrap;padding:3px 4px}
+#tools .tool-group button .lucide{width:17px;height:17px}
+#tools .tool-group .expr-direct{display:none}
+#tools .tool-group .expr-group-trigger{color:#254e94;background:#f2f6ff}
+#tools .tool-group #ink-pen{background:#f3f7fc;border-color:transparent;color:#1e4b7d}
+#tools .tool-group #ink-pen[aria-pressed=true]{color:#fff;background:#2358a5}
+@container (min-width:1110px){#tools .tool-group .expr-direct{display:flex}#tools .tool-group .expr-group-trigger{display:none}}
+#pop #new{margin:0;border:0}#pop .doc-back{color:#32588a;font-size:12px}
+#pop .doc-advanced{margin:6px 4px 0;padding:5px 2px;border-top:1px solid var(--line)}
+#pop .doc-advanced summary{font-size:12px;color:#57708d;padding:6px;cursor:pointer}
+#pop small{margin-left:auto}
+@media(max-width:650px){#header #title{width:88px}#header{gap:1px;padding-inline:5px}#header .sep{display:none}#viewbar button{padding-inline:4px}#viewbar #tip{display:none}#tools .tool-group{padding-inline:3px}}
+
+/* Keep eight frequently used tools close, use one calm drawer for everything else. */
+#tools{height:61px;padding:5px 6px;align-items:center;background:#fff}
+#tools .common-tools{display:flex;align-items:center;gap:4px;flex:0 0 auto;white-space:nowrap}
+#tools .common-tools button{width:46px;height:43px;min-width:36px;padding:3px 5px;gap:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:10.5px}
+#tools .common-tools button .lucide{width:18px;height:18px}
+#tools .common-tools #ink-pen[aria-pressed=true]{color:#fff;background:var(--blue)}
+#tools .tool-divider{margin:0 3px;width:1px;height:26px;background:var(--line)}
+#tools #moreTools{color:#52657c}
+#tools #moreTools[aria-expanded=true],#tools #moreTools.contains-active{color:#2358a5;background:#edf2f9}
+#pop.tool-drawer{width:min(460px,calc(100vw - 16px));padding:10px;max-height:min(560px,calc(100vh - 72px));overflow:auto;overscroll-behavior:contain}
+.tool-drawer-title{font-size:13px;font-weight:650;margin:1px 5px 7px;color:var(--ink)}
+.tool-drawer-grid{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:7px 8px}
+#pop .tool-drawer-section{min-width:0;background:#f6f8fb;border-radius:7px;padding:4px}
+#pop .tool-drawer-section h3{font-size:11px;font-weight:650;color:#536884;margin:4px 4px 2px}
+#pop.tool-drawer button{min-height:30px;padding:5px;gap:6px}
+#pop.tool-drawer button span{overflow-wrap:anywhere;text-align:left}
+#pop.tool-drawer button small{font-size:10px}
+#header #aiToggle,body:has(#aiStatus[data-status]) #header #aiToggle{box-shadow:none!important;border:1px solid transparent;background:transparent;color:#374e69;padding:6px 8px;font-size:12px;font-weight:550}
+body:has(#aiStatus[data-status=connected]) #header #aiToggle{color:#226159}
+body:has(#aiStatus[data-status=error]) #header #aiToggle{color:#8a583f}
+#header #aiToggle:hover{background:#eef3f7!important}
+#header #aiToggle .lucide{width:16px;height:16px}
+@media(max-width:550px){#tools .common-tools{gap:1px}#tools .common-tools button{width:36px;padding-inline:3px}#tools .tool-divider{margin:0 2px}#pop.tool-drawer{padding:6px}.tool-drawer-grid{gap:5px}}
+@media(min-width:720px){#pop.tool-drawer{width:min(596px,calc(100vw - 16px))}.tool-drawer-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+#backupWarning{background:#fff3dc;color:#874300;font-size:12px;padding:6px 8px}
+@media(max-width:580px){#header:has(#backupWarning:not([hidden])){height:auto;padding-block:5px}}
+#backups{width:min(510px,93vw)}
+#backups section{padding:16px 19px}
+.backup-actions,.backup-scope,#backupList li{display:flex;align-items:center;gap:10px}
+.backup-actions{flex-wrap:wrap;gap:5px}
+#backups .backup-file{position:relative;overflow:hidden;cursor:pointer;padding:8px;border-radius:7px}
+.backup-file input{opacity:0;position:absolute;inset:0;width:100%;cursor:pointer}
+.backup-file:hover,.backup-file:focus-within{background:#eaf2fc}
+#backups p,#backups details,#backupList small,.backup-scope label{font-size:12px;line-height:1.65;color:#53687d}
+#backups #backupNote[data-error=true]{color:#a23b17}
+#backups code{user-select:text;overflow-wrap:anywhere;color:#244871}
+#backups summary,.backup-scope label{cursor:pointer}
+.backup-scope,#backupList li{justify-content:space-between}
+#backupList{margin:6px 0 15px;padding:0;overflow:auto;max-height:38vh;color:#526278;font-size:13px;list-style:none}
+#backupList li{padding:10px 0;border-top:1px solid #e1e9ef}
+#backupList div{min-width:0}
+#backupList strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#152939}
+#backupList button{flex:none;color:#205ab0;background:#eff5fd}
+#backupList button:hover{background:#daeaff}
+@media(max-width:540px){#backups section{padding:12px}#backups .backup-actions>*{font-size:12px;padding:6px}}

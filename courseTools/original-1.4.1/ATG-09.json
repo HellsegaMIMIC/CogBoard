@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-09",
+  "title": "ATG 09 · 两种误差，两个关口",
+  "revision": 0,
+  "viewport": {
+    "x": 32,
+    "y": 28,
+    "zoom": 0.75
+  },
+  "nodes": [
+    {
+      "id": "question",
+      "type": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 972,
+      "h": 51,
+      "name": "问题",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2edff",
+      "text": "09     /     误差 256 看起来很大，为什么换成 255 反倒让估计失效？"
+    },
+    {
+      "id": "metric",
+      "type": "atg",
+      "x": 0,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "给 G 首格供数 · 改 a",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T6",
+      "atgVersion": 1,
+      "config": {
+        "a": "256",
+        "b": "255",
+        "p": 2,
+        "q": 8,
+        "trace": false
+      }
+    },
+    {
+      "id": "error",
+      "type": "atg",
+      "x": 502,
+      "y": 64,
+      "w": 470,
+      "h": 410,
+      "name": "求 Z · 直接改 L",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T8",
+      "atgVersion": 1,
+      "config": {
+        "Y": [
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ],
+        "Z": null,
+        "G": [
+          [
+            256,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "L": [
+          [
+            "1/4",
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        "b": 2,
+        "q": 8,
+        "solve": "Z",
+        "source": "unit",
+        "cut": []
+      }
+    },
+    {
+      "id": "scratch",
+      "type": "rect",
+      "x": 0,
+      "y": 490,
+      "w": 972,
+      "h": 69,
+      "name": "推导留白 · 原答在课签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff2d5",
+      "text": "手写推导区     ·     先记猜想，再连出依据。原答和复盘写在课签。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-metric-metric-error-metric",
+      "from": "metric.metric",
+      "to": "error.metric",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "key": "ATG-09",
+    "version": 1,
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "hints": 0,
+    "step": 0,
+    "teacher": false,
+    "variants": []
+  }
+}

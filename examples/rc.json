@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "docId": "doc-997669c9-263c",
+  "title": "电容之间的对话",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "n-a51b5123-855f",
+      "type": "text",
+      "x": 0,
+      "y": 0,
+      "w": 680,
+      "h": 52,
+      "name": "02　一个电容放电，另一个会怎",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#25334e",
+      "text": "02　一个电容放电，另一个会怎样？"
+    },
+    {
+      "id": "n-cf5609cc-e318",
+      "type": "text",
+      "x": 0,
+      "y": 38,
+      "w": 810,
+      "h": 52,
+      "name": "把 A 的初始电压设为 1 V",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#526781",
+      "text": "把 A 的初始电压设为 1 V，B 设为 0 V。先预测 B 会怎样，再播放。"
+    },
+    {
+      "id": "n-29fa0d1a-3651",
+      "type": "rc",
+      "x": 10,
+      "y": 102,
+      "w": 720,
+      "h": 460,
+      "name": "双节点 RC",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "initial": [
+        1,
+        0
+      ],
+      "time": 0,
+      "speed": 1,
+      "step": 0
+    },
+    {
+      "id": "n-60d2e769-5fe1",
+      "type": "rect",
+      "x": 10,
+      "y": 590,
+      "w": 350,
+      "h": 100,
+      "name": "提示　比较 B 两侧的流入和",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e4efff",
+      "text": "提示　比较 B 两侧的流入和流出电流。"
+    },
+    {
+      "id": "n-56de8ab1-4186",
+      "type": "rect",
+      "x": 380,
+      "y": 590,
+      "w": 350,
+      "h": 100,
+      "name": "变式　换成两端同为 1 V，",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e0f4ee",
+      "text": "变式　换成两端同为 1 V，中间还会有电流吗？"
+    },
+    {
+      "id": "n-3f997189-f3de",
+      "type": "text",
+      "x": 0,
+      "y": 703,
+      "w": 730,
+      "h": 84,
+      "name": "答案　B 先升后降，峰值约 0",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#25334e",
+      "text": "答案　B 先升后降，峰值约 0.192 V，出现在 ln(3)/2 ≈ 0.549 ms。同向等幅时中间无电流。试着在实验中逐步展开推导。"
+    }
+  ],
+  "edges": [],
+  "selection": []
+}

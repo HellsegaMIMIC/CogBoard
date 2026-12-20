@@ -1,0 +1,14 @@
+* 04 / Sink and source loads, ideal push-pull, diode VF=1.9 V plus 1 ohm.
+VDD vcc 0 3.3
+Vdrive pin 0 PULSE(3.3 0 1m 1u 1u 2m 5m)
+Bsink vcc k I=max(V(vcc,k)-1.9,0)/1
+R7 k pin 510
+Rsource pin an 510
+Bsource an 0 I=max(V(an)-1.9,0)/1
+Bsdrop sd 0 V=V(k,pin)
+Bldrop ld 0 V=V(pin,an)
+.tran 0.5u 5m 0 0.5u
+.meas tran sink_drop FIND V(sd) AT=2m
+.meas tran source_drop FIND V(ld) AT=0.5m
+.save V(pin) V(sd) V(ld)
+.end

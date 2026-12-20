@@ -1,0 +1,992 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-ATG-B2",
+  "title": "第 2 板 · 移动一根线，什么会变？",
+  "revision": 0,
+  "viewport": {
+    "x": 36,
+    "y": 193,
+    "zoom": 0.8
+  },
+  "nodes": [
+    {
+      "id": "ui-frame-s1",
+      "type": "frame",
+      "x": -24,
+      "y": -262,
+      "w": 1345,
+      "h": 806,
+      "name": "分区 1 · ① 接线后，谁还读得到 k？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "text": "① 接线后，谁还读得到 k？",
+      "style": "dashed"
+    },
+    {
+      "id": "ui-frame-s2",
+      "type": "frame",
+      "x": 1363,
+      "y": -262,
+      "w": 1345,
+      "h": 809,
+      "name": "分区 2 · ② 读数不动，价格能变吗？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#00847a",
+      "text": "② 读数不动，价格能变吗？",
+      "style": "solid"
+    },
+    {
+      "id": "ui-frame-s3",
+      "type": "frame",
+      "x": 2750,
+      "y": -262,
+      "w": 1345,
+      "h": 806,
+      "name": "分区 3 · ③ 换标签，还是少了一路？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#4f46e5",
+      "text": "③ 换标签，还是少了一路？",
+      "style": "dashed"
+    },
+    {
+      "id": "ui-frame-teach",
+      "type": "frame",
+      "x": -24,
+      "y": 676,
+      "w": 4119,
+      "h": 852,
+      "name": "延伸阅读与教师材料",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#64748b",
+      "text": "延伸阅读 · 推导边界、出处与教师参考材料",
+      "style": "dashed"
+    },
+    {
+      "id": "ui-divider-mid",
+      "type": "divider",
+      "x": -24,
+      "y": 630,
+      "w": 4119,
+      "h": 34,
+      "name": "章节分割线",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#64748b",
+      "text": "上方为三段互动实验板书 · 下方为推导边界与教师参考材料"
+    },
+    {
+      "id": "b2s1-heading",
+      "type": "rect",
+      "x": 0,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 接线后，谁还读得到 k？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d9efea",
+      "text": "接通中间一条线、移动一个端点、换一个读数标签，做的是同一件事吗？"
+    },
+    {
+      "id": "b2s1-idea",
+      "type": "text",
+      "x": 0,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "矩阵相乘先把两边的 k 对齐，再把各项加起来。三只表头共用开关，却仍能分别读出三个编号。"
+    },
+    {
+      "id": "b2s1-formula",
+      "type": "formula",
+      "x": 650,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "C_{ij}=\\sum_k A_{ik}B_{kj}\\qquad C_{00}=1\\cdot0+2\\cdot1"
+    },
+    {
+      "id": "b2s1-experiment",
+      "type": "rect",
+      "x": 0,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "先写预测　/　在输出首格追踪两次乘加。拆开求和腿，原来相加的两项变成了哪两个格子？"
+    },
+    {
+      "id": "b2s1-scratch",
+      "type": "sticky",
+      "x": 703,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "【手写推演区】按 B 切手写笔，先写预测再操作验证。"
+    },
+    {
+      "id": "b2s1-A",
+      "type": "matrix",
+      "x": 53,
+      "y": 0,
+      "w": 305,
+      "h": 199,
+      "name": "A · 行 i，列 k",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "b2s1-B",
+      "type": "matrix",
+      "x": 53,
+      "y": 211,
+      "w": 305,
+      "h": 199,
+      "name": "B · 行 l，列 j",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "b2s1-network",
+      "type": "atg",
+      "x": 390,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量网络",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T3",
+      "atgVersion": 1,
+      "config": {
+        "left": [
+          [
+            1,
+            2
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "right": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "op": "contract",
+        "pairs": [
+          [
+            1,
+            0
+          ]
+        ],
+        "order": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "b2s1-sw",
+      "type": "atg",
+      "x": 833,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b2s2-heading",
+      "type": "rect",
+      "x": 1387,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 读数不动，价格能变吗？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d9efea",
+      "text": "第 2 板　 /　 02　　读数不动，价格能变吗？"
+    },
+    {
+      "id": "b2s2-idea",
+      "type": "text",
+      "x": 1387,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "回到同源表头。每组费用是凸包半周长乘档数的二进对数。位置管前一项，档数管后一项。"
+    },
+    {
+      "id": "b2s2-formula",
+      "type": "formula",
+      "x": 2037,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "w(Y)=\\sum_I\\Delta(I)\\log_2 d_I\\qquad \\log_2 4=2"
+    },
+    {
+      "id": "b2s2-experiment",
+      "type": "rect",
+      "x": 1387,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "先写预测　/　改成四档，再将顶点压到单位底边中点。总格数、允许数、费用，哪一项这次单独变了？"
+    },
+    {
+      "id": "b2s2-scratch",
+      "type": "sticky",
+      "x": 2090,
+      "y": 428,
+      "w": 166,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "【手写推演区】按 B 切手写笔，先写预测再操作验证。"
+    },
+    {
+      "id": "b2s2-sw",
+      "type": "atg",
+      "x": 1387,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "索引约束",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T2",
+      "atgVersion": 1,
+      "config": {
+        "ports": [
+          {
+            "id": "x",
+            "name": "x",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "w",
+            "name": "w",
+            "group": "a",
+            "d": 2
+          },
+          {
+            "id": "y",
+            "name": "y",
+            "group": "a",
+            "d": 2
+          }
+        ],
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b2s2-table",
+      "type": "atg",
+      "x": 1830,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b2s2-plot",
+      "type": "atg",
+      "x": 2273,
+      "y": 318,
+      "w": 411,
+      "h": 205,
+      "name": "共享组加权成本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ],
+        "groups": [
+          {
+            "id": "a",
+            "ports": [
+              "x",
+              "w",
+              "y"
+            ],
+            "d": 2
+          }
+        ],
+        "extra": [],
+        "mode": "cost"
+      }
+    },
+    {
+      "id": "b2s3-heading",
+      "type": "rect",
+      "x": 2774,
+      "y": -154,
+      "w": 628,
+      "h": 51,
+      "name": "板书 · 换标签，还是少了一路？",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#d9efea",
+      "text": "第 2 板　 /　 03　　换标签，还是少了一路？"
+    },
+    {
+      "id": "b2s3-idea",
+      "type": "text",
+      "x": 2774,
+      "y": -92,
+      "w": 628,
+      "h": 76,
+      "name": "观察",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#233858",
+      "text": "独立对照：固定二档三端表。交换第一端的 0 和 1 可以换回来；投影把一路抹掉，还能恢复吗？"
+    },
+    {
+      "id": "b2s3-formula",
+      "type": "formula",
+      "x": 3424,
+      "y": -154,
+      "w": 647,
+      "h": 138,
+      "name": "数学表达",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#193e67",
+      "latex": "B_{ujk}=\\sum_i M_{ui}A_{ijk}\\qquad \\mathrm{rank}(PAQ^{\\mathsf T})\\le\\mathrm{rank}(A)"
+    },
+    {
+      "id": "b2s3-experiment",
+      "type": "rect",
+      "x": 2774,
+      "y": 428,
+      "w": 685,
+      "h": 92,
+      "name": "动手试一试",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#e2f3ef",
+      "text": "先写预测　/　先交换，再投影，核对 x｜wy 的秩。找两份原始输入，使投影后无法区分它们。"
+    },
+    {
+      "id": "b2s3-scratch",
+      "type": "sticky",
+      "x": 3477,
+      "y": 428,
+      "w": 594,
+      "h": 92,
+      "name": "手写区 · 先预测，再检验",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "【手写推演区】按 B 切手写笔，先写预测再操作验证。"
+    },
+    {
+      "id": "b2s3-map",
+      "type": "atg",
+      "x": 2774,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "局部线性变换",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T5",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "axes": [
+          0
+        ],
+        "matrix": [
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        "maps": [],
+        "focus": []
+      }
+    },
+    {
+      "id": "b2s3-table",
+      "type": "atg",
+      "x": 3217,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "张量浏览器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "x",
+            "w",
+            "y"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": []
+      }
+    },
+    {
+      "id": "b2s3-proof",
+      "type": "atg",
+      "x": 3660,
+      "y": 0,
+      "w": 411,
+      "h": 410,
+      "name": "推理依赖图",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T9",
+      "atgVersion": 1,
+      "config": {
+        "nodes": [
+          {
+            "id": "change",
+            "kind": "assumption",
+            "title": "切分两侧分别线性变换",
+            "conditions": "方向与尺寸匹配",
+            "object": "b2s3-map"
+          },
+          {
+            "id": "word",
+            "kind": "lemma",
+            "title": "展开矩阵变为 PAQᵀ",
+            "explain": "同一侧多个点的局部矩阵按顺序配对相乘。",
+            "object": "b2s3-map"
+          },
+          {
+            "id": "rank",
+            "kind": "corollary",
+            "title": "在这个切分下秩不增加",
+            "explain": "组合列后再作线性映射，两步都不能增加列空间维数。",
+            "object": "b2s3-table"
+          },
+          {
+            "id": "guess",
+            "kind": "conjecture",
+            "title": "全部切分秩决定几何谱值？",
+            "source": "预印本引言 L303–334",
+            "explain": "反例方向：Y 与 U 的切分秩相同，几何谱值可相差很大。",
+            "status": "待反驳 · 不是定理"
+          }
+        ],
+        "edges": [
+          {
+            "from": "change",
+            "to": "word",
+            "kind": "logic"
+          },
+          {
+            "from": "word",
+            "to": "rank",
+            "kind": "logic"
+          },
+          {
+            "from": "rank",
+            "to": "guess",
+            "kind": "read"
+          }
+        ],
+        "removed": [],
+        "focus": "rank",
+        "collapsed": []
+      }
+    },
+    {
+      "id": "b2s2-plot-points",
+      "type": "atg",
+      "x": 2273,
+      "y": 0,
+      "w": 411,
+      "h": 300,
+      "name": "点集与独立凸包测量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T4",
+      "atgVersion": 1,
+      "config": {
+        "mode": "measure",
+        "points": [
+          {
+            "id": "x",
+            "x": 0,
+            "y": 0
+          },
+          {
+            "id": "w",
+            "x": 1,
+            "y": 0
+          },
+          {
+            "id": "y",
+            "x": 0.5,
+            "y": 0.8660254037844386
+          }
+        ]
+      }
+    },
+    {
+      "id": "teach-guide-1",
+      "type": "text",
+      "name": "推导与边界 · 接线后，谁还读得到 k？",
+      "text": "对角位置相等不等于把对角位置加起来。复制表是独立对照：它保留所有外部读数。计算引用的箭头只是供数，并不自动表示求和。",
+      "x": 0,
+      "y": 734,
+      "w": 665,
+      "h": 152,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-source-1",
+      "type": "text",
+      "name": "本段出处 · 第 4 课",
+      "text": "朗读：固定行 i、列 j，对中间编号 k 求和。大写西格玛表示把各项相加。\n\n参考：预印本第 1 页，TeX L107–175。公式是固定板书，不随数据自动改写。",
+      "x": 689,
+      "y": 734,
+      "w": 608,
+      "h": 155,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-guide-2",
+      "type": "text",
+      "name": "推导与边界 · 读数不动，价格能变吗？",
+      "text": "这里的价格针对已知共享组，不是给任意数组报价。先圈出同源点，再看它们围成的轮廓。独立组的费用分别相加，不按图上边数相加。",
+      "x": 1387,
+      "y": 734,
+      "w": 665,
+      "h": 152,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-source-2",
+      "type": "text",
+      "name": "本段出处 · 第 5 课",
+      "text": "朗读：德尔塔是包住一组点的半周长。两点时等于距离；共线时取两端距离。这不是电线采购长度。\n\n参考：预印本第 2 页，TeX L107–205。公式是固定板书，不随数据自动改写。",
+      "x": 2076,
+      "y": 734,
+      "w": 608,
+      "h": 155,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-guide-3",
+      "type": "text",
+      "name": "推导与边界 · 换标签，还是少了一路？",
+      "text": "右乘重新组合列，左乘不能增加列空间的维数。一个切分的秩只回答这个切分上的问题，不能单凭它推出平面几何的费用。",
+      "x": 2774,
+      "y": 734,
+      "w": 665,
+      "h": 152,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-source-3",
+      "type": "text",
+      "name": "本段出处 · 第 6 课",
+      "text": "朗读：对第一轴的输入编号 i 求和。右式中的 A 指切分展开矩阵。秩是不重复的独立列方向数。\n\n参考：预印本第 3 页，TeX L303–334。公式是固定板书，不随数据自动改写。",
+      "x": 3463,
+      "y": 734,
+      "w": 608,
+      "h": 155,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-prompt",
+      "type": "text",
+      "name": "收笔与变式",
+      "text": "收缩消去一个求和编号；几何改变价格；局部变换可能只换标签，也可能丢掉信息。\n\n变式：三路信号只保留第一路和后两路之差。给出两个不同输入，产生相同输出。\n\n用一个具体读数说明：只改位置、调换标签和真正丢掉一个方向，有什么不同？",
+      "x": 2774,
+      "y": 945,
+      "w": 665,
+      "h": 157,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-hints",
+      "type": "text",
+      "name": "分步提示 · 教师材料",
+      "text": "1　先分开记：外部还有几根腿？那几根腿能否独立调档？\n2　拖动时检查共享规则是否被改写。\n3　若两份输入变成同一份输出，就不可能从输出唯一复原。",
+      "x": 2774,
+      "y": 1128,
+      "w": 665,
+      "h": 160,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "teach-answer",
+      "type": "text",
+      "name": "参考解答 · 教师材料",
+      "text": "首格为 2；拆线后四轴自由。三点二档初价 1.5，四档变为 3，压平变成 2，四档表仍是 64 格、4 亮。独立二档例中，交换后 100、011 亮，秩 2；投影只留 000，秩 1。三路可取 (2,5,3) 与 (2,6,4)，均输出 (2,2)，因此无法唯一复原。",
+      "x": 2774,
+      "y": 1330,
+      "w": 665,
+      "h": 174,
+      "color": "#233858",
+      "hidden": false,
+      "locked": false,
+      "group": null
+    },
+    {
+      "id": "ui-bubble-hints",
+      "type": "callout",
+      "x": 3979,
+      "y": -252,
+      "w": 40,
+      "h": 40,
+      "name": "分步提示 · 悬浮查看",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "1　先分开记：外部还有几根腿？那几根腿能否独立调档？\n2　拖动时检查共享规则是否被改写。\n3　若两份输入变成同一份输出，就不可能从输出唯一复原。",
+      "tone": "question",
+      "collapsed": true
+    },
+    {
+      "id": "ui-bubble-answer",
+      "type": "callout",
+      "x": 4031,
+      "y": -252,
+      "w": 40,
+      "h": 40,
+      "name": "参考解答 · 悬浮核对",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#059669",
+      "text": "首格为 2；拆线后四轴自由。三点二档初价 1.5，四档变为 3，压平变成 2，四档表仍是 64 格、4 亮。独立二档例中，交换后 100、011 亮，秩 2；投影只留 000，秩 1。三路可取 (2,5,3) 与 (2,6,4)，均输出 (2,2)，因此无法唯一复原。",
+      "tone": "ok",
+      "collapsed": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "b2s1-e-A-value-network-left",
+      "from": "b2s1-A.value",
+      "to": "b2s1-network.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b2s1-e-B-value-network-right",
+      "from": "b2s1-B.value",
+      "to": "b2s1-network.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b2s2-e-sw-tensor-table-tensor",
+      "from": "b2s2-sw.tensor",
+      "to": "b2s2-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b2s2-e-sw-groups-plot-groups",
+      "from": "b2s2-sw.groups",
+      "to": "b2s2-plot.groups",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "b2s3-e-map-tensor-table-tensor",
+      "from": "b2s3-map.tensor",
+      "to": "b2s3-table.tensor",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "via-b2s2-plot-points",
+      "from": "b2s2-plot-points.points",
+      "to": "b2s2-plot.points",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": [],
+  "study": {
+    "version": 1,
+    "key": "ATG-B2",
+    "initial": "",
+    "observed": "",
+    "reason": "",
+    "next": "",
+    "transfer": "",
+    "step": 0,
+    "hints": 0,
+    "teacher": false,
+    "variants": [],
+    "presentation": "native-v2"
+  }
+}
