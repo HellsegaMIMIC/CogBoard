@@ -57,35 +57,9 @@
 
 CogBoard 严格执行**三层边界分离**与**按需动态加载**原则，保证白板内核长期保持简洁、可维护与可扩展：
 
-```mermaid
-flowchart TB
-    subgraph L1["第一层 · 轻量化白板内核（冷启动严格 28 个核心模块）"]
-        Canvas["无限画布 · 缩放 / 图层 / 撤销重做"]
-        Basic["基础表达 · 手写笔迹 / 文本 / 便签 / 悬浮气泡 / 画框 / 图形 / 连线"]
-        Storage["本地持久化 · IndexedDB / 自动 JSON 备份 / 主页缩略图管理"]
-    end
-
-    subgraph L2["第二层 · 可扩展原子工具与类型化数据流（按需动态加载）"]
-        MathPack["数学与张量工具包\nKaTeX · math.js · 矩阵/向量 · 函数图 · 张量网络/凸包"]
-        CircuitPack["电路与硬件工具包\nLTspice .asc 原理图 · 波形示波器 · Three.js 3D 元件板"]
-        FuturePack["更多学科扩展（开放协议）\n物理 / 控制 / 信号处理 / 自定义工具包"]
-    end
-
-    subgraph L3["第三层 · 组装层与教学载体（不耦合内核）"]
-        Combos["实验组合\n一键插入并连线，落板后即拆为普通独立节点"]
-        Courses["整板课程（34 节）\n数学 · 算术张量几何 · 电路基础 · PLC 实战 · 真板读图"]
-    end
-
-    subgraph Bridge["外部引擎与本地 AI 桥接（受控本机进程）"]
-        LTspice["本机 LTspice 桥接\n单一 .asc 源件 · 离线验证快照 / 显式实时重算"]
-        MCP["本地 AI 共编通道（MCP）\n单板显式授权 · 手写默认隔离 · 演进方向：实时识别与老师式讲解"]
-    end
-
-    L1 <-->|"统一工具清单与端口数据流"| L2
-    L2 -->|"声明式组合"| L3
-    CircuitPack <-->|"受控本机进程 / 快照"| LTspice
-    L1 <-->|"受控本机 HTTP/MCP 租约"| MCP
-```
+<p align="center">
+  <img src="docs/images/architecture.png" alt="AI白板（CogBoard）三层系统架构与本地 AI / LTspice 桥接图" width="100%" />
+</p>
 
 | 架构层次 | 职责边界 | 设计约束 |
 | :--- | :--- | :--- |
