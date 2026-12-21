@@ -58,7 +58,7 @@
 CogBoard 严格执行**三层边界分离**与**按需动态加载**原则，保证白板内核长期保持简洁、可维护与可扩展：
 
 <p align="center">
-  <img src="docs/images/architecture.png" alt="AI白板（CogBoard）三层系统架构与本地 AI / LTspice 桥接图" width="100%" />
+  <img src="docs/images/architecture-v2.png" alt="AI白板（CogBoard）三层系统架构与本地 AI / LTspice 桥接图" width="100%" />
 </p>
 
 | 架构层次 | 职责边界 | 设计约束 |
