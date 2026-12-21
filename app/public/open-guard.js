@@ -8,7 +8,7 @@ const plain=o=>!!o&&Object.getPrototypeOf(o)===Object.prototype;
 const keys=(o,allowed)=>assert(plain(o)&&Object.keys(o).every(k=>allowed.includes(k)),'发现不受支持的文档字段');
 const forbidden=new Set(['__proto__','constructor','prototype','moduleUrl','script','loader','module','command','shell']);
 export function preflight(raw){
- keys(raw,['schemaVersion','docId','title','revision','viewport','nodes','edges','selection','ink','study']);
+ keys(raw,['schemaVersion','docId','title','revision','viewport','nodes','edges','selection','ink','study','coRounds']);
  assert([1,2].includes(raw.schemaVersion),'不支持的白板文件版本');
  assert(Array.isArray(raw.nodes)&&raw.nodes.length<=1500&&Array.isArray(raw.edges)&&raw.edges.length<=2500,'对象或连接数量超限');
  assert(Array.isArray(raw.selection)&&raw.selection.length<=1500,'选区过大');

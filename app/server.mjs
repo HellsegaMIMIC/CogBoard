@@ -202,6 +202,8 @@ function tool(req,res,raw) {
     if(!only(args,['ids','docId']) || (args.ids!==undefined && !(Array.isArray(args.ids) && args.ids.length<=80 && args.ids.every(validId)))) {
       return reject(res,400,'get_state 只接受 docId 或最多 80 个对象 ids');
     }
+  } else if(msg.tool==='get_context'){
+    if(!only(args,['docId']))return reject(res,400,'仅接受 docId');
   } else if(msg.tool==='get_notes'){
     if(!only(args,['docId','offset','limit']) || (args.offset!==undefined&&(!Number.isInteger(args.offset)||args.offset<0||args.offset>4096)) ||
        (args.limit!==undefined&&(!Number.isInteger(args.limit)||args.limit<1||args.limit>128)))
@@ -250,7 +252,7 @@ function browser(req,res,path,session,raw) {
       // An active tab may follow a focus change within this browser session.
       // Another browser/profile cannot take over a currently authorized tab.
       if(!obj.follow||active.session!==session)
-        return reject(res,409,'另一个浏览器会话正在共编；请先在那边暂停，或等待旧会话退出','BUSY');
+        return reject(res,409,'另一个浏览器会话正在连接；请先在那边暂停，或等待旧会话退出','BUSY');
       close('已转到本浏览器当前白板');
     }
     let key;
@@ -475,7 +477,7 @@ server.on('listening',()=>{
     try{registerStop()}catch(err){console.error('无法写入停止记录：'+err.message);process.exitCode=1;shutdown();return;}
   }
   console.log('AI白板（CogBoard） '+buildVersion+'  '+origin+'/');
-  console.log('仅本机可用。AI 共编默认跟随当前白板，可在界面随时暂停。按 Ctrl+C 退出，或运行 Stop-MathBoard.cmd。');
+  console.log('仅本机可用。AI 连接默认跟随当前白板，可在界面随时暂停。按 Ctrl+C 退出，或运行 Stop-MathBoard.cmd。');
 });
 let stopping=false;
 function shutdown(){

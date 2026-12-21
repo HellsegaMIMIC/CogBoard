@@ -14,7 +14,7 @@ const root=resolve(process.env.MB_AUDIT_ROOT||resolve(import.meta.dirname,'..'))
 const app=join(root,'app');
 const out=resolve(process.env.MB_ARCH_EVIDENCE||join(root,'evidence-arch'));
 const profile='arch-audit-'+randomUUID();
-const requested=new Set(process.argv.slice(2).length?process.argv.slice(2):['V01','V02','V03','V07','V08']);
+const requested=new Set(process.argv.slice(2).length?process.argv.slice(2):['V01','V02','V03','V07','V08','V09','V10']);
 const {chromium}=createRequire(join(app,'package.json'))('playwright');
 await mkdir(out,{recursive:true});
 const result={version:JSON.parse(await readFile(join(app,'package.json'),'utf-8')).version,environment:{node:process.version,OS:platform(),architecture:arch(),
@@ -402,6 +402,144 @@ async function stdio(p,readRequired){
  });
 }
 
+async function verifyCoauthor(){
+ const {context,page}=await observe('V09 coauthor');
+ try{
+  return await withMcp(async call=>{
+   await page.goto(base);await waitForLoad(page);await saved(page);
+   const a=await add(page,'text',[195,185],{source:'矩阵变换后，向量一定会转向吗？'});
+   const b=await add(page,'text',[240,365],{source:'我试了 (1, 1)，方向没变。'});
+   await el(page,a).locator('.note-text').click();
+   await el(page,b).locator('.note-text').click({modifiers:['Shift']});
+   await page.locator('#aiToggle').click();
+   page.once('dialog',d=>d.accept());
+   await page.locator('#aiGrantDocument').click();
+   const first=await call('get_context');
+   assert.equal(first.nodes?.length,2,JSON.stringify(first));
+   assert.equal(first.editScope?.mode,'document');
+   assert.ok(first.viewport&&first.viewport.w>0&&first.viewport.zoom>0);
+   assert.equal(first.boardOutline?.length,2);
+   assert.ok(first.suggestedAnchor?.right&&first.suggestedAnchor?.below);
+   const write=(ctx,cards)=>call('apply_ops',{docId:ctx.docId,baseRevision:ctx.revision,requestId:randomUUID(),
+     ops:cards.map((c,i)=>({op:'create',type:'text',id:randomUUID(),x:550,y:100+i*185,...c}))});
+   const cards=[{text:'观察   (1, 1) 的方向保持不变。',sources:[b]},{text:'猜想   向量可能只改变长度。',sources:[a]}];
+   const before=await read(page);
+   assert.equal((await write(first,[{text:'越界',sources:['missing']}])).ok,false);
+   const r1=await write(first,cards);
+   assert.equal(r1.round,1,JSON.stringify(r1));
+   const accepted=await call('get_context');
+   assert.equal(accepted.rounds[0].items.length,2);
+   assert.equal((await write(first,cards)).ok,false);
+   await saved(page);await page.screenshot({path:join(out,'round-one.png')});
+   const k=accepted.rounds[0].items[1].id;
+   await el(page,k).dblclick();
+   await page.locator('#source').fill('我的猜想   也可能反向，比如乘以 −1。');
+   await page.locator('#accept').click();
+   assert.equal((await write(accepted,cards)).ok,false);
+   const next=await call('get_context');
+   assert.equal(next.changes.objects.find(n=>n.id===k).before.text,cards[1].text);
+   assert.match(next.nodes.find(n=>n.id===k).text,/反向/);
+   assert.equal((await write(next,[{text:'同向与反向都在同一条直线上。',sources:[k]}])).round,2);
+   // Verify human creating a new unselected node is still captured by get_context.changes.added
+   const extra=await add(page,'sticky',[180,520],{source:'未选中的补充便签'});
+   await page.locator('#board').click({position:{x:40,y:80}});
+   const afterExtra=await call('get_context');
+   assert.ok(afterExtra.changes.added.includes(extra),'Unselected new node should appear in changes.added');
+   assert.ok(afterExtra.nodes.some(n=>n.id===extra),'Unselected new node should be pulled into context.nodes');
+   await page.locator('#undo').click();
+   const afterUndoExtra=await call('get_context');
+   assert.ok(afterUndoExtra.changes.removed.includes(extra),'Undone node should appear in changes.removed');
+   if(!await page.locator('#coTimeline').isVisible())await page.locator('#aiToggle').click();
+   await saved(page);
+   assert.equal(await page.locator('#objects .node[data-co-source]').count(),0,'Resting canvas should keep source outlines off');
+   await page.screenshot({path:join(out,'rounds.png')});
+   await page.locator('#undo').click();
+   assert.equal((await read(page)).nodes.length,4);
+   await page.locator('#undo').click();await page.locator('#undo').click();
+   assert.deepEqual(sceneContent(await read(page)),sceneContent(before));
+   for(let i=0;i<3;i++)await page.locator('#redo').click();
+   for(const text of ['试试 (1, −1)。','如果变成零向量，还能谈方向吗？']){
+     const result=await write(await call('get_context'),[{text,sources:[a]}]);
+     assert.ok(result.ok,result.error);
+   }
+   await saved(page);await page.reload();await waitForLoad(page);
+   if(!await page.locator('#aiStatus').isVisible())await page.locator('#aiToggle').click();
+   const firstRow=page.locator('[data-round="1"]');
+   await firstRow.waitFor({timeout:5000});
+   assert.equal(await el(page,k).getAttribute('data-co-age'),null);
+   await firstRow.locator('.coLocate').click();
+   assert.equal(await el(page,k).getAttribute('data-co-age'),'0');
+   assert.ok(await el(page,a).evaluate(n=>n.hasAttribute('data-co-source')));
+   page.once('dialog',d=>d.accept());
+   await firstRow.locator('.coUndo').click();
+   assert.equal((await read(page)).nodes.length,5);
+   await page.locator('#undo').click();
+   assert.equal((await read(page)).nodes.length,7);
+   return {rounds:4,followup:true,withdraw:true,reopen:true,undo:true};
+  });
+ }finally{await context.close()}
+}
+
+async function verifyHighlights(){
+ const {context,page}=await observe('V10 all tools',{viewport:{width:1600,height:1000}});
+ try{
+  const {roundFixture}=await import('./round-fixture.mjs');
+  const {doc,groups}=await roundFixture();
+  await page.goto(base);await waitForLoad(page);
+  await upload(page,Buffer.from(JSON.stringify(doc)));
+  await page.waitForFunction(n=>window.mathboard.read().nodes.length===n,doc.nodes.length,{timeout:12000})
+    .catch(async e=>{throw Error((await page.locator('#toast').textContent())+' '+e.message)});
+  if(!await page.locator('#aiStatus').isVisible())await page.locator('#aiToggle').click();
+  await page.locator('#aiStatus[data-status="connected"]').waitFor();
+  page.once('dialog',d=>d.accept());await page.locator('#aiGrantDocument').click();
+  return await withMcp(async call=>{
+   const apply=async ops=>{
+     const {docId,revision}=await read(page);
+     const result=await call('apply_ops',{docId,baseRevision:revision,requestId:randomUUID(),ops});
+     assert.ok(result.ok,result.error);
+   };
+   const checked=[];
+   for(const [i,group] of groups.entries()){
+    await apply([...group.map(n=>({op:'move',id:n.id,x:n.x+12,y:n.y})),{op:'focus',ids:group.map(n=>n.id)}]);
+    await page.locator('[data-round="'+(i+1)+'"]').waitFor({timeout:4000});
+    for(const n of group){
+     const details=await el(page,n.id).evaluate(e=>[e.dataset.coAge,getComputedStyle(e,'::after').content,getComputedStyle(e,'::after').backgroundImage]);
+     assert.equal(details[0],'0',n.id);assert.equal(details[1],'""',n.id);assert.match(details[2],/linear-gradient/,n.id);
+     assert.equal(await page.locator('[data-layer="'+n.id+'"]').getAttribute('data-co-age'),'0');
+     checked.push(n.id);
+    }
+    await page.screenshot({path:join(out,'tools-'+(i+1)+'.png')});
+   }
+   assert.equal(await page.locator('.coLocate .coTools svg').count(),checked.length);
+   assert.doesNotMatch(await page.locator('#coTimeline').innerText(),/第\s*\d+\s*轮/);
+   await writeFile(join(out,'tool-rounds.json'),JSON.stringify(await read(page)));
+   await apply([{op:'connect',id:'data-path',kind:'data',from:'matrix.value',to:'vectorPlot.matrix'},
+     {op:'connect',id:'visual-path',kind:'visual',from:'rect.right',to:'ellipse.left'}]);
+   for(const id of ['visual-path','data-path'])await page.locator('#wire [data-id="'+id+'"] .round-tag').waitFor({state:'attached',timeout:3000});
+   assert.equal(await page.locator('.coRound').count(),10);
+   await page.locator('#coTimeline').getByText('更早的更改').click();
+   await page.locator('[data-round="1"] .coLocate').hover();
+   assert.equal(await el(page,groups[0][0].id).getAttribute('data-co-age'),'0');
+   await page.locator('[data-round="1"] .coLocate').click();
+   assert.equal(await el(page,groups[0][0].id).getAttribute('data-co-age'),'0');
+   await apply([{op:'setCell',id:'matrix',row:0,col:0,value:3}]);
+   assert.equal(await el(page,'matrix').getAttribute('data-co-age'),'0');
+   await page.locator('.coRound').first().hover();
+   await page.locator('.coRound').first().locator('.coUndo').click();
+   assert.equal((await read(page)).nodes.find(n=>n.id==='matrix').rows[0][0],2);
+   const {directory}=await import('../app/public/tool-manifest.js');
+   const allowed=directory.filter(d=>d.ai!==false);
+   for(const d of allowed){
+    const n=doc.nodes.find(item=>item.id===d.id);
+    await apply([{op:'create',id:'new-'+d.id,type:n.type,x:n.x,y:n.y+2000,
+      ...(d.variant?{tool:n.tool,config:n.config}:{})}]);
+    assert.equal(await el(page,'new-'+d.id).getAttribute('data-co-age'),'0',d.id);
+   }
+   return {checked,created:allowed.map(d=>d.id),links:['visual','data']};
+  });
+ }finally{await context.close()}
+}
+
 async function verifyMcp(){
  const {context,page,network}=await observe('V08 scoped local MCP');
  try {
@@ -667,6 +805,8 @@ try{
    await commit('V03-cold · 清缓存的纯笔记只请求核心资源',cold);
    if(process.env.MB_AUDIT_LABEL!=='baseline')await commit('V03-double · 空白板按需创建、接线、复制及恢复',verifyDouble);
  }
+ if(requested.has('V09'))await commit('V09 编辑轮次',verifyCoauthor);
+ if(requested.has('V10'))await commit('V10 全工具高亮',verifyHighlights);
  if(requested.has('V08'))await commit('V08-scope · 真实 MCP 选区权限、撤销与失败原子性',verifyMcp);
  if(requested.has('V07')){
   await commit('V07-missing · RC 缺失时导出原稿与数据边',absence);

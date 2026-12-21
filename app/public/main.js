@@ -14,7 +14,7 @@ import {syncScience,carryScience,retryScience,previewScience,cancelScience} from
 import {database,readLastDoc,readDoc,backupScene,writeDoc,deleteDoc,download,downloadLegacy,serial} from './docs.js'
 import {mountBridge} from './bridge.js'
 import {boardNotes} from './board-notes.js'
-import {$,esc,ic,init,drawScene,toolView,camera,renderNode,position,wires,linkLine,element,layers,inspect,cells,keys,BASIC_EDIT_TYPES,CALLOUT_TONES,swatchRow,toneRow} from './view.js'
+import {$,esc,ic,toolMark,init,drawScene,toolView,camera,renderNode,position,wires,linkLine,element,layers,inspect,cells,keys,BASIC_EDIT_TYPES,CALLOUT_TONES,swatchRow,toneRow} from './view.js'
 
 import {mountInk} from './ink-workspace.js'
 import {mountInkAI} from './ink-ai.js'
@@ -217,7 +217,7 @@ function history(back){
  if(onlyInk)inkOnlyPaint()
  else{paint();queueSave()}
 }
-function fitScene(scene,keys=null,zoomMax=1){
+function fitScene(scene,keys=null,zoomMax=1,round=false){
  const nodes=scene.nodes.filter(n=>!n.hidden&&(!keys||keys.includes(n.id)))
  if(!keys&&scene.ink){
   const b=inkBounds(scene)
@@ -227,7 +227,9 @@ function fitScene(scene,keys=null,zoomMax=1){
    if(extent)nodes.push(extent)
   }
  }
- fitBounds(scene,bounds(nodes),zoomMax)
+ const box=bounds(nodes)
+ if(box&&round)box.padY=156
+ fitBounds(scene,box,zoomMax)
 }
 function fitBounds(scene,box,zoomMax=1){
  if(!box)return
@@ -307,7 +309,7 @@ async function applyOps(batch,deadline=0,authorized=()=>false,verify=async()=>fa
   assert(Array.isArray(batch.ops)&&batch.ops.length>0&&batch.ops.length<=256,'每批 1–256 项')
   const requested=batch.ops.filter(op=>op?.op==='create').map(op=>op.type)
   assert(requested.every(type=>toolDescriptor(type)?.ai!==false),'工具未授权创建')
-  if(requested.length){assert(await verify(),'本次共编已过期，请重新读取');await enableTypes(requested);current()}
+  if(requested.length){assert(await verify(),'本次编辑已过期，请重新读取');await enableTypes(requested);current()}
   assert(doc===s.docId&&batch.baseRevision===s.revision,'加载工具期间白板已改变，请重新读取')
   assert(!running.size&&!gesture&&!experimenting&&!editorSession&&!activeInput()&&!ink.busy()&&!inkAI.busy()&&!document.querySelector('dialog[open]'),'用户正在编辑，稍后重新读取')
   const plan=prepare(s,batch,validateMath,inkAI.authorizeAnnotation)
@@ -317,22 +319,50 @@ async function applyOps(batch,deadline=0,authorized=()=>false,verify=async()=>fa
   // A tab or document may have changed while a dialog was open. Only the
   // server's still-live, dispatched ticket may commit, and check again
   // after the round trip to protect a new edit or focus change.
-  assert(await verify(),'本次共编已过期，请重新读取')
+  assert(await verify(),'本次编辑已过期，请重新读取')
   current()
   assert(doc===s.docId&&batch.baseRevision===s.revision,'确认期间白板已改变，请重新读取')
   assert(!running.size&&!gesture&&!experimenting&&!editorSession&&!activeInput()&&!ink.busy()&&!inkAI.busy()&&!document.querySelector('dialog[open]'),'用户正在编辑，稍后重新读取')
   if(plan.focus?.length){
     const visible=plan.scene.nodes.filter(n=>plan.focus.includes(n.id))
     const oldSel=selected().filter(n=>byId(plan.scene,n.id))
-    fitScene(plan.scene,[...visible,...oldSel].map(n=>n.id))
+    fitScene(plan.scene,[...visible,...oldSel].map(n=>n.id),1,true)
   }
   for(const key of plan.changedIds)stop(key)
   guardPlan(s,plan)
-  const result={ok:true,revision:plan.scene.revision,changedIds:plan.changedIds}
+  const scene=plan.scene,changed=new Set(plan.changedIds)
+  const existing=new Set(s.nodes.map(n=>n.id))
+  const items=[]
+  const surviving=new Set(scene.nodes.map(n=>n.id))
+  const sources=id=>(plan.replies.get(id)??[]).filter(k=>surviving.has(k))
+  // Keep the action, never a second copy of the edited content.
+  const actions=new Map()
+  for(const op of batch.ops){
+    if(!existing.has(op.id))continue
+    const keys=Object.keys(op.changes??{})
+    const action=op.op==='move'?'move':op.op==='setCell'?'cell':
+      keys.length===1&&keys[0]==='name'?'rename':
+      keys.some(k=>['latex','expr','rows','values','v','text','source','config'].includes(k))?'content':
+      keys.some(k=>k==='w'||k==='h')?'resize':keys.includes('color')?'color':'edit'
+    actions.set(op.id,actions.has(op.id)&&actions.get(op.id)!==action?'edit':action)
+  }
+  for(const n of scene.nodes)if(changed.has(n.id))
+    items.push({id:n.id,sources:sources(n.id),...(existing.has(n.id)?{edited:true,action:actions.get(n.id)??'edit'}:{})})
+  for(const e of scene.edges)if(changed.has(e.id))items.push({id:e.id,kind:'edge',sources:sources(e.id)})
+  for(const a of scene.ink?.annotations??[])if(changed.has(a.id))items.push({id:a.id,kind:'ink',sources:[]})
+  let round
+  if(items.length){
+    const rounds=scene.coRounds??=[]
+    round=(rounds.at(-1)?.number??0)+1
+    if(!rounds.at(-1)?.items.length)rounds.pop()
+    rounds.push({number:round,time:Date.now(),items})
+    if(rounds.length>1500)rounds.shift()
+  }
+  const result={ok:true,revision:plan.scene.revision,changedIds:plan.changedIds,round}
   commit(s,plan.scene,true)
   receipts.set(batch.requestId,{hash,result})
   if(receipts.size>500)receipts.delete(receipts.keys().next().value)
-  toast('AI 共编 · 已应用 '+batch.ops.length+' 项操作，可一次撤销')
+  if(!round)toast('AI 编辑 · 已应用 '+batch.ops.length+' 项操作，可一次撤销')
   queueSave(0);return result
  }catch(err){return {ok:false,code:err.code,error:err.message,index:err.index??-1,revision:s.revision}}
 }
@@ -1986,7 +2016,30 @@ async function start(){
  inkAI=mountInkAI({scene:()=>s,ids:ink.ids,commit:copy=>commit(s,copy),busy:()=>!!(deviceBusy()||activeInput()||ink.busy()),
    playing:()=>running.size>0,toast,showAI:()=>toggleTab(true),focus:focusObject,prepareTools:enableTypes})
  if(s.study)try{await courseUI();courses?.layout(s)}catch(err){toast('课程提示未载入；原板内容仍保留。'+err.message,true)}
- notify=mountBridge($('ai'),{getState,getNotes:q=>boardNotes(s,q),getSummary:()=>({docId:s.docId,selection:s.selection,nodes:s.nodes,edges:s.edges,revision:s.revision}),visibleTools:()=>workspace.current().ids,applyOps,inkAI})
+ notify=mountBridge($('ai'),{getState,getNotes:q=>boardNotes(s,q),getSummary:()=>({docId:s.docId,selection:s.selection,nodes:s.nodes,edges:s.edges,revision:s.revision,viewport:s.viewport,viewSize:{w:board.clientWidth,h:board.clientHeight},coRounds:s.coRounds,annotations:s.ink?.annotations}),
+   coEditor:{element,ic,toolMark,locate:(keys,annotations)=>{
+     const boxes=s.nodes.filter(n=>!n.hidden&&keys.includes(n.id))
+     for(const a of s.ink?.annotations??[])if(annotations.includes(a.id)){
+       const box=annotationBounds(s,a)
+       if(box)boxes.push(box)
+     }
+     if(boxes.length)focusBounds({...bounds(boxes),padY:156},1)
+   },canUndo:number=>prev.length>0&&s.coRounds?.at(-1)?.number===number&&prev.at(-1).coRounds?.at(-1)?.number!==number,
+   withdraw:guard((number,items)=>{
+     assert(!gesture&&!experimenting&&!editorSession&&!ink.busy()&&!inkAI.busy()&&!running.size,'请先结束编辑或播放')
+     if(prev.length&&s.coRounds?.at(-1)?.number===number&&prev.at(-1).coRounds?.at(-1)?.number!==number){
+       history(true);return
+     }
+     assert(!items.some(i=>i.edited||i.kind==='ink'),'请用白板撤销恢复编辑前的内容')
+     const keys=items.map(i=>i.id)
+     const nodes=s.nodes.filter(n=>keys.includes(n.id))
+     assert(nodes.every(n=>!n.locked&&!n.hidden),'请先显示并解锁本轮对象')
+     for(const e of s.edges)if(keys.includes(e.id)||idsOf(e).some(k=>keys.includes(k)))editableEdge(e)
+     assert(!s.ink?.strokes.some(st=>keys.includes(st.attachment?.targetId)),'本轮有手写附注，请先解除附着')
+     if(!confirm('撤回这次新增的对象和连线？对它们的修改和相关连线也会移除。可用撤销恢复。'))return
+     for(const n of nodes)toolUI(n.type)?.release?.(s.docId,n.id)
+     update(copy=>remove(copy,keys))
+   })},visibleTools:()=>workspace.current().ids,applyOps,inkAI})
  backups=mountBackups({db,current:()=>s,saveCurrent:()=>!dirty||save(),restore:guard(async file=>{await importDoc(file,false,true);homeUI?.close()}),download:actions.export})
  paint();if(!blockedRestore)queueSave(0)
  // Diagnostics is read-only and returns copies. The verified local channel is the only external write path.

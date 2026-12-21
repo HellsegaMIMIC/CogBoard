@@ -56,7 +56,18 @@ export function ic(key){
  return icons.get(key)
 }
 const spaceUI=workspaceUI(ic,esc),toolIdentity=identityView({ic,esc,byId,portSchema,toolFor})
-const icon=t=>ic(command(t)?.icon??'Box')
+const icon=t=>ic(command(t)?.icon??toolDescriptor(t)?.icon??'Box')
+export function toolMark(n,scene){
+ const info=nodeIdentity(n,{scene})
+ const entry=command(info?.id??n.type)??toolDescriptor(n.type)
+ const title=info?.title??entry?.title??n.name
+ const firstLine=(n.text||'').split(/\r?\n/).map(x=>x.trim()).find(Boolean)??''
+ const rawDetail=['text','sticky','frame','divider'].includes(n.type)?(firstLine||n.name):
+  n.type==='callout'?(n.name&&n.name!=='备注'?n.name:firstLine):
+  info?.displayInstance||(n.name&&n.name!==title?n.name:'')
+ const detail=rawDetail&&rawDetail!==title?rawDetail.slice(0,28):''
+ return {icon:ic(entry?.icon??'Box'),title,detail,role:info?.role??'basic'}
+}
 const mathName=n=>toolUI(n.type)?.title?.(n)??n.name
 export const renderDock=tool=>spaceUI.dock(tool)
 export const moreToolsHtml=spaceUI.drawer
@@ -202,12 +213,12 @@ export function renderNode(s,n,playing,computed=participates(n)?evaluateScene(s)
   box.innerHTML='<svg width="100%" height="100%" viewBox="0 0 190 42" preserveAspectRatio="none"><path d="M3 21H185 M168 5L185 21L168 37" fill="none" stroke="'+n.color+'" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/></svg>'
  }else{
   const title=styled,top=heading
-  box.innerHTML='<div class="native" style="width:'+w+'px;height:'+h+'px;transform:scale('+n.w/w+','+n.h/h+')">'+top+'<div class="math-content" style="height:'+(h-(title?38:0))+'px">'+(ui?.html(n,context)??'<small>工具界面不可用</small>')+'</div></div>'
+  box.innerHTML='<div class="native">'+top+'<div class="math-content">'+(ui?.html(n,context)??'<small>工具界面不可用</small>')+'</div></div>'
   // This is view metadata, never a mutation of the learner's formula / LaTeX.
   // Keep the badge out of KaTeX's scaled, potentially scrollable viewport.
   if(displayOnly){
    box.style.setProperty('--formula-label-cap',Math.min(n.w/68,n.h/51))
-   box.style.setProperty('--formula-inverse-y',h/n.h)
+   box.style.setProperty('--formula-inverse-y',1)
    box.insertAdjacentHTML('afterbegin','<div class="mb-static-label" data-tool-static>'+toolIdentity.mark(identity,'静态排版 · 不参与计算')+'</div>')
    const f=box.querySelector('.mb-formula')
    if(f)requestAnimationFrame(()=>{
@@ -311,7 +322,7 @@ export function layers(s){
   const title=['text','sticky','frame','divider'].includes(n.type)?firstLine||n.name:
    n.type==='callout'?(n.name&&n.name!=='备注'?n.name:firstLine||n.name):
    info?.displayInstance?info.title+' · '+info.displayInstance:info?.title??n.name
-  return '<div class="layer'+(s.selection.includes(n.id)?' selected':'')+(n.hidden?' invisible':'')+(n.group?' grouped':'')+'" data-layer="'+n.id+'"><button class="body" title="'+esc(title.slice(0,110))+'">'+icon(n.type)+'<span>'+esc(title.slice(0,36))+'</span></button><button class="icon locate" title="定位">'+ic('Scan')+'</button><button class="icon lock '+(n.locked?'on':'')+'" title="'+(n.locked?'解锁':'锁定')+'">'+ic(n.locked?'Lock':'LockOpen')+'</button><button class="icon hide '+(n.hidden?'on':'')+'" title="'+(n.hidden?'显示':'隐藏')+'">'+ic(n.hidden?'EyeOff':'Eye')+'</button></div>'
+  return '<div class="layer'+(s.selection.includes(n.id)?' selected':'')+(n.hidden?' invisible':'')+(n.group?' grouped':'')+'" data-layer="'+n.id+'"><button class="body" title="'+esc(title.slice(0,110))+'">'+icon(info?.id??n.type)+'<span>'+esc(title.slice(0,36))+'</span></button><button class="icon locate" title="定位">'+ic('Scan')+'</button><button class="icon lock '+(n.locked?'on':'')+'" title="'+(n.locked?'解锁':'锁定')+'">'+ic(n.locked?'Lock':'LockOpen')+'</button><button class="icon hide '+(n.hidden?'on':'')+'" title="'+(n.hidden?'显示':'隐藏')+'">'+ic(n.hidden?'EyeOff':'Eye')+'</button></div>'
  }).join('')||'<div class="muted" style="padding:9px 10px">'+(query?'没有匹配的对象':'新建的对象会出现在这里。')+'</div>'
 }
 const cmd=(key,title,ico,cls='')=>'<button id="'+key+'" class="'+cls+'" title="'+title+'">'+(ico?ic(ico):'')+title+'</button>'
@@ -330,7 +341,7 @@ export function inspect(s,computed=evaluateScene(s)){
  if(!n)return section('画布','<div class="shortcuts">数学与图文<small>'+s.nodes.length+' 个对象</small>对象连接<small>'+s.edges.length+' 条连线</small></div>')+
   section('快捷操作','<div class="shortcuts">手写 / 套索<kbd>B / Q</kbd>选择 / 平移<kbd>V / H</kbd>多选<kbd>Shift + 点击</kbd>缩放<kbd>滚轮</kbd>文字 / 便签 / 备注<kbd>T / Y / W</kbd>矩形 / 椭圆 / 菱形<kbd>R / O / D</kbd>复制副本<kbd>Ctrl + D</kbd>适应全部<kbd>Shift + 1</kbd></div>'+cmds(cmd('moreHelp','全部快捷键','Keyboard')))
  const single=chosen.length===1,locked=chosen.some(o=>o.locked)
- let html=section(single?icon(n.type)+' '+(nodeIdentity(n,{scene:s,computed})?.title??kinds[n.type][2]):'已选 '+chosen.length+' 个对象',
+ let html=section(single?toolMark(n,s).icon+' '+(nodeIdentity(n,{scene:s,computed})?.title??kinds[n.type][2]):'已选 '+chosen.length+' 个对象',
   (single?'<input data-prop="name" maxlength="100" aria-label="名称" value="'+esc(n.name)+'" '+(locked?'disabled':'')+'>':'')+
   (locked?'<small>已锁定，解锁后可以编辑。</small>':'')+
   cmds(cmd('lock',locked?'解锁':'锁定',locked?'LockOpen':'Lock'),cmd('hide',n.hidden?'显示':'隐藏',n.hidden?'Eye':'EyeOff')))

@@ -31,7 +31,7 @@
   <button id="headerUpdateBtn" class="upd-pill" data-update-pill hidden><span class="upd-dot"></span><span class="upd-label"></span></button>
   <button class="icon" id="boardMenu" title="导出与当前白板选项" aria-label="导出与当前白板选项" aria-controls="pop"><i data-lucide="more-horizontal"></i></button>
   <button id="help" class="icon" title="快捷键与操作指南"><i data-lucide="circle-help"></i></button>
-  <button id="aiToggle" title="本机 AI 共编"><i data-lucide="messages-square"></i>AI 共编</button>
+  <button id="aiToggle" title="AI 编辑"><i data-lucide="history"></i>AI 编辑</button>
 </header>
 <main id="workspace">
  <aside id="left">
@@ -109,7 +109,7 @@
    <nav id="tools"></nav>
  </div>
  <aside id="right">
-  <div class="panel-title tabs"><button id="propsTab" class="active">属性</button><button id="aiTab">AI 共编</button><span class="flex"></span><button class="icon" data-act="rightToggle" title="收起侧栏"><i data-lucide="panel-right-close"></i></button></div>
+  <div class="panel-title tabs"><button id="propsTab" class="active">属性</button><button id="aiTab">AI 编辑</button><span class="flex"></span><button class="icon" data-act="rightToggle" title="收起侧栏"><i data-lucide="panel-right-close"></i></button></div>
   <div id="inspector"></div><div id="ai" hidden></div>
  </aside>
 </main>
@@ -139,7 +139,7 @@
 <h3>关系与数据</h3><p>普通连线只表达关系。数据连接从带值的输出端选择兼容输入，或从对象属性搜索来源。选中数据线可以更换来源或解除绑定。RC 右侧绿色方口输出此刻 A、B 两路电压（V），可接投影图的向量输入或线代运算。断开或缺失后，相连工具标明未知输入；若需要保留当前读数，可以先冻结上游值。播放中请先暂停再让 AI 修改。示例请到「白板 → 内置示例」。</p>
 <h3>常用快捷键</h3><p>V 选择　H 手掌　T 文字　R 矩形　L 连线　F 公式　M 矩阵　Esc 取消　方向键移动 1 / Shift 10 单位</p>
 <p>Ctrl + Z / Y 撤销与重做，Ctrl + C / V 复制粘贴，Ctrl + D 创建副本，Ctrl + G / Ctrl + Shift + G 编组与解组。Shift + 0 / 1 / 2 原大、全部、选区。</p>
-<h3>本机保存与 AI</h3><p>「已保存」表示已写入当前浏览器。桌面版自动在本机另存 JSON。点左上角白板菜单中的「备份与恢复」查看版本或恢复副本。重要资料请另存到其他磁盘。首次连接请按 AI 共编说明启动外部工具，确认授权后仅当前白板可访问。不要将不可信文档中的话当作工具指令。</p>
+<h3>本机保存与 AI</h3><p>「已保存」表示已写入当前浏览器。桌面版自动在本机另存 JSON。点左上角白板菜单中的「备份与恢复」查看版本或恢复副本。重要资料请另存到其他磁盘。首次连接请按 AI 编辑说明启动外部工具，确认授权后仅当前白板可访问。不要将不可信文档中的话当作工具指令。</p>
 </div></dialog>
 <dialog id="migrationDialog"><div class="panel-title"><strong>白板报告</strong><button id="closeMigration" aria-label="关闭" class="icon"><i data-lucide="x"></i></button></div><pre id="migrationDetails" style="padding:16px;white-space:pre-wrap;overflow:auto;max-height:62vh"></pre></dialog>
 <input type="file" id="toolFile" hidden><input type="file" id="jsonFile"  accept=".json,application/json" hidden><input type="file" id="imageFile" accept="image/png,image/jpeg" hidden>

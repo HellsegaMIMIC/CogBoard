@@ -103,7 +103,7 @@ export function mountInkAI({scene,ids,commit,busy,playing,toast,showAI,focus,pre
     <div class="inka-controls" id="inkPermit">
      <b>核对接收方</b><select id="inkClient" aria-label="接收客户端"></select>
      <p>只额外分享图中的笔迹、点列、位置与关联 ID。不含底下的卡片、批注或其他笔迹。</p>
-     <p>本机共编已可读取当前白板的可见文字、学习答案及数学对象。这里只额外分享原始笔迹；请核对接收方。</p>
+     <p>本机工具已可读取当前白板的可见文字、学习答案及数学对象。这里只额外分享原始笔迹；请核对接收方。</p>
      <small>变更选区、改动原迹、换板、刷新及断开授权都会结束分享。</small>
     </div>
     <div class="inka-controls" id="inkDraft">

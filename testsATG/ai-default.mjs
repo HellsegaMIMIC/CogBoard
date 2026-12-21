@@ -42,6 +42,7 @@ async function fixture(p,key,withInk=false){
  d.study={...d.study,initial:'First prediction '+key,reason:'Reasoning '+key,variants:['Saved draft '+key]}
  if(withInk)d.ink={version:1,strokes:[{id:'raw-stroke-secret',points:[[20,90,0,.6],[70,85,8,.7]],tool:'pen',input:'mouse',color:'#123456',width:2,opacity:1,author:'user',locked:false,transform:[1,1,0,0]}],
   annotations:[{id:'review-comment',kind:'question',strokeIds:['raw-stroke-secret'],author:'ai',text:'Committed annotation '+key}],sources:[]}
+ if(withInk)d.coRounds=[{number:1,time:Date.now(),items:[{id:'review-comment',kind:'ink',sources:[]}]}]
  const old=(await read(p)).docId
  await p.locator('#jsonFile').setInputFiles({name:'demo.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(d))})
  await p.waitForFunction(old=>window.mathboard.read().docId!==old,old)
@@ -83,6 +84,13 @@ try{
  const stranger=await fetch(url+'bridge/bind',{method:'POST',headers:{'Content-Type':'application/json','X-MathBoard-Client':'1','Origin':new URL(url).origin,'Cookie':anonymous},body:'{"docId":"other-profile","follow":true}'})
  assert.equal(stranger.status,409)
  pass('Default on: visible full text, study and annotation; no hidden/raw ink or unsigned/cross-origin access')
+ const denied=await call('apply_ops',write(full,[{op:'move',id:'test-note',x:4,y:4}]),false)
+ assert.equal(denied.code,'SCOPE_DENIED')
+ await a.locator('[data-annotation="review-comment"] .round-tag').waitFor({state:'attached',timeout:3000})
+ if(!await a.locator('#aiStatus').isVisible())await a.locator('#aiToggle').click()
+ if(!await a.locator('#aiGrantDocument').isVisible())await a.locator('#coAdvanced > summary').click()
+ a.once('dialog',d=>d.accept())
+ await a.locator('#aiGrantDocument').click()
  const edit=write(full,[{op:'update',id:'test-note',changes:{text:'Saved local draft A'}}])
  assert.equal((await call('apply_ops',edit)).revision,full.revision+1)
  assert.equal((await read(a)).nodes.find(n=>n.id==='test-note').text,'Saved local draft A')
@@ -92,7 +100,7 @@ try{
  a.once('dialog',d=>d.dismiss())
  const removal=await call('apply_ops',write(latest,[{op:'delete',id:'test-note'}]),false)
  assert.match(removal.error,/取消/);assert.deepEqual(await call('get_state'),latest)
- pass('Routine edit commits without asking, stale/duplicate and destructive confirmation preserved')
+ pass('Only authorized routine edits commit, stale/duplicate and destructive confirmation preserved')
  const b=await ctx.newPage();await b.bringToFront();await visit(b)
  const bf=await fixture(b,'BETA'),stateB=await call('get_state')
  assert.equal(stateB.docId,bf.docId);assert(stateB.notes.some(n=>n.text==='First prediction BETA'))

@@ -2,31 +2,43 @@ import {capabilitiesFor} from './tool-catalog.js';
 import {editableScope,guardScope} from './ai-scope.js';
 // Editing is never delegated to the relay: one live browser applies all
 // mutations through the editor's ordinary transaction function and acks them.
-export function mountBridge(container,{getState,getNotes,getSummary=getState,applyOps,inkAI,visibleTools=()=>[]}) {
+export function mountBridge(container,{getState,getNotes,getSummary=getState,coEditor,applyOps,inkAI,visibleTools=()=>[]}) {
   if(globalThis.mathboardRuntimeSettings?.aiDisabled){container.textContent='此启动配置已禁用本机 AI。白板可独立使用。';return ()=>{};} 
   container.innerHTML=`
     <section class="mb-bridge" aria-label="本机 AI 工具">
-      <div class="mbb-top"><strong>AI 共编</strong><span id="aiStatus" data-status="offline" role="status">等待共编</span></div>
-      <p class="mbb-intro">默认开放当前白板的文字笔记、学习回答与数学对象给可信本机工具。这里不内置模型，不主动发送资料。原始笔迹仍需套索后分享。</p>
+      <div class="mbb-top">
+        <span id="aiStatus" data-status="offline" role="status">等待连接</span>
+        <div class="mbb-conn-actions">
+          <button id="aiConnect" type="button" hidden>恢复</button>
+          <button id="aiDisconnect" type="button">暂停</button>
+        </div>
+      </div>
+      <div class="mbb-perm" data-grant="none">
+        <div class="mbb-perm-head"><small id="aiWriteScope" aria-live="polite">仅只读</small><button id="aiRevokeWrite" type="button" hidden>撤回</button></div>
+        <div class="mbb-grant"><button id="aiGrantSelection" type="button">授权选区</button><button id="aiGrantDocument" type="button">授权本板</button></div>
+      </div>
+      <div id="coPanel">
+        <div class="mbb-subhead"><span>最近更改</span><small id="coCount"></small></div>
+        <div id="coTimeline"></div>
+        <small id="coHint" role="status"></small>
+      </div>
       <div class="mbb-scope">
         <span>当前选区</span><b id="aiSelection"></b>
         <small id="aiRevision"></small>
       </div>
-      <button id="aiConnect" type="button" hidden>恢复共编</button>
-      <button id="aiDisconnect" type="button">暂停共编</button>
-      <div class="mbb-grant"><button id="aiGrantSelection" type="button">授权当前选区编辑</button><button id="aiGrantDocument" type="button">授权本板编辑</button><button id="aiRevokeWrite" type="button" hidden>撤回编辑授权</button></div>
-      <small id="aiWriteScope" aria-live="polite">默认仅可读取当前白板；编辑需本次授权。</small>
-      <div class="mbb-grant"><small id="inkScope"></small><button id="inkPermitOpen" type="button" hidden>分享手写原迹</button></div>
+      <details id="coAdvanced"><summary>连接设置与记录</summary>
+      <p class="mbb-intro">默认开放当前白板的文字笔记、学习回答与数学对象给可信本机工具。这里不内置模型，不主动发送资料。原始笔迹仍需套索后分享。</p>
+      <div class="mbb-ink"><small id="inkScope"></small><button id="inkPermitOpen" type="button" hidden>分享手写原迹</button></div>
       <p class="mbb-detail" id="aiDetail" aria-live="polite"></p>
       <details><summary>如何连接外部智能体？</summary>
         <ol><li>在可信的本机 MCP 客户端中添加 AI白板（CogBoard）的 stdio 工具，按包内 AI-TOOLS.md 配置。</li>
         <li>命令为 <code>node</code>，参数为 <code>mcp.mjs</code> 的完整路径。无需在白板输入密钥。</li>
         <li>直接在已配置的客户端提问。文字笔记无需另开权限。只信任自己的系统账户和客户端：同一账户下的本机程序可能读取这个通道。若客户端联网，由其决定如何处理收到的文字。</li></ol>
         <p>先选中参数或计算对象，要求智能体读取端口、尺寸和修订号，再修改所选对象。</p>
-        <p>共编随当前白板切换。最小化或被其他窗口遮挡不会断开；切换到其他白板标签、关闭窗口或点暂停会停止共编。手稿分享和待审转写不会跨板保留。</p>
+        <p>连接随当前白板切换。最小化或被其他窗口遮挡不会断开；切换到其他白板标签、关闭窗口或点暂停会停止连接。手稿分享和待审转写不会跨板保留。</p>
       </details>
       <div class="mbb-log-head"><strong>工具记录</strong><span>本次会话</span></div>
-      <ol id="aiEvents" aria-live="polite"></ol>
+      <ol id="aiEvents" aria-live="polite"></ol></details>
     </section>`;
   const $=id=>container.querySelector('#'+id);
   const ui={status:$('aiStatus'),selection:$('aiSelection'),revision:$('aiRevision'),connect:$('aiConnect'),
@@ -45,9 +57,10 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
   const valid=c=>current===c&&c.docId===getSummary().docId&&wanted();
   function status(next,detail) {
     code=next;
+    if(next==='connected')refresh();
     inkAI?.connection(next==='connected');
     ui.status.dataset.status=next;
-    ui.status.textContent=({offline:paused?'已暂停':'等待当前白板',connected:'本机共编已开启',connecting:'连接中',error:'已离线'})[next];
+    ui.status.textContent=({offline:paused?'已暂停':'等待当前白板',connected:'已连接',connecting:'连接中',error:'已离线'})[next];
     ui.detail.textContent=detail || ({
       offline:paused?'已停止本机客户端的读取和写入。恢复后仅开放当前白板。':'切回此白板后自动连接。',
       connecting:'正在核验本机服务与浏览器会话…',
@@ -56,7 +69,7 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
     ui.connect.hidden=!paused&&next!=='error';
     ui.connect.disabled=next==='connecting';
     ui.disconnect.hidden=paused;
-    ui.connect.textContent=paused?'恢复共编':'重新连接';
+    ui.connect.textContent=paused?'恢复':'重连';
   }
   function log(text,failed=false) {
     const line=document.createElement('li'), clock=document.createElement('time');
@@ -80,13 +93,26 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
     return Promise.resolve();
   }
   let writeGrant=null;
+  const getEditScope=()=>writeGrant?{mode:writeGrant.mode,ids:[...writeGrant.ids],bounds:writeGrant.bbox}:null;
   function scopeText(){
-   $('aiWriteScope').textContent=writeGrant?(writeGrant.mode==='document'?'已授权本板编辑':'允许编辑 '+writeGrant.ids.size+' 个选中对象及其选区范围'):'默认仅可读取当前白板；编辑需本次授权。';
+   const mode=writeGrant?.mode??'none';
+   container.querySelector('.mbb-perm')?.setAttribute('data-grant',mode);
+   $('aiWriteScope').textContent=writeGrant?(mode==='document'?'已授权本板':'已授权选区 · '+writeGrant.ids.size+' 项'):'仅只读 · 编辑需授权';
    $('aiRevokeWrite').hidden=!writeGrant;
+   $('aiGrantSelection').classList.toggle('active',mode==='selection');
+   $('aiGrantDocument').classList.toggle('active',mode==='document');
+  }
+  let co,loading;
+  function loadRounds(){
+    return loading??=import('./coauthor.js').then(({mountCoauthor})=>{
+      co=mountCoauthor({$,getSummary,getState,getEditScope,...coEditor});
+      co.refresh(getSummary());
+      return co;
+    }).catch(e=>{loading=null;$('coHint').textContent=e.message});
   }
   const clearScope=()=>{writeGrant=null;scopeText()};
   function stop(why='已断开本机工具。',failed=false) {
-    const previous=current; current=null; clearScope();
+    const previous=current; current=null; clearScope(); co?.reset();
     previous?.abort.abort();
     if(previous) log(why,failed);
     status(failed?'error':'offline',failed?why:undefined);
@@ -106,6 +132,8 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
     ui.selection.textContent=ids.length===1?(n?.name||labels[n?.type]||'连线')+'  ·  '+ids[0]:
       ids.length?ids.length+' 项，提问时请指明对象':'未选中对象';
     ui.revision.textContent='修订 '+state.revision+'  ·  '+(state.nodes?.length??0)+' 个对象';
+    if(!co&&state.coRounds?.length)loadRounds();
+    co?.refresh(state);
     inkAI?.refresh();
     if(!current&&code!=='error'&&wanted())start();
     return state;
@@ -129,6 +157,7 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
             const guardPlan=(state,plan)=>guardScope(scope,state,task.args,plan);
             const invoke=()=>applyOps(task.args,task.deadline,()=>valid(c)&&docId===task.docId&&scope===writeGrant,fence,guardPlan);
             result=inkAI?await inkAI.transact(task.client,task.args,invoke):await invoke();
+            if(result.ok&&!result.duplicate&&(result.round||result.changedIds?.length)){await loadRounds();if(valid(c))co?.record()}
             if(!result.ok&&!result.code)result.code=errorCode(result.error);
           }
           else if(['external_status','external_start','external_stop'].includes(task.tool)){
@@ -152,9 +181,14 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
             if(result&&typeof result.ok!=='boolean')result={ok:true,...result};
             if(result?.ok)result.revision=before.revision;
           }
+          else if(task.tool==='get_context'){
+            await loadRounds();
+            if(!valid(c)||!co)throw Error('请重新连接当前白板');
+            result=co.context();
+          }
           else if(task.tool==='get_state') {
             result={...getState({ids:task.args.ids}),ok:true,toolCatalog:capabilitiesFor(before,visibleTools(),!!writeGrant),
-              editScope:writeGrant?{mode:writeGrant.mode,ids:[...writeGrant.ids],bounds:writeGrant.bbox}:null};
+              editScope:getEditScope()};
             // Hidden mind maps or notes are not silently exposed through the
             // board's general math snapshot. Keep IDs useful to the user.
             for(const n of result.nodes)if(n.hidden&&['text','rect','sticky','callout','frame','ellipse','diamond','divider'].includes(n.type)){delete n.text;n.name='隐藏的文字对象';}
@@ -171,7 +205,7 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
           result={ok:false,code:e.code||errorCode(e.message),error:String(e?.message||'工具处理失败').slice(0,300),revision:before.revision};
         }
         if(!valid(c) || refresh().docId!==task.docId) break;
-        const inkLabel=({get_ink_selection:'读取选中笔迹',render_selection:'读取选区裁图',propose_transcription:'提议转写',external_status:'读取外部来源状态',external_start:'启动外部来源',external_stop:'停止外部来源'})[task.tool];
+        const inkLabel=({get_context:"读取变化",get_ink_selection:'读取选中笔迹',render_selection:'读取选区裁图',propose_transcription:'提议转写',external_status:'读取外部来源状态',external_start:'启动外部来源',external_stop:'停止外部来源'})[task.tool];
         const label=inkLabel|| (result.duplicate?'重发 · 未重复执行':write?'写入 '+task.args.ops.length+' 步':task.tool==='get_notes'?'读取笔记':'读取'+(task.args.ids?.length?'对象':'画布'));
         log(label+(result.ok?' · r'+result.revision:' · '+(result.code||'失败')),!result.ok);
         // Write returns only after the shared editor committed; an inactive tab
@@ -213,11 +247,11 @@ export function mountBridge(container,{getState,getNotes,getSummary=getState,app
   function setPaused(on,event){
     paused=on;
     if(usableStorage)try{if(on)localStorage.setItem(pauseKey,'1');else localStorage.removeItem(pauseKey)}catch{}
-    if(on)stop('已暂停本机共编。');
+    if(on)stop('已暂停本机连接。');
     else{status('offline');activate(event);}
   }
   const authorize=mode=>{
-   try{if(paused||!current)throw Error('请先恢复本机共编');
+   try{if(paused||!current)throw Error('请先恢复本机连接');
     if(mode==='document'&&!confirm('允许已连接的可信本机工具编辑当前白板，直到切换、刷新、暂停或撤回？'))return;
     writeGrant=editableScope(getSummary(),mode);scopeText();log('已授予 '+(mode==='selection'?'选区':'本板')+' 编辑');
    }catch(e){ui.detail.textContent=e.message}

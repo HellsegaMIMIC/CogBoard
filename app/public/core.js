@@ -137,8 +137,30 @@ export function validateEdge(s,e){
   }
 }
 export function validate(s,validateMath) {
-  fields(s,['schemaVersion','docId','title','revision','viewport','nodes','edges','selection','ink','study'],'白板')
+  fields(s,['schemaVersion','docId','title','revision','viewport','nodes','edges','selection','ink','study','coRounds'],'白板')
   validateStudy(s)
+  if(s.coRounds!==undefined){
+    assert(Array.isArray(s.coRounds)&&s.coRounds.length<=1500,'编辑记录过多')
+    assert(Array.isArray(s.nodes),'编辑对象无效')
+    const nodes=new Set(s.nodes.map(n=>n?.id))
+    let last=0
+    for(const r of s.coRounds){
+      fields(r,['number','time','items'],'编辑轮次')
+      assert(Number.isSafeInteger(r.number)&&r.number>last&&Number.isSafeInteger(r.time)&&r.time>0&&r.time<8640000000000000,'编辑轮次无效')
+      last=r.number
+      assert(Array.isArray(r.items)&&r.items.length<=2000,'编辑条目无效')
+      const seenItems=new Set()
+      for(const item of r.items){
+        validId(item.id)
+        fields(item,['id','sources','kind','edited','action'],'编辑来源')
+        assert(item.action===undefined||item.edited===true&&['move','cell','rename','content','resize','color','edit'].includes(item.action),'编辑动作无效')
+        assert([undefined,'edge','ink'].includes(item.kind)&&(item.edited===undefined||item.edited===true),'编辑类型无效')
+        assert((item.kind||nodes.has(item.id))&&!seenItems.has(item.id)&&Array.isArray(item.sources)&&item.sources.length<=12,'编辑对象无效')
+        seenItems.add(item.id)
+        for(const id of item.sources)assert(nodes.has(id)&&id!==item.id,'编辑来源无效')
+      }
+    }
+  }
   assert(s.schemaVersion===1||s.schemaVersion===2,'不支持的版本，请用 MathBoard 1 导出')
   validId(s.docId,'文档 ID');stringOK(s.title,100,'文档标题')
   assert(Number.isSafeInteger(s.revision)&&s.revision>=0&&s.revision<1e14,'版本号无效')
@@ -171,6 +193,15 @@ export function validate(s,validateMath) {
 export function remove(s,keys){
   const gone=new Set(keys)
   removeInkTargets(s,gone)
+  if(s.coRounds){
+    for(const e of s.edges)if(idsOf(e).some(k=>gone.has(k)))gone.add(e.id)
+    for(const r of s.coRounds){
+      r.items=r.items.filter(i=>!gone.has(i.id))
+      for(const item of r.items)item.sources=item.sources.filter(id=>!gone.has(id))
+    }
+    // Keep the last sequence number even when its objects were erased.
+    s.coRounds=s.coRounds.filter((r,i)=>r.items.length||i===s.coRounds.length-1)
+  }
   for(const e of s.edges)if(e.kind==='data'&&gone.has(idsOf(e)[0])&&!gone.has(idsOf(e)[1]))
     markBroken(byId(s,idsOf(e)[1]),e.to.split('.')[1])
   // Tombstones survive a subsequent create, even if the caller deliberately
@@ -281,6 +312,7 @@ export function prepare(s,batch,validateMath,authorizeAnnotation){
   assert(batch.baseRevision===s.revision,'修订号冲突，请重新 get_state')
   assert(Array.isArray(batch.ops)&&batch.ops.length>0&&batch.ops.length<=256,'每批 1–256 项')
   const copy=clone(s), changed=new Set(), created=new Set(), removed=new Set(), truncations=new Set()
+  const replies=new Map(),sourceIds=new Set()
   let focus=null
   const mutable=k=>{
     const n=byId(copy,k)
@@ -288,7 +320,17 @@ export function prepare(s,batch,validateMath,authorizeAnnotation){
   }
   for(let index=0;index<batch.ops.length;index++){
     try {
-      const op=batch.ops[index],key=op.id
+      const {sources,...op}=batch.ops[index],key=op.id
+      if(sources!==undefined){
+        assert(Array.isArray(sources)&&sources.length<=12&&['create','update','setCell','move','connect'].includes(op.op),'来源列表无效')
+        for(const source of sources){
+          const n=byId(s,source)
+          assert(n&&!n.hidden&&source!==key,'回应对象不存在或不可见')
+          sourceIds.add(source)
+        }
+        assert(sourceIds.size<=12,'每轮最多标记 12 个来源')
+        replies.set(key,[...new Set(sources)])
+      }
       if(op.op==='annotate_ink'){
         assert(typeof authorizeAnnotation==='function','未授权手写批注')
         const aid=authorizeAnnotation(copy,op)
@@ -397,5 +439,5 @@ export function prepare(s,batch,validateMath,authorizeAnnotation){
     const result=evaluateScene(copy)
     for(const n of tools)assert(!result.errors[n.id],n.id+'：'+result.errors[n.id])
   }
-  return {scene:copy,changedIds:[...changed],removed:[...removed],truncations:[...truncations],focus}
+  return {scene:copy,replies,changedIds:[...changed],removed:[...removed],truncations:[...truncations],focus}
 }
