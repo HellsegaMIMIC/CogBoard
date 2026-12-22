@@ -53,6 +53,13 @@ try{
       browser.once('error',reject)
     })
     browser.unref()
+    const iconScript=join(app,'win-taskbar-icon.ps1')
+    const iconFile=join(app,'public','favicon.ico')
+    if(existsSync(iconScript)&&existsSync(iconFile)){
+      const iconWatcher=spawn(join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe'),['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',iconScript,'-IconPath',iconFile],{windowsHide:true,detached:true,stdio:'ignore'})
+      iconWatcher.on('error',()=>{})
+      iconWatcher.unref()
+    }
     console.log('已请求 Chrome 打开 AI白板（CogBoard） '+version+' · '+url)
   }
 }catch(error){

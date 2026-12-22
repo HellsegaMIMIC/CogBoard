@@ -105,6 +105,17 @@ function openWindow(url) {
         '--no-default-browser-check'
       ], { detached: true, stdio: 'ignore', windowsHide: false })
       child.unref()
+      const iconScript = join(appDir, 'win-taskbar-icon.ps1')
+      const iconFile = join(appDir, 'public', 'favicon.ico')
+      if (existsSync(iconScript) && existsSync(iconFile)) {
+        const iconWatcher = spawn(
+          join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'WindowsPowerShell', 'v1.0', 'powershell.exe'),
+          ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', iconScript, '-IconPath', iconFile],
+          { windowsHide: true, detached: true, stdio: 'ignore' }
+        )
+        iconWatcher.on('error', () => {})
+        iconWatcher.unref()
+      }
       return
     }
     const fallback = spawn('cmd.exe', ['/c', 'start', '', url], { detached: true, stdio: 'ignore', windowsHide: true })
