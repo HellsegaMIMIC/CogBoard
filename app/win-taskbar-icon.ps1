@@ -27,12 +27,29 @@ public static class CogBoardTaskbarIcon {
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
   [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
   [DllImport("user32.dll")] public static extern uint GetDpiForWindow(IntPtr hWnd);
+  [DllImport("user32.dll")] public static extern int GetSystemMetricsForDpi(int nIndex, uint dpi);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr LoadImage(IntPtr hinst, string lpszName, uint uType, int cxDesired, int cyDesired, uint fuLoad);
   [DllImport("user32.dll")] public static extern bool DestroyIcon(IntPtr hIcon);
   [DllImport("user32.dll")] public static extern IntPtr SendMessageTimeout(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam, uint fuFlags, uint uTimeout, out IntPtr lpdwResult);
 
-  public static List<IntPtr> FindMatchingWindows(string titleMatch, HashSet<uint> targetPids) {
+  public static HashSet<uint> GetBrowserPids() {
+    var set = new HashSet<uint>();
+    foreach (string name in new[] { "chrome", "msedge" }) {
+      System.Diagnostics.Process[] procs = null;
+      try {
+        procs = System.Diagnostics.Process.GetProcessesByName(name);
+        foreach (var p in procs) {
+          try { set.Add((uint)p.Id); } finally { p.Dispose(); }
+        }
+      } catch {}
+    }
+    return set;
+  }
+
+  public static List<IntPtr> FindMatchingWindows(string titleMatch) {
+    var targetPids = GetBrowserPids();
     var list = new List<IntPtr>();
+    if (targetPids.Count == 0) return list;
     EnumWindows((hWnd, lParam) => {
       if (!IsWindowVisible(hWnd)) return true;
       uint pid;
@@ -58,22 +75,16 @@ $iconCache = @{} # dpi -> @{ small = HICON; big = HICON }
 function Get-DpiIcons([uint32]$dpi) {
   if ($dpi -lt 72) { $dpi = 96 }
   if ($iconCache.ContainsKey($dpi)) { return $iconCache[$dpi] }
-  $smallPx = [Math]::Max(16, [int][Math]::Round(16 * $dpi / 96.0))
-  $bigPx = [Math]::Max(32, [int][Math]::Round(32 * $dpi / 96.0))
+  $smallPx = [CogBoardTaskbarIcon]::GetSystemMetricsForDpi(49, $dpi) # SM_CXSMICON
+  if ($smallPx -lt 16) { $smallPx = [Math]::Max(16, [int][Math]::Round(16 * $dpi / 96.0)) }
+  $bigPx = [CogBoardTaskbarIcon]::GetSystemMetricsForDpi(11, $dpi) # SM_CXICON
+  if ($bigPx -lt 32) { $bigPx = [Math]::Max(32, [int][Math]::Round(32 * $dpi / 96.0)) }
   $hSmall = [CogBoardTaskbarIcon]::LoadImage([IntPtr]::Zero, $IconPath, 1, $smallPx, $smallPx, 0x10)
   $hBig = [CogBoardTaskbarIcon]::LoadImage([IntPtr]::Zero, $IconPath, 1, $bigPx, $bigPx, 0x10)
   if ($hSmall -eq [IntPtr]::Zero -and $hBig -eq [IntPtr]::Zero) { return $null }
   $entry = @{ small = $hSmall; big = $hBig }
   $iconCache[$dpi] = $entry
   return $entry
-}
-
-function Get-BrowserPids {
-  $set = New-Object 'System.Collections.Generic.HashSet[uint32]'
-  foreach ($proc in (Get-Process -Name chrome, msedge -ErrorAction SilentlyContinue)) {
-    [void]$set.Add([uint32]$proc.Id)
-  }
-  return $set
 }
 
 $WM_GETICON = [uint32]0x007F
@@ -84,8 +95,7 @@ $deadline = (Get-Date).AddSeconds([Math]::Max(5, $WaitSeconds))
 
 try {
   while ($true) {
-    $pids = Get-BrowserPids
-    $wins = if ($pids.Count -gt 0) { [CogBoardTaskbarIcon]::FindMatchingWindows($TitleMatch, $pids) } else { @() }
+    $wins = [CogBoardTaskbarIcon]::FindMatchingWindows($TitleMatch)
     if ($wins.Count -gt 0) {
       $seenAny = $true
       foreach ($h in $wins) {
@@ -94,14 +104,15 @@ try {
         if (-not $pair) { continue }
         $res = [IntPtr]::Zero
         if ($pair.small -ne [IntPtr]::Zero) {
-          $cur = [CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_GETICON, [IntPtr]::Zero, [IntPtr]::Zero, $SMTO_ABORTIFHUNG, 500, [ref]$res)
-          if ($cur -ne [IntPtr]::Zero -and $res -ne $pair.small) {
+          $ok = [CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_GETICON, [IntPtr]::Zero, [IntPtr]::Zero, $SMTO_ABORTIFHUNG, 500, [ref]$res)
+          if ($ok -eq [IntPtr]::Zero -or $res -ne $pair.small) {
             [void][CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_SETICON, [IntPtr]::Zero, $pair.small, $SMTO_ABORTIFHUNG, 500, [ref]$res)
           }
         }
         if ($pair.big -ne [IntPtr]::Zero) {
-          $cur = [CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_GETICON, [IntPtr]1, [IntPtr]::Zero, $SMTO_ABORTIFHUNG, 500, [ref]$res)
-          if ($cur -ne [IntPtr]::Zero -and $res -ne $pair.big) {
+          $res = [IntPtr]::Zero
+          $ok = [CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_GETICON, [IntPtr]1, [IntPtr]::Zero, $SMTO_ABORTIFHUNG, 500, [ref]$res)
+          if ($ok -eq [IntPtr]::Zero -or $res -ne $pair.big) {
             [void][CogBoardTaskbarIcon]::SendMessageTimeout($h, $WM_SETICON, [IntPtr]1, $pair.big, $SMTO_ABORTIFHUNG, 500, [ref]$res)
           }
         }
