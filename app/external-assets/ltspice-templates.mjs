@@ -275,7 +275,7 @@ const patchers={
   out=setSymAttr(out,'L1','Value',sci(p.l));
   return {asc:out,duration:spec.analysis.end};
  },
- 'f08'(asc,p){
+ 'f08'(asc,p,spec){
   const {u0,uinf,r,c}=p;
   const tau=r*c,dur=Math.max(1e-5,Math.min(1,5*tau)),step=Math.max(dur/500,1e-8);
   let out=setSymAttr(asc,'Vinf','Value',sci(uinf));
@@ -291,7 +291,7 @@ const patchers={
   }else{
    out=out.replace(/^TEXT\s+[^\r\n]+?!\.meas tran t_th\b[^\r\n]*\r?\n?/m,'');
   }
-  return {asc:out,duration:Number(sci(dur)),derivedParams:{tau:Number(sci(tau))}};
+  return {asc:out,duration:Number(sci(dur)),measurements:th===null?{u_1tau:spec.measurements.u_1tau}:spec.measurements,derivedParams:{tau:Number(sci(tau))}};
  }
 };
 
@@ -309,17 +309,18 @@ function register(spec,circuitId){
   const effectiveParams=normalizeLtspiceParams(spec,input);
   const rawBytes=readCanonicalAsc(assetName);
   const patcher=patchers[circuitId];
-  let ascBytes=rawBytes,duration=spec.analysis.end,derivedParams;
+  let ascBytes=rawBytes,duration=spec.analysis.end,derivedParams,measurements=spec.measurements??{};
   if(patcher){
    const patched=patcher(rawBytes.toString('utf8'),effectiveParams,spec);
    ascBytes=Buffer.from(patched.asc,'utf8');
    duration=patched.duration;
    derivedParams=patched.derivedParams;
+   measurements=patched.measurements??measurements;
   }
   const analysis={...spec.analysis,...(spec.analysis.kind==='transient'?{end:duration}:{})};
   const source={type:'asc',sha256:sha(ascBytes),text:ascBytes};
   return {netlist:null,duration,source,analysis,effectiveParams,...(derivedParams?{derivedParams}:{}),
-   measurements:spec.measurements??{},templateVersion:spec.version};
+   measurements,templateVersion:spec.version};
  }});
 }
 

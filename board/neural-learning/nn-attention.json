@@ -1,0 +1,289 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-a31e5e11-3303",
+  "title": "拆开看：单头注意力",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "n-d358dc75-f483",
+      "type": "matrix",
+      "x": 0,
+      "y": 0,
+      "w": 270,
+      "h": 198,
+      "name": "查询 Q",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "n-467f974b-36d6",
+      "type": "matrix",
+      "x": 0,
+      "y": 248,
+      "w": 270,
+      "h": 198,
+      "name": "键 K",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "n-e8424985-c290",
+      "type": "matrix",
+      "x": 0,
+      "y": 515,
+      "w": 270,
+      "h": 198,
+      "name": "值 V",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0.5,
+          0.5
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "n-c8f71f4d-d575",
+      "type": "calculation",
+      "x": 350,
+      "y": 234,
+      "w": 290,
+      "h": 210,
+      "name": "转置键：Kᵀ",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "transpose",
+      "precision": "approx"
+    },
+    {
+      "id": "n-0c456057-c92b",
+      "type": "calculation",
+      "x": 706,
+      "y": 65,
+      "w": 290,
+      "h": 210,
+      "name": "点积：QKᵀ",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "n-c27d54e8-5be8",
+      "type": "scalar",
+      "x": 695,
+      "y": 379,
+      "w": 238,
+      "h": 152,
+      "name": "缩放因子 1/√d",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "symbol": "scale_nn",
+      "source": "1/sqrt(2)",
+      "precision": "approx"
+    },
+    {
+      "id": "n-4c767d81-c7c0",
+      "type": "calculation",
+      "x": 1047,
+      "y": 65,
+      "w": 290,
+      "h": 210,
+      "name": "缩放分数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "scale",
+      "precision": "approx"
+    },
+    {
+      "id": "n-745c5b41-cff7",
+      "type": "calculation",
+      "x": 1047,
+      "y": 370,
+      "w": 290,
+      "h": 210,
+      "name": "从分数到注意力权重",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "softmaxRows",
+      "precision": "approx"
+    },
+    {
+      "id": "n-974f0b69-aca2",
+      "type": "calculation",
+      "x": 1414,
+      "y": 370,
+      "w": 290,
+      "h": 210,
+      "name": "加权求和：权重 × V",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "n-afa5907e-6fd1",
+      "type": "nnProbe",
+      "x": 1781,
+      "y": 364,
+      "w": 370,
+      "h": 317,
+      "name": "读第一条查询的输出",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "path": "0"
+      }
+    },
+    {
+      "id": "n-db39e504-f256",
+      "type": "sticky",
+      "x": 409,
+      "y": 680,
+      "w": 393,
+      "h": 220,
+      "name": "可删除的讲解",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "先预测：把 Q 的首行从 [1,0] 改为 [0,1]，它会更偏向哪个键？Softmax 每一行加总为 1。以 V 的行数匹配键数，维度 d 改变也应同步更新缩放。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-0b570f41-6a8b",
+      "from": "n-467f974b-36d6.value",
+      "to": "n-c8f71f4d-d575.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-cd153553-b1ed",
+      "from": "n-d358dc75-f483.value",
+      "to": "n-0c456057-c92b.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-2e73b46b-a540",
+      "from": "n-c8f71f4d-d575.value",
+      "to": "n-0c456057-c92b.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-f7c3a11b-12a9",
+      "from": "n-0c456057-c92b.value",
+      "to": "n-4c767d81-c7c0.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-98cc2177-f1ef",
+      "from": "n-c27d54e8-5be8.value",
+      "to": "n-4c767d81-c7c0.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-6deee2d4-5399",
+      "from": "n-4c767d81-c7c0.value",
+      "to": "n-745c5b41-cff7.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-851e5c78-256e",
+      "from": "n-745c5b41-cff7.value",
+      "to": "n-974f0b69-aca2.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-261b3555-4204",
+      "from": "n-e8424985-c290.value",
+      "to": "n-974f0b69-aca2.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-8aae13b8-75d5",
+      "from": "n-974f0b69-aca2.value",
+      "to": "n-afa5907e-6fd1.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

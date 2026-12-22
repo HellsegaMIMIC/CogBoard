@@ -11,6 +11,14 @@ export const clone = value => structuredClone(value)
 export const assert = (truth,msg) => { if (!truth) throw Error(msg) }
 export const validId = (key,label='ID') => assert(typeof key==='string' && /^[\w-]{1,70}$/.test(key) && !['__proto__','prototype','constructor'].includes(key),label+' 格式错误')
 export const stringOK = (s,len,label) => assert(typeof s==='string' && s.length<=len && !/[\x00-\x08\x0B\x0C\x0E-\x1f]/.test(s) && !/<\s*(?:[a-z]|!|\?|\/)[^>]*>/i.test(s) && !/(?:javascript|vbscript)\s*:/i.test(s),label+' 含非法标记、控制字符或超长')
+export const codeOK = (s,len=12000,label='代码内容') => assert(typeof s==='string' && s.length<=len && !/[\x00-\x08\x0B\x0C\x0E-\x1f]/.test(s),label+' 含控制字符或超长')
+export const urlOK = (u,label='链接地址') => {
+  stringOK(u,2048,label)
+  assert(!/\s/.test(u),label+' 不能包含空格或换行')
+  let parsed
+  try{parsed=new URL(u)}catch{throw Error(label+' 格式无效')}
+  assert((parsed.protocol==='https:'||parsed.protocol==='http:')&&parsed.hostname,label+' 仅支持 http:// 或 https:// 网址')
+}
 export const num = (n,lo,hi,label) => assert(Number.isFinite(n)&& n>=lo && n<=hi,label+' 必须在 '+lo+' 到 '+hi+' 之间')
 function fields(o,allowed,label='数据') {
   assert(o && typeof o==='object' && !Array.isArray(o) && Object.getPrototypeOf(o)===Object.prototype,label+' 须为普通对象')
@@ -64,7 +72,7 @@ export function node(type,x,y,extra={}){
   assert(d.group==='basic'||impl,'请先加载受信工具：'+type)
   Object.assign(defaults,impl?.defaults?.(extra))
 
-  return {id:id(),type,x,y,w,h,name,hidden:false,locked:false,group:null,color:({rect:'#e8efff',text:'#24344e',formula:'#192239',sticky:'#fff3b0',callout:'#315cec',frame:'#64748b',ellipse:'#e0f2fe',diamond:'#fef3c7',divider:'#94a3b8'})[type]||'#315cec', ...defaults,...extra}
+  return {id:id(),type,x,y,w,h,name,hidden:false,locked:false,group:null,color:({rect:'#e8efff',text:'#24344e',formula:'#192239',sticky:'#fff3b0',callout:'#315cec',link:'#315cec',code:'#315cec',frame:'#64748b',ellipse:'#e0f2fe',diamond:'#fef3c7',divider:'#94a3b8'})[type]||'#315cec', ...defaults,...extra}
 }
 export function edge(from,to,kind='visual',extra={}){
   return {id:id('e'),from,to,kind,label:'',arrow:true,...extra}
@@ -102,6 +110,15 @@ export function validateNode(n,validateMath){
     assert(typeof n.collapsed==='boolean','折叠字段应为布尔值')
     if(n.expandedW!==undefined)num(n.expandedW,24,6000,'展开宽度')
     if(n.expandedH!==undefined)num(n.expandedH,24,6000,'展开高度')
+  }else if(n.type==='link'){
+    urlOK(n.url,'链接地址')
+    stringOK(n.text,1000,'说明文字')
+  }else if(n.type==='code'){
+    codeOK(n.text,12000,'代码内容')
+    assert(['python','javascript','c','bash','spice','text'].includes(n.lang),'代码语言不支持')
+    assert(typeof n.highlight==='string'&&n.highlight.length<=120&&/^[\d,\-\s]*$/.test(n.highlight),'高亮行号格式无效（示例：2, 4-5）')
+    assert(typeof n.sourceUrl==='string','源码链接格式无效')
+    if(n.sourceUrl!=='')urlOK(n.sourceUrl,'源码链接')
   }else if(n.type==='frame'){
     stringOK(n.text,5000,'文字')
     assert(['dashed','solid'].includes(n.style),'画框边框样式无效')

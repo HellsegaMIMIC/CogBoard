@@ -1,5 +1,6 @@
 // Description and templates only; opening this drawer initializes no tool or provider.
 import {CIRCUIT_LIST} from './circuit-catalog-data.js';
+import {nnCourses,NN_TAB} from './nn-courses.js';
 import {combinations} from './atg-combinations.js';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tensorTitles={
@@ -14,7 +15,7 @@ const circuitTitles={
  'plc-do':'PLC 输出 · 感性负载续流保护','plc-di':'PLC 输入 · 24 V 光耦与限流降额','plc-surge':'24 V 电源 · 防反接与浪涌钳位'
 };
 const PLC='PLC 硬件仿真',CLASSIC='经典电路 01–12',ALL_CIRCUIT='全部电路',SIGNALS='信号与外部仿真',TENSOR='数学与张量组合'
-const categories=['全部',ALL_CIRCUIT,PLC,CLASSIC,SIGNALS,TENSOR];
+const categories=['全部',ALL_CIRCUIT,PLC,CLASSIC,SIGNALS,TENSOR,NN_TAB];
 export function normalizeExperimentTab(value){
  const mapped={tensor:TENSOR,circuit:ALL_CIRCUIT,signals:SIGNALS}[value]??value
  return categories.includes(mapped)?mapped:'全部'
@@ -86,7 +87,7 @@ export async function experimentCards(){
    const [count,edges]=expectedTensor[key];return {...info,count,edges,parts:[],disabled:'模板不可读；请检查安装后重试'}
   }
  }));
- return [...circuits.filter(x=>x.group===PLC),...signals,...circuits.filter(x=>x.group===CLASSIC),...tensors];
+ return [...circuits.filter(x=>x.group===PLC),...signals,...circuits.filter(x=>x.group===CLASSIC),...tensors,...nnCourses];
 }
 export async function readExperimentAvailability(){
  // This endpoint only lists capability/availability; it never starts a job.
@@ -120,7 +121,7 @@ export function renderExperimentDrawer(ic,activeTab='全部',query='',cards=[]){
   const words=[c.id,c.template,c.title,c.summary,c.group,c.subCategory,...c.parts,c.dependency].join(' ').toLowerCase();
   return q.every(w=>words.includes(w));
  });
- const labels={[ALL_CIRCUIT]:'电路',[PLC]:'PLC',[CLASSIC]:'经典电路',[SIGNALS]:'信号仿真',[TENSOR]:'数学与张量'}
+ const labels={[ALL_CIRCUIT]:'电路',[PLC]:'PLC',[CLASSIC]:'经典电路',[SIGNALS]:'信号仿真',[TENSOR]:'数学与张量',[NN_TAB]:'神经网络'}
  const tabsHtml=categories.map(cat=>
   '<button type="button" role="tab" aria-selected="'+String(cat===activeTab)+'" class="exp-tab'+(cat===activeTab?' active':'')+'" data-exp-tab="'+esc(cat)+'" title="'+esc(cat)+'">'+esc(labels[cat]??cat)+'</button>'
  ).join('');

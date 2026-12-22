@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-a9f4487d-fa20",
+  "title": "异或：非线性的用处",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "n-17c6fa16-b8fa",
+      "type": "nnDataset",
+      "x": 0,
+      "y": 30,
+      "w": 436,
+      "h": 375,
+      "name": "异或样本（两行验证）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "features": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            0.08,
+            0.1
+          ],
+          [
+            0.95,
+            0.08
+          ]
+        ],
+        "targets": [
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "split": [
+          "train",
+          "train",
+          "train",
+          "train",
+          "validation",
+          "validation"
+        ]
+      }
+    },
+    {
+      "id": "n-53c420d4-e404",
+      "type": "nnNetwork",
+      "x": 0,
+      "y": 530,
+      "w": 410,
+      "h": 380,
+      "name": "模型：2 → 4 → 1",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "inputSize": 2,
+        "layers": [
+          {
+            "size": 4,
+            "activation": "tanh"
+          },
+          {
+            "size": 1,
+            "activation": "sigmoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-4dee4790-d921",
+      "type": "nnTrainer",
+      "x": 560,
+      "y": 165,
+      "w": 432,
+      "h": 474,
+      "name": "训练与检查点",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "settings": {
+          "learningRate": 0.03,
+          "optimizer": "adam",
+          "loss": "bce",
+          "seed": 42
+        },
+        "sampleIndex": 4,
+        "runSteps": 15
+      }
+    },
+    {
+      "id": "n-854d8f08-21b6",
+      "type": "nnGraph",
+      "x": 1120,
+      "y": 0,
+      "w": 463,
+      "h": 405,
+      "name": "追踪这条样本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "direction": "forward",
+        "stage": 0
+      }
+    },
+    {
+      "id": "n-bba49b22-8e27",
+      "type": "nnProbe",
+      "x": 1120,
+      "y": 520,
+      "w": 370,
+      "h": 317,
+      "name": "观察第一层的权重梯度",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "path": "layers.0.weightGradient"
+      }
+    },
+    {
+      "id": "n-74282616-4b00",
+      "type": "externalPlot",
+      "x": 560,
+      "y": 675,
+      "w": 468,
+      "h": 355,
+      "name": "训练与验证损失",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec"
+    },
+    {
+      "id": "n-d781ac6a-ec6d",
+      "type": "sticky",
+      "x": 0,
+      "y": 1060,
+      "w": 393,
+      "h": 220,
+      "name": "可删除的讲解",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "先问：一条直线能分开四个角上的两类吗？观察前向和梯度，再连续训练。把隐藏层去掉，保留同一数据划分重训：比较损失和两条独立验证样本。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-0c4be447-c8ba",
+      "from": "n-17c6fa16-b8fa.dataset",
+      "to": "n-4dee4790-d921.dataset",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-5371f358-fc9b",
+      "from": "n-53c420d4-e404.network",
+      "to": "n-4dee4790-d921.network",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-f4568987-8d57",
+      "from": "n-4dee4790-d921.trace",
+      "to": "n-854d8f08-21b6.trace",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-8d8151a4-3d69",
+      "from": "n-4dee4790-d921.trace",
+      "to": "n-bba49b22-8e27.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-4ccb48f9-bc1b",
+      "from": "n-4dee4790-d921.series",
+      "to": "n-74282616-4b00.seriesA",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

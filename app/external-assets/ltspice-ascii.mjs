@@ -252,10 +252,11 @@ export function parseLtspiceGenericBatch(data,{maxPoints=1200,maxChannels=16}={}
  if(flags.includes('stepped'))fail('LTSPICE_BAD_FORMAT','暂不支持多步 .step 扫描结果');
  const ac=plot==='ac analysis';
  if(!ac&&plot!=='transient analysis')fail('LTSPICE_BAD_FORMAT','当前仅支持瞬态 (.tran) 与交流扫频 (.ac) 分析');
- if(ac&&!flags.includes('complex')||!ac&&!flags.includes('real'))fail('LTSPICE_BAD_FORMAT','RAW 数据实复标志与分析类型不符');
+ if(!flags.includes(ac?'complex':'real')||flags.includes(ac?'real':'complex'))fail('LTSPICE_BAD_FORMAT','RAW 数据实复标志与分析类型不符');
  const axis=ac?{kind:'frequency',unit:'Hz'}:{kind:'time',unit:'s'};
  const rawCols=raw.slice(vars.index+vars[0].length,values.index).trim().split('\n').map(l=>l.trim().split(/\s+/));
- if(rawCols.length!==nv||rawCols.some((c,i)=>c.length<3||c[0]!==String(i))||rawCols[0][1].toLowerCase()!==axis.kind)
+ if(rawCols.length!==nv||rawCols.some((c,i)=>c.length<3||c[0]!==String(i))||rawCols[0][1].toLowerCase()!==axis.kind||
+    rawCols[0][2].toLowerCase()!==axis.kind||new Set(rawCols.map(c=>c[1].toLowerCase())).size!==nv)
   fail('LTSPICE_BAD_FORMAT','LTspice RAW 横轴或测点列格式无效');
  const used=new Set(),channels=[],mapped=[];
  for(let ix=1;ix<nv;ix++){
@@ -318,21 +319,31 @@ export function parseLtspiceGenericBatch(data,{maxPoints=1200,maxChannels=16}={}
   ...(ac?{complexRepresentation:'linear-magnitude-with-real-imaginary'}:{})}};
 }
 
-export function parseLtspiceGenericLog(data){
- const s=text(data,1024*1024).replace(/\r\n?/g,'\n');
- const engine=/^LTspice\s+[0-9][0-9.A-Za-z_-]*(?:\s+for\s+(?:Windows|macOS))?[ \t]*$/im.exec(s)?.[0]?.trim();
- if(!engine||/\x00/.test(s)||/^\s*(?:fatal error|simulation aborted|error on line|singular matrix[:.]?\s*$)/im.test(s))
-  fail('LTSPICE_LOG_FORMAT','LTspice 日志缺少版本或报告仿真失败');
- const num=asciiNumber.source.replace(/^\^|\$$/g,'');
- const meas=[];
- const seen=new Set();
- for(const m of s.matchAll(new RegExp('^([a-z][a-z0-9_]{0,39}):\\s*([^=\\n]{1,120})=\\s*('+num+')(?=[ \\t]|$)[^\\n]*$','gim'))){
-  const id=m[1],expr=m[2].trim();
-  if(seen.has(id.toLowerCase())||/^(?:warning|error|note|options|date|total|tnom|temp|method)$/i.test(id))continue;
-  seen.add(id.toLowerCase());
-  const unit=/\bTRIG\b|\bTARG\b|\bAT\b/i.test(expr)&&!/\bFIND\b/i.test(expr)?'s':/\bI\(/i.test(expr)?'A':/\bV\(/i.test(expr)?'V':'';
-  meas.push({id,label:id,value:numeric(m[3]),unit:unit||'1',source:'ltspice-log'});
-  if(meas.length>=24)break;
+// Only accept results declared in the generated deck. LTspice can print
+// "name: expression=value" or just "name=value FROM ... TO ...".
+export function parseLtspiceGenericLog(data,netlist){
+ const {engine}=parseLtspiceLog(data);
+ const declared=new Map(),seen=new Set(),meas=[];
+ const deck=text(netlist,256*1024);
+ for(const line of deck.split(/\r?\n/)){
+  const d=/^\s*\.meas(?:ure)?\s+(?:(?:ac|tran|dc|op|noise|tf)\s+)?([a-z][a-z0-9_]{0,39})\s+/i.exec(line);
+  if(!d)continue;
+  const key=d[1].toLowerCase();
+  if(declared.has(key)||declared.size>=24)fail('LTSPICE_LOG_MEAS','工作区测量名称重复或超过 24 项');
+  declared.set(key,d[1]);
  }
- return {engine,meas};
+ const num=asciiNumber.source.slice(1,-1);
+ const result=new RegExp('^\\s*([a-z][a-z0-9_]{0,39})\\s*(?::\\s*([^=]{1,120}))?=\\s*('+num+')'+
+  '(?:\\s*([a-zµμΩ°%][a-z0-9µμΩ°%/^.-]{0,15}))?\\s*$','i');
+ for(const line of text(data,1024*1024).split(/\r?\n/)){
+  const m=result.exec(line.replace(/\s+(?:FROM|AT|TO)\s+.*$/i,''));
+  if(!m)continue;
+  const key=m[1].toLowerCase(),id=declared.get(key);
+  if(!id)continue;
+  if(seen.has(key))fail('LTSPICE_LOG_MEAS','日志测量重复：'+id);
+  seen.add(key);
+  // Empty unit means unspecified, including ratios and time differences.
+  meas.push({id,label:id,expression:m[2]?.trim()??'',value:numeric(m[3]),unit:m[4]??'',source:'ltspice-log'});
+ }
+ return {engine,meas,missingMeasurements:[...declared].filter(([k])=>!seen.has(k)).map(([,id])=>id)};
 }

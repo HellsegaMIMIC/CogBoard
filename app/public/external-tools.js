@@ -57,7 +57,8 @@ function cleanTrace(x){
     Array.isArray(l.points)&&l.points.length<=maxExternalPoints&&l.points.every(p=>Array.isArray(p)&&p.length===2&&Number.isFinite(p[0])&&p[0]>=0&&Number.isFinite(p[1]))))fail('无效的曲线快照或数据量超出限制')
  // Historical releases had no explicit axis/provenance fields. Keep their
  // original time series readable. For new frequency data require its raw pairs.
- if(x.axis!==undefined&&(!plain(x.axis)||!['time','frequency'].includes(x.axis.kind)||x.axis.unit!==(x.axis.kind==='frequency'?'Hz':'s')))fail('冻结曲线横轴格式无效')
+ if(x.axis!==undefined&&(!plain(x.axis)||!['time','frequency','step'].includes(x.axis.kind)||x.axis.unit!==({frequency:'Hz',time:'s',step:'step'}[x.axis.kind])))fail('冻结曲线横轴格式无效')
+ if(x.axis?.kind==='step'&&(!x.lines.length||x.lines.some(l=>!l.points.length||!finitePoints(l.points,2)||l.points.some(([x])=>!Number.isSafeInteger(x)))))fail('训练步曲线样点格式无效');
  if(x.result!==undefined){
   const r=metadata(x.result,x.lines[0]?.points?.length)
   if(!x.lines.length||x.lines.some(l=>!finitePoints(l.points,2)||l.points.length!==r.pointCount||l.points[0][0]!==r.start||l.points.at(-1)[0]!==r.end))fail('冻结曲线的样点数或起止点不符')
@@ -87,6 +88,12 @@ function bundle(n,scene){
   ...(verified?{result:x.result}:{}),...(x?.receivedCount?{receivedCount:x.receivedCount}:{})}
 }
 export function aggregate(value){
+ if(value?.format==='indexed-v1'&&value.axis?.kind==='step'&&value.axis.unit==='step'){
+  const t={sourceId:'training-step',title:String(value.title??'训练').slice(0,100),
+   origin:'已保存的本机训练记录',engine:String(value.engine??'').slice(0,96),jobId:'',state:'completed',
+   axis:{kind:'step',unit:'step'},lines:value.lines};
+  cleanTrace(t);return t;
+ }
  if(value?.format==='external-v1'){
   const {sourceId,title,origin,engine,jobId,state,samples,channels,timeUnit,cursorTime,result,ltStatus,conditionsLabel}=value
   const axis=timeUnit==='Hz'?{kind:'frequency',unit:'Hz'}:{kind:'time',unit:'s'},coef=axis.kind==='frequency'?1:sec(timeUnit)
@@ -124,5 +131,5 @@ export const tools={
  externalPlot:{validate:plot,ports:plotPorts,
   compute(n,ctx){return {type:'external-plot',readOnly:true,value:readPlot(n,ctx)}},
   loadUI:()=>ui('plotUI'),
-  instructions:'呈现输入 A、B 的时间或频率采样；冻结后保留原始条件、出处和可读数数据，不再读取上游。'}
+  instructions:'呈现输入 A、B 的时间、频率或训练步采样；冻结后保留原始条件、出处和可读数数据，不再读取上游。'}
 }

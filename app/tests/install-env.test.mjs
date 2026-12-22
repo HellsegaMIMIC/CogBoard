@@ -43,13 +43,14 @@ test('installer CLI accepts spaced paths, explicit selection wins and no unrelat
     assert.deepEqual(parseArgs(['--'+a]),{mode:a,python:null});
   assert.throws(()=>parseArgs(['--python']));
   assert.throws(()=>parseArgs(['--python',custom,'--torch']));
+  assert.deepEqual(parseArgs(['--install-training','--python',custom]),{mode:'install-training',python:custom});
 });
 
 const testEnv={...process.env,MB_INSTALL_PYTHON:'',MB_DISABLE_PYTHON:'1',MB_MANAGED:'1',PORT:'0',MATHBOARD_PROFILE:'installer-regression-'+process.pid};
 async function isolate(t){
   const cwd=await mkdtemp(join(tmpdir(),'mb142-install-'));
   t.after(()=>rm(cwd,{force:true,recursive:true,maxRetries:5,retryDelay:100}));
-  for(const f of ['install-env.mjs','package.json','server.mjs','backup-store.mjs','science-service.mjs','local-channel.mjs','stop.mjs','external-live.mjs','external-providers.mjs','external-thermal.mjs','ltspice-workspace.mjs'])
+  for(const f of ['install-env.mjs','package.json','server.mjs','backup-store.mjs','science-service.mjs','local-channel.mjs','stop.mjs','external-live.mjs','external-providers.mjs','external-thermal.mjs','ltspice-workspace.mjs','updater.mjs','release-version.json'])
     await copyFile(join(import.meta.dirname,'..',f),join(cwd,f));
   await cp(join(import.meta.dirname,'..','external-assets'),join(cwd,'external-assets'),{recursive:true});
   await mkdir(join(cwd,'public'));

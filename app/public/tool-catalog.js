@@ -9,6 +9,7 @@ const builtIn=Object.freeze({
  math:()=>import('./math-compute.js').then(m=>m.mathComputations),
  atg:()=>import('./atg-compute.js').then(m=>({atg:m.atgComputation})),
  rc:()=>import('./rc-tool.js').then(m=>m.tools),
+ nn:()=>import('./nn-tools.js').then(m=>m.tools),
  snapshot:()=>import('./snapshot-tool.js').then(m=>m.tools),
  wave:()=>import('./waveform-tool.js').then(m=>m.tools),
  external:()=>import('./external-tools.js').then(m=>m.tools),

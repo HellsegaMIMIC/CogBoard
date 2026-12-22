@@ -16,6 +16,14 @@ export async function listCourses(){
   import('./courses/plcdev/curriculum.js')
  ])
  const byId=new Map(ALL_BENCH_CIRCUITS.map(c=>[c.id,c]))
+ const indexed=catalog.map((entry,i)=>({...entry,i}))
+ const isAkGpt=e=>e.group==='ak-gpt'||(!e.group&&/^AK-(0[0-9]|1[0-2])$/.test(e.key))
+ const isAkNano=e=>e.group==='ak-nanochat'||(!e.group&&/^AK-1[34]$/.test(e.key))
+ const isAkModern=e=>e.group==='ak-modern'||(!e.group&&/^AK-(1[5-9]|[2-9]\d)$/.test(e.key))
+ const mathItems=indexed.filter(e=>!isAkGpt(e)&&!isAkNano(e)&&!isAkModern(e))
+ const akGptItems=indexed.filter(isAkGpt)
+ const akNanoItems=indexed.filter(isAkNano)
+ const akModernItems=indexed.filter(isAkModern)
  const groups=[
   {
    key:'math',
@@ -23,9 +31,27 @@ export async function listCourses(){
    title:'数学与线性代数',
    items:[
     ...[...choices].map(([key,title])=>({docId:'course-example-'+key,title,attr:'example',value:key})),
-    ...catalog.map(({key,title},i)=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+    ...mathItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
    ]
   },
+  ...(akGptItems.length?[{
+   key:'ak-gpt',
+   category:'llm',
+   title:'卡帕西 · 从零搭建 GPT（00–12 讲）',
+   items:akGptItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+  }]:[]),
+  ...(akNanoItems.length?[{
+   key:'ak-nanochat',
+   category:'llm',
+   title:'卡帕西 · nanochat 对话延伸（13–14 讲）',
+   items:akNanoItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+  }]:[]),
+  ...(akModernItems.length?[{
+   key:'ak-modern',
+   category:'llm',
+   title:'前沿进阶 · 现代架构与推理模型（15–17 讲）',
+   items:akModernItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+  }]:[]),
   {
    key:'atg',
    category:'atg',
@@ -78,10 +104,21 @@ export async function examplesHtml(docId,saved,escape){
   }).join('')+'</div>'
  const foundations=PLCDEV_GROUPS.filter(g=>g.key==='foundations')
  const mainCircuit=PLCDEV_GROUPS.filter(g=>g.key!=='foundations')
+ const indexed=catalog.map((entry,i)=>({...entry,i}))
+ const isAkGpt=e=>e.group==='ak-gpt'||(!e.group&&/^AK-(0[0-9]|1[0-2])$/.test(e.key))
+ const isAkNano=e=>e.group==='ak-nanochat'||(!e.group&&/^AK-1[34]$/.test(e.key))
+ const isAkModern=e=>e.group==='ak-modern'||(!e.group&&/^AK-(1[5-9]|[2-9]\d)$/.test(e.key))
+ const mathItems=indexed.filter(e=>!isAkGpt(e)&&!isAkNano(e)&&!isAkModern(e))
+ const akGptItems=indexed.filter(isAkGpt)
+ const akNanoItems=indexed.filter(isAkNano)
+ const akModernItems=indexed.filter(isAkModern)
  const mathCol=
   '<div class="ex-group"><div class="section-title">数学与线性代数</div>'+
   [...choices].map(([key,title])=>'<button data-example="'+key+'"><span>'+escape(title)+'</span><small>示例</small></button>').join('')+
-  catalog.map(({key,title},i)=>link(key,title,'course',i)).join('')+'</div>'+
+  mathItems.map(({key,title,i})=>link(key,title,'course',i)).join('')+'</div>'+
+  (akGptItems.length||akNanoItems.length||akModernItems.length?
+   '<div class="ex-group"><div class="section-title">大模型与 GPT · 卡帕西</div>'+
+   [...akGptItems,...akNanoItems,...akModernItems].map(({key,title,i})=>link(key,title,'course',i)).join('')+'</div>':'')+
   '<div class="ex-group"><div class="section-title">算术张量几何 · 四张板书</div>'+
   Object.entries(boardLessons).map(([key,entry],i)=>link(key,String(i+1).padStart(2,'0')+' · '+entry.title,'atg-course',key)).join('')+'</div>'+
   '<div class="lt-course-list">'+foundations.map(renderGroup).join('')+'</div>'

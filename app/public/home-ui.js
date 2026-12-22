@@ -48,7 +48,7 @@ function formatRelativeTime(ts) {
 }
 
 // Unified rule for identifying built-in course boards (both deterministic course-* docIds and legacy saved course titles).
-const LEGACY_COURSE_TITLE_RE = /^(PLCdev\s*研习\s*·|电路研习\s*·|线性变换\s*·|01[ABC]\s*·|第\s*[1-4]\s*板\s*·|真板原理图研读)/;
+const LEGACY_COURSE_TITLE_RE = /^(PLCdev\s*研习\s*·|电路研习\s*·|线性变换\s*·|01[ABC]\s*·|第\s*[1-4]\s*板\s*·|真板原理图研读|卡帕西\s*\d+\s*·)/;
 
 function isCourseDoc(d) {
   return !!(d.study || String(d.docId || '').startsWith('course-') || LEGACY_COURSE_TITLE_RE.test(String(d.title || '').trim()));
@@ -96,7 +96,7 @@ export function mountHome(api) {
         <button class="home-nav-btn active" data-home-filter="recent"><i data-lucide="clock"></i><span>最近使用</span><span class="home-nav-count" data-count="recent">0</span></button>
         <button class="home-nav-btn" data-home-filter="starred"><i data-lucide="star"></i><span>已加星标</span><span class="home-nav-count" data-count="starred">0</span></button>
         <button class="home-nav-btn" data-home-filter="mine"><i data-lucide="file-text"></i><span>我的白板</span><span class="home-nav-count" data-count="mine">0</span></button>
-        <button class="home-nav-btn" id="examples" data-home-filter="courses"><i data-lucide="graduation-cap"></i><span>内置课程</span><span class="home-nav-count" data-count="courses">34</span></button>
+        <button class="home-nav-btn" id="examples" data-home-filter="courses"><i data-lucide="graduation-cap"></i><span>内置课程</span><span class="home-nav-count" data-count="courses">52</span></button>
       </nav>
       <div class="home-sidebar-spacer"></div>
       <div class="home-sidebar-foot">
@@ -130,7 +130,7 @@ export function mountHome(api) {
           </button>
           <button class="home-quick-card" data-home-act="examples">
             <span class="home-quick-icon"><i data-lucide="book-open"></i></span>
-            <span class="home-quick-text"><strong>从内置课程开始</strong><span>34 节数学 · 电路 · 硬件实战课</span></span>
+            <span class="home-quick-text"><strong>从内置课程开始</strong><span data-courses-subtitle>52 节大模型 · 数学 · 电路实战课</span></span>
           </button>
           <button class="home-quick-card" data-home-act="import">
             <span class="home-quick-icon"><i data-lucide="upload"></i></span>
@@ -195,7 +195,9 @@ export function mountHome(api) {
   }
 
   function updateSidebarCounts() {
-    const totalCourses = courseGroups ? courseGroups.reduce((sum, g) => sum + g.items.length, 0) : 34;
+    const totalCourses = courseGroups ? courseGroups.reduce((sum, g) => sum + g.items.length, 0) : 52;
+    const subEl = root.querySelector('[data-courses-subtitle]');
+    if (subEl) subEl.textContent = `${totalCourses} 节大模型 · 数学 · 电路实战课`;
     const counts = {
       recent: docs.length,
       starred: docs.filter(d => starred.has(d.docId)).length,
@@ -270,12 +272,16 @@ export function mountHome(api) {
     const q = query.trim().toLowerCase();
     const cats = [
       { key: 'all', label: '全部' },
+      { key: 'llm', label: '大模型与 GPT' },
       { key: 'math', label: '数学与线代' },
       { key: 'atg', label: '算术张量几何' },
       { key: 'foundations', label: '电路基础' },
       { key: 'plcdev', label: '硬件与仿真' },
       { key: 'reader', label: '真板原理图' }
     ];
+    const catCount = key => key === 'all'
+      ? courseGroups.reduce((s, g) => s + g.items.length, 0)
+      : courseGroups.filter(g => g.category === key).reduce((s, g) => s + g.items.length, 0);
 
     const filteredGroups = courseGroups
       .filter(g => courseCategory === 'all' || g.category === courseCategory)
@@ -289,7 +295,7 @@ export function mountHome(api) {
     $h('#homeViewCount').textContent = `${visibleCount} 节课程`;
 
     const pillsHtml = `<div class="home-course-pills">${cats.map(c =>
-      `<button type="button" class="home-course-pill${courseCategory === c.key ? ' active' : ''}" data-course-cat="${c.key}">${c.label}</button>`
+      `<button type="button" class="home-course-pill${courseCategory === c.key ? ' active' : ''}" data-course-cat="${c.key}">${c.label}<span class="home-pill-count">${catCount(c.key)}</span></button>`
     ).join('')}</div>`;
 
     if (!filteredGroups.length) {

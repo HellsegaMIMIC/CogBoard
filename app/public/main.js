@@ -14,7 +14,7 @@ import {syncScience,carryScience,retryScience,previewScience,cancelScience} from
 import {database,readLastDoc,readDoc,backupScene,writeDoc,deleteDoc,download,downloadLegacy,serial} from './docs.js'
 import {mountBridge} from './bridge.js'
 import {boardNotes} from './board-notes.js'
-import {$,esc,ic,toolMark,init,drawScene,toolView,camera,renderNode,position,wires,linkLine,element,layers,inspect,cells,keys,BASIC_EDIT_TYPES,CALLOUT_TONES,swatchRow,toneRow} from './view.js'
+import {$,esc,ic,toolMark,init,drawScene,toolView,camera,renderNode,position,wires,linkLine,element,layers,inspect,cells,keys,BASIC_EDIT_TYPES,CALLOUT_TONES,CODE_LANGS,swatchRow,toneRow} from './view.js'
 
 import {mountInk} from './ink-workspace.js'
 import {mountInkAI} from './ink-ai.js'
@@ -24,6 +24,7 @@ const board=$('board'), editor=$('editor'), pop=$('pop'), clamp=(n,lo,hi)=>Math.
 const prev=[],next=[]
 let s=empty(), db, receipts=new Map(), gesture=null, editorSession=null, experimenting=null, tool='select',space=false, clipboard=null, pasteCount=0
 let pendingOutput=null,lastMigration=null,documentEpoch=0
+let nnController,nnControllerReady
 let experimentHighlight=null,identityFocus=null
 let noticeTimer, saveTimer,switching=false,generation=0,dirty=false,failed=false,starter=true,notify=()=>{},dragPayload=null
 const selected=()=>s.nodes.filter(n=>s.selection.includes(n.id))
@@ -151,7 +152,7 @@ function paintMeasurements(changed,playing=true){
 function historyPush(stack,value){
  stack.push(value)
  // Limit memory use on image-heavy documents. JSON and IndexedDB omit undo states.
- const mb=value.nodes.reduce((total,n)=>total+(n.src?.length||0)+(n.type==='atg'?JSON.stringify(n.config).length*4:0),0)
+ const mb=value.nodes.reduce((total,n)=>total+(n.src?.length||0)+(n.type==='atg'?JSON.stringify(n.config).length*4:n.type==='nnTrainer'&&n.training?JSON.stringify(n.training).length*4:0),0)
  const max=mb?Math.max(3,Math.min(90,Math.floor(64000000/mb))):90
  if(stack.length>max)stack.splice(0,stack.length-max)
 }
@@ -205,6 +206,7 @@ function update(change){
 }
 function history(back){
  if(gesture||experimenting||editorSession||ink?.busy()||inkAI?.busy())return
+ nnController?.stop(undefined,false)
  const from=back?prev:next,to=back?next:prev
  if(!from.length)return
  stopAll(false)
@@ -342,7 +344,7 @@ async function applyOps(batch,deadline=0,authorized=()=>false,verify=async()=>fa
     const keys=Object.keys(op.changes??{})
     const action=op.op==='move'?'move':op.op==='setCell'?'cell':
       keys.length===1&&keys[0]==='name'?'rename':
-      keys.some(k=>['latex','expr','rows','values','v','text','source','config'].includes(k))?'content':
+      keys.some(k=>['latex','expr','rows','values','v','text','url','lang','highlight','sourceUrl','source','config'].includes(k))?'content':
       keys.some(k=>k==='w'||k==='h')?'resize':keys.includes('color')?'color':'edit'
     actions.set(op.id,actions.has(op.id)&&actions.get(op.id)!==action?'edit':action)
   }
@@ -372,7 +374,7 @@ async function switchTo(scene,history=[],show=false,autoFit=false){
  validate(scene,validateMath)
  switching=true
  try{
-  ink?.cancel();stopAll(false);invalidateLt(s,true)
+  ink?.cancel();stopAll(false);invalidateLt(s,true);nnController?.dispose()
   if(scene.study)await courseUI()
   if(dirty&&!(await save()))throw Error('本次保存未完成或有更新笔迹，已阻止切换。请保存再试，必要时导出 JSON。')
   assert(!dirty&&!ink?.busy()&&!gesture&&!editorSession&&!experimenting,'刚刚又有新操作，请完成后重新切换')
@@ -545,6 +547,24 @@ async function insertCombination(key){
  })
  toast('已插入可拆组合，可一次撤销')
 }
+async function insertNnCourse(key){
+ const token=experimentFence()
+ const m=await import('./nn-courses.js')
+ const info=m.nnCourses.find(d=>d.id===key)
+ assert(info,'未知神经网络实验')
+ await enableTypes(key==='nn-attention'?['matrix','scalar','calculation','nnProbe']:key==='nn-convolution'?['vector','calculation','nnProbe']:['nnDataset','nnNetwork','nnTrainer','nnGraph','nnProbe','externalPlot'])
+ checkExperiment(token)
+ const source=m.createNnRecipe(key,{node,edge,empty})
+ const area=bounds(source.nodes),[x,y]=center()
+ const place=makeRoom(s,{x:x-area.w/2,y:y-area.h/2,w:area.w,h:area.h})
+ commitExperiment(token,copy=>{
+  const start=copy.nodes.length
+  paste(copy,copySet(source,source.nodes.map(n=>n.id)),Math.round(place.x-area.x),Math.round(place.y-area.y))
+  const inserted=copy.nodes.slice(start);for(const n of inserted)n.group=null
+  markExperiment(inserted,makeOrigin(key,info.title));fitScene(copy,copy.selection)
+ })
+ toast('已插入；讲解便签可删，运算卡各自独立')
+}
 async function freezeLink(e){
  const doc=s.docId,{recoverySource}=await import('./atg-combinations.js')
  assert(doc===s.docId&&s.edges.some(link=>link.id===e.id&&link.from===e.from&&link.to===e.to),'连线已改变，请重试')
@@ -710,7 +730,7 @@ function genericToolContext(n,scene,computed){
  const doc=scene.docId,epoch=documentEpoch
  const current=()=>s.docId===doc&&documentEpoch===epoch&&byId(s,n.id)?.type===n.type&&!byId(s,n.id)?.locked
  if(n.type==='atg')return atgContext(n,scene,computed)
- return {current,computed,toast,
+ return {current,computed,toast,nnStatus:nnController?.status(n),
   patchObject:patch=>{if(current()) update(copy=>Object.assign(byId(copy,n.id),clone(patch)))},
   refresh:()=>{if(s.docId===doc&&documentEpoch===epoch)refreshExternal()},
   copyObject:patch=>{
@@ -1019,6 +1039,33 @@ function atgContext(n,scene,computed){
   candidate:(config,tool='T1')=>createAtg(tool,config,{candidate:true}),
   select:()=>{toggleTab(false);choose([n.id])},openCourse:guard(openCourse)}
 }
+board.addEventListener('cogboard:nn-action',guard(async ev=>{
+ const {kind,nodeId,docId,config}=ev.detail??{},n=byId(s,nodeId),epoch=documentEpoch
+ assert(docId===s.docId&&n?.id===ev.target.closest('.node')?.dataset.id&&toolDescriptor(n?.type)?.group==='nn'&&!n.locked&&!n.hidden&&!switching,'对象或白板已变化／锁定')
+ const busy=()=>gesture||experimenting||editorSession||ink?.busy()||inkAI?.busy()||switching
+ assert(!busy(),'请先结束当前白板编辑')
+ if(kind==='edit'){
+  if(n.type==='nnTrainer')nnController?.clear(n.id)
+  update(copy=>{const target=byId(copy,nodeId);target.config=clone(config);validateNode(target,validateMath)})
+  return
+ }
+ if(n.type==='nnProbe'&&['captureProbe','clearProbe'].includes(kind)){
+  const state=evaluateScene(s).states?.[n.id],value=state?.value
+  if(kind==='captureProbe')assert(Number.isFinite(value)||Array.isArray(value)&&value.length>=1&&value.length<=20&&value.every(Number.isFinite),'只支持留存有限标量或向量；矩阵可在数据线上选择冻结上游')
+  update(copy=>{
+   const probe=byId(copy,n.id)
+   if(kind==='clearProbe'){delete probe.readings;return}
+   probe.readings=[...(probe.readings??[]),{revision:s.revision,source:(state.source?.label??'数据端口').slice(0,200),path:probe.config.path,value:clone(value)}].slice(-24)
+  })
+  return
+ }
+ assert(n.type==='nnTrainer','只有训练控制器可以运行任务')
+ nnController??=await (nnControllerReady??=import('./nn-client.js').then(m=>m.makeNNController({
+  scene:()=>s,epoch:()=>documentEpoch,paint,evaluate:evaluateScene,busy,update:change=>update(change)
+ })).finally(()=>{nnControllerReady=null}))
+ assert(epoch===documentEpoch&&docId===s.docId&&byId(s,nodeId)&&!byId(s,nodeId).locked,'白板已变化，请重试')
+ await nnController.action(kind,byId(s,nodeId))
+}))
 setAtgContext(genericToolContext)
 async function createAt(type,[x,y]){
  const doc=s.docId,epoch=documentEpoch
@@ -1084,18 +1131,26 @@ function openEditor(n,fresh=false){
  }
  body.onpaste=null;body.onchange=null;body.classList.remove('compute-editor')
  const formula=n.type==='formula'
+ const isLink=n.type==='link',isCode=n.type==='code'
  const placeholder=formula?'输入 LaTeX 源码':
   n.type==='callout'?(CALLOUT_TONES[session.node.tone]?.placeholder??'输入备注说明')+' · Ctrl + Enter 确定':
+  isLink?'补充说明（可选） · Ctrl + Enter 确定':
+  isCode?'粘贴或输入核心代码片段 · Ctrl + Enter 确定':
   n.type==='frame'?'首行为分区标题，换行可加简短说明 · Ctrl + Enter 确定':
   n.type==='divider'?'输入章节小标题（留空为纯分割线）· Ctrl + Enter 确定':
   '输入内容 · Ctrl + Enter 确定'
+ const defaultUrl=fresh&&isLink&&n.url==='https://example.com'?'':(n.url||'')
+ const defaultLinkName=isLink&&(n.name==='链接'||n.name==='外部链接')?'':(n.name||'')
+ const defaultCodeName=isCode&&n.name==='代码块'?'':(n.name||'')
  const extraTop=formula?
   '<div id="templates" class="cmds" style="margin:0 0 12px">'+['分式','上下标','积分','矩阵对象'].map((v,i)=>'<button type="button" data-template="'+i+'">'+v+'</button>').join('')+'</div>':
   (n.type==='callout'?toneRow(session.node.tone,'data-edit-tone')+'<input id="editName" maxlength="100" aria-label="备注标题" placeholder="备注标题（可选）" value="'+esc(n.name==='备注'?'':n.name)+'">':'')+
+  (isLink?'<input id="editUrl" type="text" inputmode="url" maxlength="2048" aria-label="链接地址" placeholder="https://example.com" value="'+esc(defaultUrl)+'"><input id="editName" maxlength="100" aria-label="链接标题" placeholder="链接标题（留空自动使用域名）" value="'+esc(defaultLinkName)+'">':'')+
+  (isCode?'<div class="cb-code-edit-row"><select id="editLang" aria-label="编程语言">'+Object.entries(CODE_LANGS).map(([k,v])=>'<option value="'+k+'"'+(session.node.lang===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select><input id="editHighlight" maxlength="120" aria-label="重点高亮行号" placeholder="高亮行号（如 2, 4-5）" value="'+esc(n.highlight||'')+'"></div><input id="editName" maxlength="100" aria-label="代码标题" placeholder="代码标题（可选）" value="'+esc(defaultCodeName)+'"><input id="editSourceUrl" type="text" inputmode="url" maxlength="2048" aria-label="源码链接" placeholder="源码链接（可选，如 GitHub 行号地址）" value="'+esc(n.sourceUrl||'')+'">':'')+
   (n.type==='frame'?'<div class="cmds cb-edit-style"><button type="button" data-edit-frame-style="dashed" class="'+(session.node.style==='dashed'?'active':'')+'">虚线边框</button><button type="button" data-edit-frame-style="solid" class="'+(session.node.style==='solid'?'active':'')+'">实线边框</button></div>':'')+
   swatchRow(n.type,session.node.color,'data-edit-color')
  body.innerHTML=extraTop+
-  '<textarea id="source" spellcheck="false" placeholder="'+placeholder+'" class="'+(formula?'code':'')+'"></textarea>'+(formula?'<div id="preview"></div><small>普通公式只排版，不参与计算。需要运算时请插入计算对象。</small>':'')
+  '<textarea id="source" spellcheck="false" placeholder="'+placeholder+'" class="'+(formula||isCode?'code':isLink?'cb-link-source':'')+'"></textarea>'+(formula?'<div id="preview"></div><small>普通公式只排版，不参与计算。需要运算时请插入计算对象。</small>':isCode?'<small>只读展示，不执行代码。Tab 键可插入两个空格。</small>':'')
  $('source').value=formula?n.latex:n.text
  function syncEditButtons(){
   for(const b of body.querySelectorAll('[data-edit-color]')){
@@ -1114,6 +1169,22 @@ function openEditor(n,fresh=false){
   const draft=clone(session.node)
   draft[formula?'latex':'text']=$('source').value
   if(n.type==='callout'&&$('editName'))draft.name=$('editName').value.trim()||'备注'
+  if(isLink){
+   let rawUrl=$('editUrl').value.trim()
+   if(rawUrl&&!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(rawUrl))rawUrl='https://'+rawUrl
+   draft.url=rawUrl
+   let fallbackHost='链接'
+   try{fallbackHost=new URL(rawUrl).hostname||'链接'}catch{}
+   draft.name=$('editName').value.trim()||fallbackHost
+  }
+  if(isCode){
+   draft.lang=$('editLang').value
+   draft.highlight=$('editHighlight').value.trim()
+   let srcUrl=$('editSourceUrl').value.trim()
+   if(srcUrl&&!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(srcUrl))srcUrl='https://'+srcUrl
+   draft.sourceUrl=srcUrl
+   draft.name=$('editName').value.trim()||'代码块'
+  }
   validateNode(draft,validateMath);return draft
  }
  function preview(){
@@ -1127,6 +1198,15 @@ function openEditor(n,fresh=false){
   }
  }
  body.oninput=preview
+ $('source').onkeydown=isCode?e=>{
+  if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey){
+   e.preventDefault()
+   const el=e.target,a=el.selectionStart,b=el.selectionEnd
+   el.value=el.value.slice(0,a)+'  '+el.value.slice(b)
+   el.selectionStart=el.selectionEnd=a+2
+   preview()
+  }
+ }:null
  body.onclick=guard(async e=>{
   const colorBtn=e.target.closest('[data-edit-color]')
   if(colorBtn){session.node.color=colorBtn.dataset.editColor;syncEditButtons();preview();return}
@@ -1153,7 +1233,7 @@ function openEditor(n,fresh=false){
   try{saveDraft(read())}catch(err){$('editErr').textContent=err.message}
  }
  if(!editor.open)editor.showModal()
- preview();const first=$('source')||body.querySelector('textarea,input');first.focus();first.select()
+ preview();const first=(isLink?$('editUrl'):null)||$('source')||body.querySelector('textarea,input');first.focus();first.select()
 }
 function closeEditor(){editorSession=null;editor.close();board.focus({preventScroll:true})}
 editor.oncancel=ev=>{ev.preventDefault();closeEditor()}
@@ -1332,6 +1412,18 @@ $('inspector').onclick=guard(async e=>{
  if(!btn)return
  if(btn.id==='applyAtgConfig'||btn.id==='restoreAtg')return
  if(btn.id==='retryScience'||btn.hasAttribute('data-retry-science'))return retryCalculations()
+ if(btn.dataset.linkCopy){
+  const u=btn.dataset.linkCopy
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(u).then(()=>toast('已复制链接'),()=>toast('复制失败，请手动复制',true))
+  else toast('复制失败，请手动复制',true)
+  return
+ }
+ if(btn.dataset.codeCopy){
+  const c=byId(s,btn.dataset.codeCopy)?.text??''
+  if(navigator.clipboard?.writeText)navigator.clipboard.writeText(c).then(()=>toast('已复制代码'),()=>toast('复制失败，请手动复制',true))
+  else toast('复制失败，请手动复制',true)
+  return
+ }
  if(btn.dataset.basicColor){
   const n=selected()[0];if(!n||n.locked)return
   return update(copy=>{const obj=byId(copy,n.id);if(obj&&!obj.locked)obj.color=btn.dataset.basicColor})
@@ -1414,6 +1506,25 @@ function startPointer(ev){
     (ev.target.closest('button,select,textarea,input,label,a,summary,canvas,.sch-part,.lt-part,.lt-net,.lt-wire-net,[data-probe],[data-part],.componentTag,[data-atg-control],[data-atg]:not(.node)')||ev.target.classList.contains('atg-scroll'))){
    if(s.selection.length!==1||s.selection[0]!==key)choose([key])
    return
+ }
+ if(tool==='select'&&!space&&ev.button===0&&ev.target.closest('a.cb-ext-link'))return
+ if(tool==='select'&&!space&&ev.button===0){
+  const codeCopyBtn=ev.target.closest('[data-code-copy]')
+  if(codeCopyBtn){
+   ev.preventDefault()
+   const c=byId(s,codeCopyBtn.dataset.codeCopy)?.text??''
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(c).then(()=>toast('已复制代码'),()=>toast('复制失败，请手动复制',true))
+   else toast('复制失败，请手动复制',true)
+   return
+  }
+  const copyBtn=ev.target.closest('[data-link-copy]')
+  if(copyBtn){
+   ev.preventDefault()
+   const u=copyBtn.dataset.linkCopy
+   if(navigator.clipboard?.writeText)navigator.clipboard.writeText(u).then(()=>toast('已复制链接'),()=>toast('复制失败，请手动复制',true))
+   else toast('复制失败，请手动复制',true)
+   return
+  }
  }
  ev.preventDefault()
  board.focus({preventScroll:true})
@@ -1596,7 +1707,7 @@ board.onpointerup=guard(finish)
 board.onpointercancel=cancelGesture
 board.onlostpointercapture=ev=>{if(gesture?.pointer===ev.pointerId)cancelGesture()}
 board.ondblclick=guard(e=>{
- if(tool!=='select'||e.target.closest('[data-math],.atg-body,[data-basic-collapse],[data-basic-edit]'))return
+ if(tool!=='select'||e.target.closest('[data-math],.atg-body,[data-basic-collapse],[data-basic-edit],a.cb-ext-link,[data-link-copy],[data-code-copy]'))return
  const target=e.target.closest('.node')||document.elementFromPoint(e.clientX,e.clientY)?.closest('.node')
  const n=byId(s,target?.dataset.id)
  if(n)openEditor(n)
@@ -1611,7 +1722,7 @@ const placeCalloutPop=ev=>{
 board.addEventListener('pointerover',placeCalloutPop)
 board.addEventListener('focusin',placeCalloutPop)
 board.addEventListener('wheel',e=>{
- const scroll=e.target.closest('.note-text,.cb-callout-pop-body,.mb-formula,.compute-scroll,.atg-scroll,.au-over,.mb-external-body,.cb-lt-bench')
+ const scroll=e.target.closest('.note-text,.cb-callout-pop-body,.cb-code-body,.mb-formula,.compute-scroll,.atg-scroll,.au-over,.mb-external-body,.cb-lt-bench')
  if(scroll&&!e.ctrlKey&&(scroll.scrollHeight>scroll.clientHeight||scroll.scrollWidth>scroll.clientWidth))return
  e.preventDefault();if(gesture||experimenting||ink?.busy())return
  zoomAt(s.viewport.zoom*Math.exp(-e.deltaY*(e.deltaMode?0.04:.0018)),...local(e))
@@ -1920,6 +2031,7 @@ document.addEventListener('click',guard(async ev=>{
  
  if(btn.dataset.doc)return load(btn.dataset.doc)
  if(btn.dataset.atgCourse)return openCourse(btn.dataset.atgCourse)
+ if(btn.dataset.nnCourse)return insertNnCourse(btn.dataset.nnCourse)
  if(btn.dataset.combination)return insertCombination(btn.dataset.combination)
  if(btn.dataset.createId)return useTool(btn.dataset.createId)
  if(btn.dataset.atgCreate)return useTool(btn.dataset.atgCreate)
@@ -1991,7 +2103,7 @@ function changeWorkspace(action,id){
  else if(action==='pin')$('workspaceAddTool')?.focus({preventScroll:true})
  else pop.querySelector('button[data-ws-id="'+CSS.escape(id??'')+'"]')?.focus({preventScroll:true})
 }
-window.addEventListener('pagehide',()=>{invalidateLt(s,true);experimentDispose?.();for(const type of new Set(s.nodes.map(n=>n.type)))toolUI(type)?.dispose?.();ink?.cancel();cancelGesture();stopAll(false);cancelScience();if(dirty)save()})
+window.addEventListener('pagehide',()=>{nnController?.dispose();invalidateLt(s,true);experimentDispose?.();for(const type of new Set(s.nodes.map(n=>n.type)))toolUI(type)?.dispose?.();ink?.cancel();cancelGesture();stopAll(false);cancelScience();if(dirty)save()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){ink?.cancel();stopAll();if(dirty)save()}})
 window.addEventListener('beforeunload',ev=>{if(failed||editorSession||ink?.busy()||inkAI?.busy()||dirty){ev.preventDefault();ev.returnValue=true}})
 async function start(){

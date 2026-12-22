@@ -137,6 +137,8 @@ function declaredInputs(n,meta=convert(n)){
    };
    switch(n.operation){
      case 'determinant':pair(matrix,null,'方阵');break;
+     case 'softmaxRows':pair(matrix,null,'无量纲分数矩阵');break;
+     case 'correlate1d':pair(vector,vector,'一维信号','一维卷积核');break;
      case 'transpose':pair(linear,null,'转置对象');break;
      case 'solve':case 'leastSquares':pair(matrix,vector,'系数矩阵 A','常数列向量 b');break;
      case 'outer':case 'dot':pair(vector,vector);break;
@@ -174,6 +176,11 @@ function layout(n,ctx){
      if(n.operation==='dot')return {type:'scalar',shape:[1,1],unit:productUnit(a,b)};
      if(n.operation==='outer')return {...matrix,shape:a.shape&&b.shape?[vecLength(a),vecLength(b)]:undefined,unit:productUnit(a,b)};
      if(['solve','leastSquares'].includes(n.operation))return {...column,shape:a.shape?[a.shape[1],1]:undefined,unit:ratioUnit(b,a)};
+     if(n.operation==='softmaxRows')return {type:'matrix',shape:a.shape};
+     if(n.operation==='correlate1d'){
+       const len=a.shape&&b.shape?vecLength(a)-vecLength(b)+1:0;
+       return {type:'vector',orientation:a.orientation,shape:len>0?vectorShape(len,a.orientation):undefined,unit:productUnit(a,b)};
+     }
      if(n.operation==='scale')return {type:b.type,shape:b.shape,orientation:b.orientation,unit:productUnit(a,b)};
      if(n.operation==='multiply'){
        const shape=a.shape&&b.shape?[a.shape[0],b.shape[1]]:undefined,unit=productUnit(a,b);
@@ -324,6 +331,7 @@ const runs={
  calculation:({n,ctx,input,inputs,request})=>{
    const args=[input('left')];
    if(inputs.has('right'))args.push(input('right'));
+   if(n.operation==='softmaxRows'&&args[0].unit&&args[0].unit!=='1')err('逐行 Softmax 的输入须为无量纲');
    if(n.operation==='add'&&(args[0].unit??null)!==(args[1].unit??null))err('单位冲突：不能相加不同单位的量');
    return {...request(n.operation,args),unit:layout(n,ctx).unit};
  },

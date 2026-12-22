@@ -8,7 +8,7 @@ export const roles=Object.freeze({
 })
 export const packNames=Object.freeze({
  basics:'白板基础',math:'数学与计算',circuit:'电路与电子',circuitLab:'电路与电子 · 模型与 3D 视图',
- external:'信号与测量',tensor:'张量与推理',example:'开发示例',internal:'白板快照'
+ external:'信号与测量',learning:'数据与神经网络',tensor:'张量与推理',example:'开发示例',internal:'白板快照'
 })
 const words=x=>Object.freeze(x?x.split('|'):[])
 const rows=[
@@ -20,6 +20,8 @@ const rows=[
  ['text','文字','basic','basics','文字','笔记|注释','放置一张可编辑文字。'],
  ['sticky','便签','basic','basics','便签','便利贴|贴纸|想法|头脑风暴|sticky|note','放一张彩色便利贴，随手记灵感、猜想或待查点。'],
  ['callout','备注','basic','basics','备注','批注|注释|气泡|提示|注意|结论|疑问|说明|callout|annotation|comment|figma','Figma 风格小气泡标注，悬浮展开详情，也可固定展开为卡片。'],
+ ['link','外部链接','basic','basics','链接','网址|超链接|外链|书签|参考链接|link|url|http|href','放置一张外部网址卡片，点击即可在新标签页直接打开，无需复制。'],
+ ['code','代码块','basic','basics','代码块','代码|源码|伪代码|python|javascript|c|bash|spice|code|snippet|脚本','只读展示带行号与语法高亮的代码片段，支持高亮关键行、一键复制与源码外链（不执行代码）。'],
  ['rect','矩形','basic','basics','矩形','图形|方框','放置一个可标注矩形。'],
  ['ellipse','椭圆','basic','basics','椭圆','圆形|圆|圈选|起止|图形|ellipse|circle|oval','放置可填文字的椭圆或圆形图形，支持视觉连线。'],
  ['diamond','菱形','basic','basics','菱形','判断|条件|流程图|决策|图形|diamond|flowchart','流程图判断节点与概念框，四顶点对齐连线端口。'],
@@ -42,6 +44,11 @@ const rows=[
  ['circuit3d','3D 元件视图','view','circuitLab','3D 元件板','三维|3D|元件板|WebGL','独立查看元件布局，或接入真实模型状态。元件是教学示意。','可选电路状态','三维观察','离线 Three.js|WebGL'],
  ['externalSource','本机信号源','source','external','外部仿真源','外部来源|RC|RLC|阶跃|温度|LTspice|信号','选择本机已登记来源，手动运行；RC/RLC 的新实验只读取 LTspice。','已登记的本机来源及参数','只读时间序列','本机来源；LTspice 仅在配置并启用后可选'],
  ['externalPlot','双通道示波器','instrument','external','波形示波器','波形|曲线|采样|A/B|游标','对照两路时间序列，可用游标并冻结；自身不运行求解。','时间序列 A|可选时间序列 B','波形观察与冻结','本机画布；来源由各输入端决定'],
+ ['nnDataset','数据集','source','learning','数据集','CSV|标签|样本|表格|训练集|验证集','编辑样本、标签及验证集。接受已有矩阵，不运行拟合。','可选特征矩阵与标签矩阵','带标签数据集','本机数据'],
+ ['nnNetwork','神经网络结构','model','learning','神经网络编辑器','网络层|权重|激活|多层感知机|MLP','配置可重复使用的全连接网络。定义模型，不训练。','层宽与激活方式','网络规格','本机数据'],
+ ['nnTrainer','训练控制器','compute','learning','训练控制器','训练|PyTorch|单步|Adam|SGD','按要求运行小批训练；检查点与白板一起保存，重开不会自行运行。','数据集|网络规格|可选学习率','前向反向记录|权重|梯度|索引曲线','本机 PyTorch CPU'],
+ ['nnGraph','计算图','view','learning','计算图','计算拓扑|反向传播|逐节点|乘加','查看实际数据线，连接追踪输出可逐层检查前向与反向。','可选追踪','拓扑与实算细节','本机画布'],
+ ['nnProbe','数据探针','instrument','learning','数据探针','探头|读数|信号|梯度|中间值','观测真实计算输出，可从可枚举字段取值后转接。','标量、向量、矩阵或结构化输出','观测值与来源','本机画布'],
  ['T1','张量数据','source','tensor','张量浏览器','张量查看器|张量|数组|切片|展开|秩','编辑本地张量；接入后作为张量查看器。','可选矩阵或张量','张量|切片|展开矩阵','本机 ATG'],
  ['T2','索引约束生成器','source','tensor','索引约束','指标|等式|有限域','生成允许值表与参与点组。','可选档数','约束张量|参与点组','本机 ATG'],
  ['T3','张量网络收缩','compute','tensor','张量网络','网络|张量收缩|格次','连接两个数值数组并收缩，可追踪计算坐标。','左端张量|右端张量','收缩张量|展开矩阵','本机 ATG'],
@@ -59,7 +66,7 @@ const rows=[
  ['snapshot','冻结快照','readonly','internal','冻结快照','快照|只读','冻结时生成，之后不跟随实时源。','','冻结值','无实时依赖','internal']
 ]
 const modeMap=Object.freeze({T4:'measure','T4-points':'points','T4-cost':'cost',T7:'compare','T7-budget':'budget',T8:'residual','T8-theorem':'theorem'})
-const cross=Object.freeze({circuitBench:['circuit'],circuit3d:['circuit'],formula:['math'],waveform:['circuit'],externalSource:['circuit'],externalPlot:['circuit'],T4:['math'],'T4-points':['math'],T6:['math'],T7:['math']})
+const cross=Object.freeze({nnDataset:['math'],nnGraph:['math'],nnProbe:['math','external'],circuitBench:['circuit'],circuit3d:['circuit'],formula:['math'],waveform:['circuit'],externalSource:['circuit'],externalPlot:['circuit'],T4:['math'],'T4-points':['math'],T6:['math'],T7:['math']})
 export const identityEntries=Object.freeze(Object.fromEntries(rows.map(([id,title,role,pack,legacyTitle,aliases,purpose,inputs,outputs,dependencies,action])=>{
  const isAtg=/^T[1-9](?:-|$)/.test(id)
  return [id,Object.freeze({id,type:isAtg?'atg':id,...(isAtg?{variant:id.slice(0,2)}:{}),...(modeMap[id]?{mode:modeMap[id]}:{}),
@@ -88,6 +95,7 @@ export function nodeIdentity(n,{scene,computed}={}){
  const val=computed?.values?.[n.id],result=computed?.results?.[n.id],error=computed?.errors?.[n.id]
  const state=f.modeStatus==='unknown'?'unrecognized':n.type==='snapshot'||n.type==='waveform'&&n.snapshot||n.type==='externalPlot'&&n.frozen!==undefined?'frozen':
    n.type==='externalSource'?({offline:'offline',failed:'invalid',disconnected:'invalid',running:'running',receiving:'running',starting:'running',stopping:'running',completed:'completed',snapshot:'frozen',frozen:'frozen',cancelled:'stopped',stopped:'stopped'})[val?.state]??'offline':
+   n.type==='nnTrainer'&&!n.broken?.length&&['WAITING','NOT_READY'].includes(result?.error?.code)&&!computed?.states?.[n.id]?.error?'offline':
    n.broken?.length||error?'invalid':computed?.pending?.some(p=>p.id===n.id)?'pending':(scene?.edges??[]).some(validWire)||computed?.dependencies?.some(e=>e.to.startsWith(n.id+'.'))?'connected':'independent'
  return {...base,title,role,displayInstance,mode:f.mode,modeStatus:f.modeStatus,state,error,engine:result?.engine??val?.engine}
 }

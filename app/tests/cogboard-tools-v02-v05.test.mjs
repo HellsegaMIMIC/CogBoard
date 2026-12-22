@@ -10,8 +10,9 @@ import {evaluateScene,portSchema} from '../public/compute.js'
 import {standaloneAtg} from '../public/atg-runtime.js'
 
 test('R4: stable identities, package scopes and cross-package search deduplicate',()=>{
- assert.equal(commands.length,43)
- assert.equal(new Set(commands.map(x=>x.id)).size,43)
+ assert.equal(commands.filter(x=>x.group!=='nn').length,45)
+ assert.equal(new Set(commands.map(x=>x.id)).size,commands.length)
+ assert.deepEqual(packTools('learning'),['nnDataset','nnNetwork','nnTrainer','nnGraph','nnProbe'])
  assert.ok(commands.every(x=>entryIdentity(x.id)))
  assert.ok(!commands.some(x=>x.id==='snapshot'))
  assert.ok(manifest.some(d=>d.type==='snapshot'&&d.hiddenInCatalog))

@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {nnCourses} from '../app/public/nn-courses.js'
 import {experimentCards} from '../app/public/experiment-catalog-ui.js'
 import {makeOrigin,markExperiment} from '../app/public/experiment-origin.js'
 import {planContrast,planArchiveComparison} from '../app/public/experiment-transactions.js'
@@ -8,7 +9,8 @@ import {preflight} from '../app/public/open-guard.js'
 
 test('uniform catalog has 27 actual templates (including workspace .asc), explicit data-line counts and no duplicated tensor access',async()=>{
  const items=await experimentCards();
- assert.equal(items.length,27);assert.equal(new Set(items.map(c=>c.id)).size,27);
+ assert.equal(items.filter(c=>!nnCourses.some(x=>x.id===c.id)).length,27);assert.equal(new Set(items.map(c=>c.id)).size,items.length);
+ assert.deepEqual(items.filter(c=>nnCourses.some(x=>x.id===c.id)).map(c=>c.id),nnCourses.map(c=>c.id));
  const ws=items.find(c=>c.id==='exp-ltspice-workspace');
  assert.ok(ws&&ws.count===2&&ws.edges===1);
  const circuits=items.filter(c=>c.caseId)

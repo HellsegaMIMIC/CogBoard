@@ -1,5 +1,5 @@
 // Local boundary for expensive operations. No shell, user-supplied command, port or module name.
-// Core jobs remain one-shot. Only the optional CPU gradient engine reuses a bounded warm process.
+// Core jobs remain one-shot. Only the optional CPU PyTorch engine reuses a bounded warm process.
 import { spawn } from 'node:child_process';
 import { join, isAbsolute } from 'node:path';
 
@@ -9,7 +9,7 @@ const torchEntry = join(app, 'python', 'torch_worker.py');
 const interpreter = join(app, '.venv', process.platform === 'win32' ? 'Scripts/python.exe' : 'bin/python');
 const ENGINES = Object.freeze({
   exact:'SymPy', symbolicDet:'SymPy', differentiate:'SymPy',
-  solve:'NumPy', leastSquares:'NumPy', integrate:'SciPy', gradient:'PyTorch'
+  solve:'NumPy', leastSquares:'NumPy', integrate:'SciPy', gradient:'PyTorch', nnRun:'PyTorch'
 });
 const INPUT_LIMIT = 65536;
 const OUTPUT_LIMIT = 131072;
@@ -86,7 +86,7 @@ function torchTimer(w, task){
   clearTimeout(w.idleTimer);
   refs(w,'ref');
   w.sentAt=now();
-  w.timer=setTimeout(()=>killTorch(w,'TIMEOUT','PyTorch 已加载，但本次梯度计算超时。可缩小输入后重试。'),
+  w.timer=setTimeout(()=>killTorch(w,'TIMEOUT','PyTorch 已加载，但本次计算超时。可缩小输入后重试。'),
     limited('MB_SCIENCE_TIMEOUT_MS',TORCH_RUN_MS));
   w.cp.stdin.write(task.payload+'\n', err=>{
     if(err&&w.task===task&&w.state!=='closing')
@@ -110,6 +110,7 @@ function killTorch(w,code,message){
   w.failureTiming=w.startup?{...w.startup,computeElapsedMs:w.sentAt===undefined?
     null:Math.round(now()-w.sentAt)}:{startupElapsedMs:Math.round(now()-w.start),
     interpreterMs:w.bootAt===undefined?null:Math.round(w.bootAt-w.start)};
+  w.cp.stdin.destroy();
   w.cp.kill('SIGKILL');
 }
 function configureTorchTask(w,task){
@@ -117,7 +118,7 @@ function configureTorchTask(w,task){
   active.add(task);
   task.cancel=(code='CANCELLED',message=STOPPED)=>{
     if(w.task!==task || w.state==='closing')return;
-    if(w.state==='starting'){
+    if(w.state==='starting' && task.header.operation!=='nnRun'){
       // No request bytes have reached Python yet; cancelling a transient editor
       // preview need not discard an already-starting runtime.
       w.task=null;
@@ -218,7 +219,7 @@ function launchTorch(task){
     pump();
   });
   w.timer=setTimeout(()=>killTorch(w,'STARTUP_TIMEOUT',
-    'PyTorch CPU 运行库加载超时，梯度尚未开始。可重试；若反复出现，请检查扩展安装和本机资源。'),
+    'PyTorch CPU 运行库加载超时，计算尚未开始。可重试；若反复出现，请检查扩展安装和本机资源。'),
     limited('MB_TORCH_STARTUP_TIMEOUT_MS',TORCH_START_MS));
   configureTorchTask(w,task);
 }
@@ -298,7 +299,7 @@ function dispatch(header,payload,status=false,signal){
     pending.push(task);
     if(isTorch(task))task.queueTimer=setTimeout(()=>{
       const i=pending.indexOf(task);
-      if(i>=0){pending.splice(i,1);task.rejectJob('QUEUE_TIMEOUT','等待梯度计算的队列超时，请稍后重试。');}
+      if(i>=0){pending.splice(i,1);task.rejectJob('QUEUE_TIMEOUT','等待 PyTorch 计算的队列超时，请稍后重试。');}
     },TORCH_QUEUE_MS);
     pump();
   });

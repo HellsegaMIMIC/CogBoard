@@ -113,15 +113,15 @@ export function visualEnvelope(points,limit=480){
  }
  result.push(points.at(-1));return result
 }
-function chart(traces,n,frequency=false,phase=false){
+function chart(traces,n,frequency=false,phase=false,indexed=false){
  const lines=traces.flatMap((r,i)=>(r?.lines??[]).map((l,j)=>({...l,
   ...(frequency&&phase?{label:l.label+' 相位',unit:'°',points:(l.complexPoints??[]).map(([f,re,im])=>[f,Math.atan2(im,re)*180/Math.PI])}:{}),
-  color:colors[i][j%4],slot:i,trace:r}))).filter(x=>x.points.length)
+  color:indexed&&j%2?['#7046a5','#bc5a25'][i]:colors[i][j%4],slot:i,trace:r,indexed,validation:indexed&&l.id==='validation-loss'}))).filter(x=>x.points.length)
  if(!lines.length)return '<div class="ex-no-data" data-external-chart data-count="0"><b>暂无完整采样</b><span>运行已登记来源，或连接一份已保存的采样曲线。</span></div>'
  const box=Math.max(...lines.map(l=>l.points.at(-1)[0]))
- const scale=frequency?(box>=1e6?1e-6:box>=1e3?.001:1):box>0&&box<.0002?1e6:box>0&&box<.2?1e3:1
- const u=frequency?(scale===1e-6?'MHz':scale===.001?'kHz':'Hz'):(scale===1e6?'µs':scale===1e3?'ms':'s')
- const axisName=frequency?'频率':'时间'
+ const scale=indexed?1:frequency?(box>=1e6?1e-6:box>=1e3?.001:1):box>0&&box<.0002?1e6:box>0&&box<.2?1e3:1
+ const u=indexed?'步':frequency?(scale===1e-6?'MHz':scale===.001?'kHz':'Hz'):(scale===1e6?'µs':scale===1e3?'ms':'s')
+ const axisName=indexed?'训练步':frequency?'频率':'时间'
  const groups=[...new Set(lines.map(l=>l.unit))]
  const cs=cursorState.get(n.id)
  const w=630,pad=54,right=13,lane=groups.length===1?(cs?.on?142:177):Math.max(80,(cs?.on?155:190)/groups.length),h=30+groups.length*(lane+22)
@@ -129,7 +129,8 @@ function chart(traces,n,frequency=false,phase=false){
  const x=t=>pad+(t-t0)*(w-pad-right)/span,head=14
  const tick=(x,y,s,style='middle')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+style+'">'+esc(s)+'</text>'
  const playhead=traces.find(r=>typeof r?.cursorTime==='number'&&Number.isFinite(r.cursorTime))?.cursorTime
- const tA=cs?.on?t0+span*cs.a:null,tB=cs?.on?t0+span*cs.b:null
+ const xTicks=indexed?[...new Set([0,.25,.5,.75,1].map(t=>Math.round(t0+(t1-t0)*t)))]:[0,.25,.5,.75,1].map(t=>t0+(t1-t0)*t);
+ const tA=cs?.on?(indexed?Math.round(t0+(t1-t0)*cs.a):t0+span*cs.a):null,tB=cs?.on?(indexed?Math.round(t0+(t1-t0)*cs.b):t0+span*cs.b):null
  const axis=groups.map((unit,idx)=>{
   const selected=lines.filter(l=>l.unit===unit),top=head+idx*(lane+22)
   let lo=Infinity,hi=-Infinity
@@ -148,7 +149,7 @@ function chart(traces,n,frequency=false,phase=false){
     if(phase&&prev&&Math.abs(prev[1]-v)>180)segments.push([])
     segments.at(-1).push([t,v])
    }
-   const strokes=segments.filter(g=>g.length>1).map(g=>'<polyline stroke="'+l.color+'" '+(l.slot===1?'stroke-dasharray="6 3" ':'')+
+   const strokes=segments.filter(g=>g.length>1).map(g=>'<polyline stroke="'+l.color+'" '+(l.validation?'stroke-dasharray="2 4" ':l.slot===1?'stroke-dasharray="6 3" ':'')+
     'points="'+g.map(([t,v])=>x(t).toFixed(1)+','+y(v).toFixed(1)).join(' ')+'"/>').join('')
    const [t,v]=l.points.at(-1),dot='<circle cx="'+x(t)+'" cy="'+y(v)+'" r="2.5" fill="'+l.color+'"/>'
    return '<g data-external-series="'+(l.slot===0?'a':'b')+'" data-job-id="'+esc(l.trace.jobId)+'" data-count="'+l.points.length+'" data-display-count="'+display.length+'">'+
@@ -171,34 +172,37 @@ function chart(traces,n,frequency=false,phase=false){
   const dt=tB-tA
   const perSource=[lines.find(l=>l.slot===0),lines.find(l=>l.slot===1)].filter(Boolean)
   const readouts=perSource.map(l=>{
-   const pick=t=>frequency&&phase?phaseAt(l.complexPoints??[],t):sampleAt(l.points,t)
+   const pick=t=>indexed?(l.points.find(z=>z[0]===t)?.[1]??null):frequency&&phase?phaseAt(l.complexPoints??[],t):sampleAt(l.points,t)
    const yA=pick(tA),yB=pick(tB)
    return '<span class="ex-channel-read" data-cursor-source="'+(l.slot===0?'a':'b')+'">'+(l.slot===0?'源 A':'源 B')+' · '+esc(l.label)+
-    '：yA=<b>'+esc(yA===null?'超范围':fmt(yA,5))+'</b> yB=<b>'+esc(yB===null?'超范围':fmt(yB,5))+'</b>'+
+    '：yA=<b>'+esc(yA===null?(indexed?'未记录':'超范围'):fmt(yA,5))+'</b> yB=<b>'+esc(yB===null?(indexed?'未记录':'超范围'):fmt(yB,5))+'</b>'+
     (yA!==null&&yB!==null?' Δy=<b>'+esc(fmt(yB-yA,5))+' '+esc(l.unit)+'</b>':'')+'</span>'
   }).join('')
   cursorHtml='<div class="ex-cursor-bar" data-external-cursors>'+
    '<label>A<input type="range" min="0" max="1000" value="'+Math.round(cs.a*1000)+'" data-cursor-slider="a"></label>'+
    '<label>B<input type="range" min="0" max="1000" value="'+Math.round(cs.b*1000)+'" data-cursor-slider="b"></label>'+
-   '<div class="ex-cursor-read"><span>'+(frequency?'fA':'tA')+'=<b>'+esc(fmt(tA*scale,frequency?9:5))+' '+u+'</b></span><span>'+(frequency?'fB':'tB')+'=<b>'+esc(fmt(tB*scale,frequency?9:5))+' '+u+'</b></span>'+
-   '<span>'+(frequency?'Δf':'Δt')+'=<b>'+esc(fmt(dt*scale,5))+' '+u+'</b></span>'+readouts+'</div></div>'
+   '<div class="ex-cursor-read"><span>'+(indexed?'步 A':frequency?'fA':'tA')+'=<b>'+esc(fmt(tA*scale,frequency?9:5))+' '+u+'</b></span><span>'+(indexed?'步 B':frequency?'fB':'tB')+'=<b>'+esc(fmt(tB*scale,frequency?9:5))+' '+u+'</b></span>'+
+   '<span>'+(indexed?'Δ步':frequency?'Δf':'Δt')+'=<b>'+esc(fmt(dt*scale,5))+' '+u+'</b></span>'+readouts+'</div></div>'
 
  }
- return '<svg class="ex-chart" data-external-chart data-count="'+Math.max(...lines.map(l=>l.points.length))+'" data-axis="'+(frequency?'frequency':'time')+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+axisName+'对照真实采样">'+axis+
-  '<g class="ex-axis">'+[0,.25,.5,.75,1].map(t=>tick(x(t0+(t1-t0)*t),h-19,fmt((t0+(t1-t0)*t)*scale,frequency?6:3))).join('')+tick(w-right,h-4,axisName+' / '+u,'end')+'</g></svg>'+cursorHtml
+ return '<svg class="ex-chart" data-external-chart data-count="'+Math.max(...lines.map(l=>l.points.length))+'" data-axis="'+(indexed?'step':frequency?'frequency':'time')+'" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+axisName+'对照真实采样">'+axis+
+  '<g class="ex-axis">'+xTicks.map(t=>tick(x(t),h-19,indexed?t:fmt(t*scale,frequency?6:3))).join('')+tick(w-right,h-4,axisName+' / '+u,'end')+'</g></svg>'+cursorHtml
 }
 function plotValue(n,{computed}){return computed?.values?.[n.id]??{traces:[],issues:[],frozen:false}}
 function plotBody(n,ctx){
  const {traces,issues,frozen}=plotValue(n,ctx),{ic}=ctx
  const current=traces.filter(Boolean).filter(t=>t.lines.some(l=>l.points.length))
- const cs=cursorState.get(n.id),frequency=traces.map(r=>r?.axis?.kind==='frequency'?r:null),time=traces.map(r=>r?.axis?.kind==='frequency'?null:r)
- const hasFrequency=frequency.some(Boolean),hasTime=time.some(Boolean)
+ const cs=cursorState.get(n.id)
+ const frequency=traces.map(r=>r?.axis?.kind==='frequency'?r:null),
+   step=traces.map(r=>r?.axis?.kind==='step'?r:null),
+   time=traces.map(r=>!['frequency','step'].includes(r?.axis?.kind)?r:null)
+ const hasFrequency=frequency.some(Boolean),hasTime=time.some(Boolean),hasStep=step.some(Boolean)
  const blocked=!current.length||traces.some(t=>isLt(t?.sourceId)&&(!t.result||stateBusy(t.state)))
  const legend=traces.map((r,i)=>r?'<span class="ex-legend-item" data-external-legend="'+(i===0?'a':'b')+'" data-job-id="'+esc(r.jobId)+'" data-result-id="'+esc(resultLabel(r))+'" title="'+esc(r.origin+' · '+r.engine)+'"><i class="'+(i===0?'ex-line-a':'ex-line-b')+'" style="--series-color:'+colors[i][0]+'"></i><b>'+(i===0?'A':'B')+' · '+esc(r.title)+'</b><em>'+esc(r.ltStatus==='stale'?'上次结果':r.result&&r.state==='snapshot'?'基准快照':r.state==='frozen'?'冻结':statusName[r.state]??'未连接')+'</em><small>'+
-  (r.result?('LTspice 仿真 · '+esc(condition(r)||resultLabel(r))+' · '):'')+r.lines.map(c=>esc(c.label+' / '+c.unit)).join(' · ')+'</small></span>':'').join('')
- const timeChart=hasTime||!hasFrequency?chart(time,n):'',frequencyChart=hasFrequency?chart(frequency,n,true,cs?.phase):''
- const graph=hasTime&&hasFrequency?'<p class="ex-message">时间与频率使用不同横轴，不叠加比较。</p>'+
-  (frequency[0]?frequencyChart+timeChart:timeChart+frequencyChart):timeChart+frequencyChart
+  (r.result?('LTspice 仿真 · '+esc(condition(r)||resultLabel(r))+' · '):'')+r.lines.map((c,j)=>r.axis?.kind==='step'?'<span style="color:'+(j%2?['#7046a5','#bc5a25'][i]:colors[i][j%4])+'">'+(j%2?'┈ ':'━ ')+esc(c.label)+'</span>':esc(c.label+' / '+c.unit)).join(' · ')+'</small></span>':'').join('')
+ const axes=[hasTime||(!hasStep&&!hasFrequency)?chart(time,n):'',hasFrequency?chart(frequency,n,true,cs?.phase):'',hasStep?chart(step,n,false,false,true):''].filter(Boolean)
+ if(frequency[0]&&axes.length>1)[axes[0],axes[1]]=[axes[1],axes[0]]
+ const graph=(axes.length>1?'<p class="ex-message">'+(hasStep?'训练步、时间和频率分别绘制，不混用单位。':'时间与频率使用不同横轴，不叠加比较。')+'</p>':'')+axes.join('')
  return '<section class="ex-plot"><div class="ex-toolbar"><div><span class="ex-chip" data-external-plot-mode="'+(frozen?'frozen':'live')+'">'+(frozen?'冻结结果 · 独立副本':'跟随输入 · A / B')+'</span></div>'+
   (hasFrequency?'<button data-external-action="phase" aria-label="切换交流幅值和相位" title="切换幅值和相位" aria-pressed="'+!!cs?.phase+'">'+(cs?.phase?'相位 / °':'幅值')+'</button>':'')+
   '<button data-external-action="cursors" '+(current.length?'':'disabled')+'>'+(cs?.on?'隐藏游标':'游标 A/B')+'</button>'+
@@ -206,7 +210,7 @@ function plotBody(n,ctx){
   (legend?'<div class="ex-legend">'+legend+'</div>':'')+graph+
   (issues.length?'<p class="ex-message" role="status">'+issues.map(x=>esc(x.message)).join('；')+'</p>':'')+
   (current.some(t=>t.result)?'<div class="ex-plot-footer">读数基于保留样点插值；测量和极值不从绘图点计算。'+(hasFrequency?' 幅值为 |X|，相位为 atan2(虚部, 实部) 的主值；游标先插值复数。冻结结果保留实部、虚部。':'')+'</div>':'')+
-  '<div class="ex-plot-footer">'+(frozen?'保留样点、条件与来源，刷新后仍可打开。':current.length>1?'A 实线，B 虚线；不同单位分轴。':'可从第二输入端接入另一来源，或接入已有 CSV。')+'</div></section>'
+  '<div class="ex-plot-footer">'+(frozen?'保留样点、条件与来源，刷新后仍可打开。':current.length>1?'A 实线，B 虚线；不同单位分轴。':hasStep?'训练、验证分别来自实际计算。游标只读已记录的步数。':'可从第二输入端接入另一来源，或接入已有 CSV。')+'</div></section>'
 }
 function plotMount(host,n,ctx){
  const phase=host.querySelector('[data-external-action=phase]')

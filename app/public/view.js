@@ -12,8 +12,9 @@ export const setAtgContext=fn=>{nodeContext=fn}
 export {workspace,command,keys,packTools}
 export const $=key=>document.getElementById(key)
 export const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-export const BASIC_EDIT_TYPES=Object.freeze(['text','rect','sticky','callout','frame','ellipse','diamond','divider'])
-export const BASIC_COLOR_TYPES=Object.freeze(['text','rect','arrow','sticky','callout','frame','ellipse','diamond','divider'])
+export const BASIC_EDIT_TYPES=Object.freeze(['text','rect','sticky','callout','link','code','frame','ellipse','diamond','divider'])
+export const BASIC_COLOR_TYPES=Object.freeze(['text','rect','arrow','sticky','callout','link','code','frame','ellipse','diamond','divider'])
+export const CODE_LANGS=Object.freeze({python:'Python',javascript:'JavaScript',c:'C / C++',bash:'Bash',spice:'SPICE',text:'纯文本'})
 export const CALLOUT_TONES=Object.freeze({
  note:Object.freeze({label:'备注',icon:'MessageSquareText',color:'#315cec',placeholder:'写下原理解释、参考出处或补充说明'}),
  warn:Object.freeze({label:'注意',icon:'AlertTriangle',color:'#d97706',placeholder:'标出易错点、边界条件或安全提醒'}),
@@ -26,7 +27,95 @@ const SWATCH_SETS=Object.freeze({
  callout:[['#315cec','提示蓝'],['#d97706','警示橙'],['#059669','结论绿'],['#7c3aed','疑问紫'],['#dc2626','重点红'],['#475569','石板灰']],
  ink:[['#24344e','墨蓝'],['#315cec','海蓝'],['#00847a','青绿'],['#d97706','琥珀'],['#be3647','胭红'],['#64748b','灰蓝']]
 })
-const swatchesFor=type=>type==='sticky'?SWATCH_SETS.sticky:type==='callout'?SWATCH_SETS.callout:['rect','ellipse','diamond'].includes(type)?SWATCH_SETS.shape:SWATCH_SETS.ink
+const swatchesFor=type=>type==='sticky'?SWATCH_SETS.sticky:type==='callout'||type==='link'||type==='code'?SWATCH_SETS.callout:['rect','ellipse','diamond'].includes(type)?SWATCH_SETS.shape:SWATCH_SETS.ink
+const CODE_KW={
+ python:'def|class|return|import|from|as|if|elif|else|for|while|in|not|and|or|is|None|True|False|with|try|except|finally|pass|break|continue|lambda|yield|assert|raise|async|await',
+ javascript:'function|const|let|var|return|import|export|from|default|if|else|for|while|of|in|class|new|async|await|try|catch|finally|throw|true|false|null|undefined|typeof|this',
+ c:'int|long|short|float|double|char|void|bool|struct|typedef|const|static|extern|return|if|else|for|while|do|switch|case|break|continue|sizeof|NULL|true|false|include|define',
+ bash:'if|then|elif|else|fi|for|do|done|while|in|case|esac|function|export|local|return|exit|echo|cd|set|source|python3?|torchrun|bash|sh',
+ spice:'\\.tran|\\.ac|\\.dc|\\.op|\\.step|\\.param|\\.meas|\\.model|\\.end|\\.subckt|\\.ends|\\.ic|PULSE|SIN|PWL|V|I|R|C|L|D|Q|M'
+}
+const CODE_RE_CACHE=new Map()
+function codeTokenRegex(lang){
+ if(!CODE_RE_CACHE.has(lang)){
+  const com=lang==='python'||lang==='bash'?'#[^\\n]*':lang==='spice'?'(?:^\\s*\\*[^\\n]*|;[^\\n]*)':'\\/\\/[^\\n]*|\\/\\*[\\s\\S]*?\\*\\/'
+  const str='"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'|`(?:\\\\.|[^`\\\\])*`'
+  const kw=CODE_KW[lang]?'\\b(?:'+CODE_KW[lang]+')\\b':null
+  const parts=['(?<com>'+com+')','(?<str>'+str+')']
+  if(kw)parts.push('(?<kw>'+kw+')')
+  if(lang!=='spice')parts.push('(?<fn>\\b[A-Za-z_][A-Za-z0-9_]*(?=\\s*\\())')
+  parts.push('(?<num>\\b\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?[a-zA-Zµ]*\\b)')
+  CODE_RE_CACHE.set(lang,new RegExp(parts.join('|'),'g'))
+ }
+ return CODE_RE_CACHE.get(lang)
+}
+function highlightCodeLine(line,lang){
+ if(!line)return ' '
+ if(lang==='text'||!Object.hasOwn(CODE_LANGS,lang))return esc(line)
+ const re=codeTokenRegex(lang)
+ re.lastIndex=0
+ let out='',last=0,m
+ while((m=re.exec(line))!==null){
+  if(m.index>last)out+=esc(line.slice(last,m.index))
+  const g=m.groups
+  const cls=g.com?'tok-com':g.str?'tok-str':g.kw?'tok-kw':g.fn?'tok-fn':'tok-num'
+  out+='<span class="'+cls+'">'+esc(m[0])+'</span>'
+  last=m.index+m[0].length
+  if(m[0].length===0)re.lastIndex++
+ }
+ if(last<line.length)out+=esc(line.slice(last))
+ return out
+}
+function parseHighlightLines(spec){
+ const set=new Set()
+ for(const part of String(spec||'').split(',')){
+  const s=part.trim()
+  if(!s)continue
+  const range=s.match(/^(\d{1,4})\s*-\s*(\d{1,4})$/)
+  if(range){
+   const a=Math.max(1,Math.min(500,+range[1])),b=Math.max(1,Math.min(500,+range[2]))
+   for(let i=Math.min(a,b);i<=Math.max(a,b);i++)set.add(i)
+  }else if(/^\d{1,4}$/.test(s)){
+   const v=+s;if(v>=1&&v<=500)set.add(v)
+  }
+ }
+ return set
+}
+function linkMeta(url){
+ try{
+  const parsed=new URL(url)
+  if(parsed.protocol!=='https:'&&parsed.protocol!=='http:')return {host:'',displayUrl:String(url||'')}
+  const displayUrl=String(url).replace(/^https?:\/\//i,'').replace(/\/$/,'')
+  return {host:parsed.hostname,displayUrl}
+ }catch{
+  return {host:'',displayUrl:String(url||'')}
+ }
+}
+const URL_RE=/https?:\/\/[^\s<>"'`]+/g
+const URL_TRIM_RE=/[.,;:!?)\]}>，。；：！？）】》」』、]+$/
+function richTextHtml(raw){
+ const s=String(raw??'')
+ let out='',last=0
+ URL_RE.lastIndex=0
+ let m
+ while((m=URL_RE.exec(s))!==null){
+  const full=m[0],start=m.index
+  const trimmed=full.replace(URL_TRIM_RE,'')
+  let valid=false
+  try{
+   const u=new URL(trimmed)
+   valid=(u.protocol==='https:'||u.protocol==='http:')&&!!u.hostname
+  }catch{}
+  if(valid){
+   if(start>last)out+=esc(s.slice(last,start))
+   out+='<a class="cb-ext-link" href="'+esc(trimmed)+'" target="_blank" rel="noopener noreferrer">'+esc(trimmed)+'</a>'
+   last=start+trimmed.length
+   URL_RE.lastIndex=last
+  }
+ }
+ if(last<s.length)out+=esc(s.slice(last))
+ return out
+}
 function mixHex(hex,target,ratio){
  const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16))
  const a=p(/^#[0-9a-f]{6}$/i.test(hex)?hex:'#315cec'),b=p(target)
@@ -64,6 +153,8 @@ export function toolMark(n,scene){
  const firstLine=(n.text||'').split(/\r?\n/).map(x=>x.trim()).find(Boolean)??''
  const rawDetail=['text','sticky','frame','divider'].includes(n.type)?(firstLine||n.name):
   n.type==='callout'?(n.name&&n.name!=='备注'?n.name:firstLine):
+  n.type==='link'?(n.name&&n.name!=='链接'&&n.name!=='外部链接'?n.name:(linkMeta(n.url).host||n.url)):
+  n.type==='code'?(n.name&&n.name!=='代码块'?n.name:((CODE_LANGS[n.lang]||'代码')+' 片段')):
   info?.displayInstance||(n.name&&n.name!==title?n.name:'')
  const detail=rawDetail&&rawDetail!==title?rawDetail.slice(0,28):''
  return {icon:ic(entry?.icon??'Box'),title,detail,role:info?.role??'basic'}
@@ -127,7 +218,7 @@ export function renderNode(s,n,playing,computed=participates(n)?evaluateScene(s)
  const context={scene:s,computed,playing,esc,ic};if(ui?.fullBleed)context.toolContext=nodeContext(n,s,computed)
  const identity=nodeIdentity(n,{scene:s,computed})
  const deps=computed?.dependencies.filter(d=>d.to.startsWith(n.id+'.')).map(d=>[d,computed.values[d.from.split('.')[0]],byId(s,d.from.split('.')[0])?.name])
- const sig=JSON.stringify([nodeSig,s.docId,playing,computed?.errors[n.id],computed?.values[n.id],record,identity?.state,identity?.modeStatus,identity?.title,computed?.diagnostics[n.id],computed?.curves[n.id],computed?.vectors?.[n.id],deps,ui?.signature?.(n,context)])
+ const sig=JSON.stringify([nodeSig,s.docId,playing,computed?.errors[n.id],computed?.values[n.id],record,identity?.state,identity?.modeStatus,identity?.title,computed?.diagnostics[n.id],computed?.curves[n.id],computed?.vectors?.[n.id],deps,context.toolContext?.nnStatus,ui?.signature?.(n,context)])
  if(sig===el._sig && el._src===n.src)return
  el._sig=sig;el._src=n.src
  el.querySelectorAll('.compute-port').forEach(p=>p.remove())
@@ -151,14 +242,18 @@ export function renderNode(s,n,playing,computed=participates(n)?evaluateScene(s)
   if(focusKey!==undefined&&!active.isConnected)
     body.querySelector('[data-cursor-slider="'+CSS.escape(focusKey)+'"]')?.focus({preventScroll:true})
  }else if(n.type==='text'||n.type==='rect'){
-  if(n.type==='rect')box.style.background=n.color
-  else box.style.color=n.color
-  box.innerHTML='<div class="note-text">'+esc(n.text)+'</div>'
+  if(n.type==='rect'){
+   box.style.background=n.color
+   box.innerHTML='<div class="note-text">'+esc(n.text)+'</div>'
+  }else{
+   box.style.color=n.color
+   box.innerHTML='<div class="note-text">'+richTextHtml(n.text)+'</div>'
+  }
  }else if(n.type==='sticky'){
   box.style.background=n.color
   box.style.borderColor=mixHex(n.color,'#1e293b',0.15)
   box.innerHTML='<div class="cb-sticky-top" style="background:'+mixHex(n.color,'#0f172a',0.07)+'"></div>'+
-   '<div class="note-text cb-sticky-text">'+esc(n.text)+'</div>'+
+   '<div class="note-text cb-sticky-text">'+richTextHtml(n.text)+'</div>'+
    '<span class="cb-sticky-fold" aria-hidden="true" style="background:linear-gradient(135deg,'+mixHex(n.color,'#0f172a',0.2)+' 50%,rgba(255,255,255,0.78) 50%)"></span>'
  }else if(n.type==='callout'){
   const tone=CALLOUT_TONES[n.tone]??CALLOUT_TONES.note
@@ -173,7 +268,7 @@ export function renderNode(s,n,playing,computed=participates(n)?evaluateScene(s)
       '<button type="button" class="cb-callout-toggle" data-basic-edit="'+esc(n.id)+'" title="编辑备注" aria-label="编辑备注">'+ic('Pencil')+'</button>'+
       '<button type="button" class="cb-callout-toggle" data-basic-collapse="'+esc(n.id)+'" title="固定展开为卡片" aria-label="固定展开为卡片" aria-expanded="false">'+ic('Pin')+'</button>'+
      '</div>'+
-     '<div class="cb-callout-pop-body">'+esc(n.text)+'</div>'+
+     '<div class="cb-callout-pop-body">'+richTextHtml(n.text)+'</div>'+
     '</div>'
   }else{
    box.style.background=mixHex(accent,'#ffffff',0.93)
@@ -184,8 +279,48 @@ export function renderNode(s,n,playing,computed=participates(n)?evaluateScene(s)
     '<span class="cb-callout-badge" style="color:'+mixHex(accent,'#0f172a',0.18)+';background:'+hexRgba(accent,0.13)+'">'+esc(tone.label)+'</span>'+
     (customTitle?'<span class="cb-callout-title">'+esc(customTitle)+'</span>':'<span class="cb-callout-title cb-callout-spacer"></span>')+
     '<button type="button" class="cb-callout-toggle" data-basic-collapse="'+esc(n.id)+'" data-noexport title="收起为气泡" aria-label="收起为气泡" aria-expanded="true">'+ic('Minimize2')+'</button>'+
-    '</div><div class="note-text cb-callout-body">'+esc(n.text)+'</div>'
+    '</div><div class="note-text cb-callout-body">'+richTextHtml(n.text)+'</div>'
   }
+ }else if(n.type==='link'){
+  const accent=n.color||'#315cec'
+  const {host,displayUrl}=linkMeta(n.url)
+  const displayTitle=n.name&&n.name!=='链接'&&n.name!=='外部链接'?n.name:(host||n.url)
+  const desc=(n.text||'').trim()
+  box.style.borderLeftColor=accent
+  box.innerHTML='<div class="cb-link-card">'+
+   '<div class="cb-link-icon" style="color:'+accent+';background:'+hexRgba(accent,0.12)+'">'+ic('Link2')+'</div>'+
+   '<div class="cb-link-main">'+
+    '<a class="cb-ext-link cb-link-title" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(n.url)+'">'+esc(displayTitle)+'</a>'+
+    '<div class="cb-link-url" title="'+esc(n.url)+'">'+esc(displayUrl)+'</div>'+
+    (desc?'<div class="cb-link-desc">'+esc(desc)+'</div>':'')+
+   '</div>'+
+   '<div class="cb-link-actions" data-noexport>'+
+    '<a class="cb-ext-link cb-link-btn" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer" title="在新标签页打开" aria-label="在新标签页打开">'+ic('ExternalLink')+'</a>'+
+    '<button type="button" class="cb-link-btn" data-link-copy="'+esc(n.url)+'" title="复制链接" aria-label="复制链接">'+ic('Copy')+'</button>'+
+   '</div>'+
+  '</div>'
+ }else if(n.type==='code'){
+  const accent=n.color||'#315cec'
+  const langLabel=CODE_LANGS[n.lang]??'纯文本'
+  const title=n.name&&n.name!=='代码块'?n.name:(langLabel+' 代码片段')
+  const hl=parseHighlightLines(n.highlight)
+  const raw=String(n.text??'').replace(/\r\n/g,'\n')
+  const lines=raw.endsWith('\n')?raw.slice(0,-1).split('\n'):raw.split('\n')
+  box.style.borderTopColor=accent
+  box.innerHTML='<div class="cb-code-card">'+
+   '<div class="cb-code-head">'+
+    '<span class="cb-code-lang" style="color:'+mixHex(accent,'#0f172a',0.16)+';background:'+hexRgba(accent,0.12)+'">'+esc(langLabel)+'</span>'+
+    '<span class="cb-code-title" title="'+esc(title)+'">'+esc(title)+'</span>'+
+    '<div class="cb-code-actions" data-noexport>'+
+     (n.sourceUrl?'<a class="cb-ext-link cb-code-btn" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener noreferrer" title="打开源码出处" aria-label="打开源码出处">'+ic('ExternalLink')+'</a>':'')+
+     '<button type="button" class="cb-code-btn" data-code-copy="'+esc(n.id)+'" title="复制代码" aria-label="复制代码">'+ic('Copy')+'</button>'+
+    '</div>'+
+   '</div>'+
+   '<div class="cb-code-body">'+lines.map((line,i)=>{
+    const ln=i+1
+    return '<div class="cb-code-line'+(hl.has(ln)?' is-hl':'')+'"><span class="cb-code-ln" aria-hidden="true">'+ln+'</span><code class="cb-code-src">'+highlightCodeLine(line,n.lang)+'</code></div>'
+   }).join('')+'</div>'+
+  '</div>'
  }else if(n.type==='frame'){
   const lines=n.text.split('\n')
   const title=lines[0]?.trim()||n.name||'分区标题'
@@ -301,7 +436,7 @@ export function wires(s){
   if(e.kind==='visual'&&sel&&!a.locked&&!b.locked)relink=[start,end].map(([x,y],i)=>'<circle r="'+(6/s.viewport.zoom)+'" cx="'+x+'" cy="'+y+'" fill="white" stroke="#315cec" stroke-width="2" vector-effect="non-scaling-stroke" class="relink" data-end="'+(i?'to':'from')+'" data-id="'+e.id+'"/>').join('')
   const data=e.kind==='data',color=data?'#315cec':'#6b7e98'
   const input=data?(portSchema(b,s).inputs.find(p=>p.id===pb)?.label??pb):''
-  const origin=data&&a.type==='atg'?(portSchema(a,s).outputs.find(o=>o.id===pa)?.label??pa):'数据'
+  const origin=data&&(a.type==='atg'||toolDescriptor(a.type)?.group==='nn')?(portSchema(a,s).outputs.find(o=>o.id===pa)?.label??pa):'数据'
   const description=(data?origin+' → '+input:'')+(data&&e.label?' · ':'')+e.label
   // Narrow gaps on saved boards: shorten only autogenerated wire captions.
   const gap=end[0]-start[0]
@@ -316,11 +451,13 @@ export function wires(s){
 export function layers(s){
  $('count').textContent=s.nodes.length
  const query=$('search').value.trim().toLowerCase()
- const list=Array.from(s.nodes).reverse().filter(n=>[n.name,nodeIdentity(n,{scene:s})?.title,n.text,n.id,n.latex,n.expr,n.symbol,n.source].join(' ').toLowerCase().includes(query))
+ const list=Array.from(s.nodes).reverse().filter(n=>[n.name,nodeIdentity(n,{scene:s})?.title,n.text,n.url,n.lang,n.sourceUrl,n.id,n.latex,n.expr,n.symbol,n.source].join(' ').toLowerCase().includes(query))
  $('layers').innerHTML=list.map(n=>{
   const info=nodeIdentity(n,{scene:s}),firstLine=n.text?.split('\n')[0]?.trim()
   const title=['text','sticky','frame','divider'].includes(n.type)?firstLine||n.name:
    n.type==='callout'?(n.name&&n.name!=='备注'?n.name:firstLine||n.name):
+   n.type==='link'?(n.name&&n.name!=='链接'&&n.name!=='外部链接'?n.name:(linkMeta(n.url).host||n.url)):
+   n.type==='code'?(n.name&&n.name!=='代码块'?n.name:((CODE_LANGS[n.lang]||'代码')+' 代码片段')):
    info?.displayInstance?info.title+' · '+info.displayInstance:info?.title??n.name
   return '<div class="layer'+(s.selection.includes(n.id)?' selected':'')+(n.hidden?' invisible':'')+(n.group?' grouped':'')+'" data-layer="'+n.id+'"><button class="body" title="'+esc(title.slice(0,110))+'">'+icon(info?.id??n.type)+'<span>'+esc(title.slice(0,36))+'</span></button><button class="icon locate" title="定位">'+ic('Scan')+'</button><button class="icon lock '+(n.locked?'on':'')+'" title="'+(n.locked?'解锁':'锁定')+'">'+ic(n.locked?'Lock':'LockOpen')+'</button><button class="icon hide '+(n.hidden?'on':'')+'" title="'+(n.hidden?'显示':'隐藏')+'">'+ic(n.hidden?'EyeOff':'Eye')+'</button></div>'
  }).join('')||'<div class="muted" style="padding:9px 10px">'+(query?'没有匹配的对象':'新建的对象会出现在这里。')+'</div>'
@@ -351,6 +488,11 @@ export function inspect(s,computed=evaluateScene(s)){
   const ui=toolUI(n.type),context={scene:s,computed,esc,ic,field,cmd,cmds,computePanel:()=>portPanel(s,n,computed)}
   let sub=ui?.inspector?.(n,context)??portPanel(s,n,computed)
   if(n.type==='formula')sub='<small>LaTeX 排版 · 不参与计算</small>'
+  if(n.type==='link')sub+='<div class="cb-link-inspector-url">'+esc(n.url)+'</div><div class="cmds"><a class="cb-inspector-open" href="'+esc(n.url)+'" target="_blank" rel="noopener noreferrer">'+ic('ExternalLink')+'<span>打开外部链接</span></a><button type="button" data-link-copy="'+esc(n.url)+'">'+ic('Copy')+'复制</button></div>'
+  if(n.type==='code')sub+='<label class="cb-inline-field"><span>语言</span><select data-prop="lang" aria-label="编程语言">'+Object.entries(CODE_LANGS).map(([k,v])=>'<option value="'+k+'"'+(n.lang===k?' selected':'')+'>'+esc(v)+'</option>').join('')+'</select></label>'+
+   '<label class="cb-inline-field"><span>重点行</span><input data-prop="highlight" maxlength="120" aria-label="重点高亮行号" placeholder="如 2, 4-5" value="'+esc(n.highlight)+'"></label>'+
+   '<div class="cmds"><button type="button" data-code-copy="'+esc(n.id)+'">'+ic('Copy')+'复制代码</button>'+(n.sourceUrl?'<a class="cb-inspector-open" href="'+esc(n.sourceUrl)+'" target="_blank" rel="noopener noreferrer">'+ic('ExternalLink')+'<span>查看源码</span></a>':'')+'</div>'+
+   '<small>只读展示，不执行代码。可配合旁边数学卡与手写批注对照理解。</small>'
   if(['formula',...BASIC_EDIT_TYPES].includes(n.type))sub+=cmds(cmd('edit','编辑内容','Pencil'))
   if(n.type==='callout')sub+=toneRow(n.tone)+cmds(cmd('toggleCallout',n.collapsed?'固定展开为卡片':'收起为气泡',n.collapsed?'Pin':'Minimize2'))+'<small>气泡状态下鼠标悬浮即可展开预览，点图钉可常驻展开。</small>'
   if(n.type==='frame')sub+='<label class="cb-inline-field"><span>边框样式</span><select data-prop="style" aria-label="边框样式"><option value="dashed"'+(n.style==='dashed'?' selected':'')+'>虚线</option><option value="solid"'+(n.style==='solid'?' selected':'')+'>实线</option></select></label>'

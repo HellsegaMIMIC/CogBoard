@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 2,
+  "docId": "doc-bca8bbab-a4a7",
+  "title": "灯亮不亮：写规则与学规则",
+  "revision": 0,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 1
+  },
+  "nodes": [
+    {
+      "id": "n-8fbe0d19-f4ee",
+      "type": "nnDataset",
+      "x": 0,
+      "y": 30,
+      "w": 436,
+      "h": 375,
+      "name": "合格／复检的标注",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "features": [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "targets": [
+          [
+            0
+          ],
+          [
+            0
+          ],
+          [
+            1
+          ],
+          [
+            0
+          ]
+        ],
+        "split": [
+          "train",
+          "train",
+          "train",
+          "validation"
+        ]
+      }
+    },
+    {
+      "id": "n-a1896f16-1272",
+      "type": "nnNetwork",
+      "x": 0,
+      "y": 530,
+      "w": 410,
+      "h": 380,
+      "name": "模型：单个神经元",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "inputSize": 2,
+        "layers": [
+          {
+            "size": 1,
+            "activation": "sigmoid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "n-3303fadd-e448",
+      "type": "nnTrainer",
+      "x": 560,
+      "y": 165,
+      "w": 432,
+      "h": 474,
+      "name": "训练与检查点",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "settings": {
+          "learningRate": 0.2,
+          "optimizer": "sgd",
+          "loss": "bce",
+          "seed": 42
+        },
+        "sampleIndex": 3,
+        "runSteps": 15
+      }
+    },
+    {
+      "id": "n-e09a4d58-99ba",
+      "type": "nnGraph",
+      "x": 1120,
+      "y": 0,
+      "w": 463,
+      "h": 405,
+      "name": "追踪这条样本",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "direction": "forward",
+        "stage": 0
+      }
+    },
+    {
+      "id": "n-47f57918-7a5f",
+      "type": "nnProbe",
+      "x": 1120,
+      "y": 520,
+      "w": 370,
+      "h": 317,
+      "name": "观察第一层的权重梯度",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "config": {
+        "path": "layers.0.weightGradient"
+      }
+    },
+    {
+      "id": "n-6aeef9c2-4960",
+      "type": "externalPlot",
+      "x": 560,
+      "y": 675,
+      "w": 468,
+      "h": 355,
+      "name": "训练与验证损失",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec"
+    },
+    {
+      "id": "n-13c90993-9dec",
+      "type": "sticky",
+      "x": 0,
+      "y": 1060,
+      "w": 393,
+      "h": 220,
+      "name": "可删除的讲解",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fff3b0",
+      "text": "规则是「合格且不需复检」。先猜第 4 行；只训练前 3 行，留意验证损失可能不随训练损失下降。把第 4 行改为训练再比较；它已经不是独立验证。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-95b29782-84d8",
+      "from": "n-8fbe0d19-f4ee.dataset",
+      "to": "n-3303fadd-e448.dataset",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-b016b15b-faca",
+      "from": "n-a1896f16-1272.network",
+      "to": "n-3303fadd-e448.network",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-4ff5e510-0ee6",
+      "from": "n-3303fadd-e448.trace",
+      "to": "n-e09a4d58-99ba.trace",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-03f90c79-ba53",
+      "from": "n-3303fadd-e448.trace",
+      "to": "n-47f57918-7a5f.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "e-b384c7d9-b580",
+      "from": "n-3303fadd-e448.series",
+      "to": "n-6aeef9c2-4960.seriesA",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

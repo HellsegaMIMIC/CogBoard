@@ -145,18 +145,19 @@ function installPython(explicit) {
 }
 
 function checkAssets() {
-  const missing=['mathjs/lib/browser/math.js','katex/dist/katex.min.js','lucide/dist/umd/lucide.min.js']
-    .filter(name=>!existing(join(app,'node_modules',name)));
+  const missing=[['mathjs/lib/browser/math.js','mathjs.js'],['katex/dist/katex.min.js','katex/katex.min.js'],['lucide/dist/umd/lucide.min.js','lucide.js']]
+    .filter(([npm,bundled])=>!existing(join(app,'node_modules',npm))&&!existing(join(app,'public','vendor',bundled))).map(x=>x[0]);
   if(missing.length) throw Error('Browser engine dependencies missing: '+missing.join(', ')+'. Run Install-MathBoard.cmd.');
   console.log('Browser engine assets present.');
 }
 
 export function parseArgs(args, env=process.env) {
   if(args.length===0) return {mode:'install',python:env.MB_INSTALL_PYTHON || null};
-  if(args.length===1 && ['--check','--torch','--check-torch','--browser-only','--start-check'].includes(args[0]))
-    return {mode:args[0].slice(2),python:null};
+  if(args.length===1 && ['--check','--torch','--check-torch','--browser-only','--start-check','--install-training'].includes(args[0]))
+    return {mode:args[0].slice(2),python:args[0]==='--install-training'?env.MB_INSTALL_PYTHON || null:null};
   if(args.length===2 && args[0]==='--python' && args[1]) return {mode:'install',python:args[1]};
-  throw Error('Use no arguments, --python "absolute python.exe", --check, --check-torch, or --browser-only.');
+  if(args.length===3 && args[0]==='--install-training' && args[1]==='--python' && args[2])return {mode:'install-training',python:args[2]};
+  throw Error('Use no arguments, --python "absolute python.exe", --check, --check-torch, --install-training, or --browser-only.');
 }
 
 function locked(fn) {
@@ -195,6 +196,23 @@ function main(args) {
         if(Number.isSafeInteger(pid) && pid>0) {process.kill(pid,0);busy=true;}
       } catch(e) { if(e.code==='EPERM') busy=true; }
       if(busy) throw Error('Stop this project instance before installing or replacing dependencies.');
+    }
+    if(mode==='install-training'){
+      const portableState=join(app,'..','data','runtime','state.json');
+      let active=false;
+      if(existsSync(portableState)){
+        try{
+          const {pid}=JSON.parse(readFileSync(portableState,'utf8'));
+          if(Number.isSafeInteger(pid)&&pid>0){process.kill(pid,0);active=true}
+        }catch(e){if(e.code==='EPERM')active=true}
+      }
+      if(active)throw Error('Stop this CogBoard instance through its portable Stop launcher before installing Python.');
+      checkAssets();
+      installPython(python);
+      run(venvPython,['-I','-m','pip','install','--disable-pip-version-check','--only-binary=:all:','-r',join(app,'python','requirements-torch.txt')],'Optional CPU Torch install',{timeout:900_000});
+      diagnostic(venvPython,{torch:true});
+      console.log('CPU Torch verified for CogBoard. Restart this CogBoard instance.');
+      return;
     }
     if(mode==='torch') {
       if(!compatible(minimalProbe(venvPython))) throw Error('Install the core environment first (Install-MathBoard.cmd).');

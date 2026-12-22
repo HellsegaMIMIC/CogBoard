@@ -18,8 +18,9 @@ const packList=Object.freeze([
  {id:'circuit',title:'电路与电子',icon:'CircuitBoard',main:true,ids:['rc','waveform']},
  {id:'external',title:'信号与测量',icon:'Activity',main:true,ids:['waveform','externalSource','externalPlot']},
  {id:'tensor',title:'张量与推理',icon:'Boxes',main:true,ids:commands.filter(d=>d.variant).map(d=>d.id)},
+ {id:'learning',title:'数据与神经网络',icon:'Network',ids:['nnDataset','nnNetwork','nnTrainer','nnGraph','nnProbe']},
  {id:'circuitLab',title:'模型与 3D 视图',icon:'Cpu',ids:['circuitBench','circuit3d']},
- {id:'basics',title:'白板基础',icon:'PenLine',ids:['select','pan','ink','connect','text','sticky','callout','rect','ellipse','diamond','arrow','frame','divider','image','formula']},
+ {id:'basics',title:'白板基础',icon:'PenLine',ids:['select','pan','ink','connect','text','sticky','callout','link','code','rect','ellipse','diamond','arrow','frame','divider','image','formula']},
  {id:'example',title:'开发示例',icon:'FlaskConical',ids:['double']}
 ].map(p=>Object.freeze({...p,ids:Object.freeze(p.ids)})))
 const packOf=id=>packList.find(p=>p.id===id)
@@ -56,7 +57,7 @@ export function searchTools({text='',role='',pack=''}={}){
 }
 const hint={
  select:'选中、移动或缩放',pan:'拖动画布',ink:'在白板上手写',connect:'连接两个对象',
- text:'记下想法',sticky:'彩色便利贴，随手记想法',callout:'悬浮展开的小气泡批注',rect:'框出重点',ellipse:'起止节点或重点圈选',diamond:'流程图判断或条件框',frame:'划分白板区域的标题画框',divider:'切分章节的水平分割线',arrow:'指向关键位置',image:'放入本机图片',formula:'排版 LaTeX 公式',
+ text:'记下想法',sticky:'彩色便利贴，随手记想法',callout:'悬浮展开的小气泡批注',link:'可一键打开的外部网址卡片',code:'带语法高亮与行号的只读代码卡',rect:'框出重点',ellipse:'起止节点或重点圈选',diamond:'流程图判断或条件框',frame:'划分白板区域的标题画框',divider:'切分章节的水平分割线',arrow:'指向关键位置',image:'放入本机图片',formula:'排版 LaTeX 公式',
  scalar:'定义可复用的数值',function:'输入函数表达式',matrix:'填写矩阵元素',vector:'填写行向量或列向量',
  calculation:'矩阵与向量运算',science:'求导、积分与梯度',functionPlot:'画曲线，查看坐标',vectorPlot:'对比变换前后的向量',
  rc:'调初态，读 2×1 电压向量',waveform:'导入带单位的 CSV',circuitBench:'看 LTspice 原理图与基准曲线',circuit3d:'旋转查看元件布局',
@@ -64,7 +65,8 @@ const hint={
  T1:'编辑张量或查看切片',T2:'生成允许的索引组合',T3:'沿指定轴收缩两个张量',
  T4:'测量点集的凸包','T4-points':'添加或移动坐标点','T4-cost':'计算分组后的加权成本',
  T5:'沿指定轴做线性变换',T6:'比较实数与 p 进度量',T7:'对比两个序列的增长','T7-budget':'计算份数和成本条件',
- T8:'检查张量分解误差','T8-theorem':'核查平面或秩条件',T9:'追踪结论依赖的前提'
+ T8:'检查张量分解误差','T8-theorem':'核查平面或秩条件',T9:'追踪结论依赖的前提',
+ nnDataset:'编辑样本与训练/验证划分',nnNetwork:'配置多层全连接网络结构',nnTrainer:'单步或连续运行本机 PyTorch 训练',nnGraph:'查看数据依赖与前向/反向轨迹',nnProbe:'读取并转发标量、向量或梯度字段'
 }
 const previews={
  external:'<svg viewBox="0 0 184 60" aria-hidden="true"><path class="grid" d="M9 10H59V47H9ZM103 10H174V47H103ZM108 40H169M108 16V40"/><circle cx="30" cy="28" r="6"/><path class="stroke" d="M61 29H101M93 23L101 29 93 35M112 39Q128 23 139 31T166 20"/><circle cx="169" cy="20" r="2.6"/></svg>',
@@ -141,6 +143,8 @@ export function workspaceUI(ic,esc){
   const links=pack?.id==='circuit'?
    '<nav class="mb-pack-links" aria-label="电路工具的相关入口">'+toPack('circuitLab','模型与 3D 视图','Cpu')+toPack('external','信号与测量','Activity')+toExperiments('circuit','查看电路实验（含 PLC 续流）')+'</nav>':
    pack?.id==='circuitLab'?'<nav class="mb-pack-links" aria-label="模型与视图的相关入口">'+toPack('circuit','电路与电子','CircuitBoard')+toExperiments('circuit','查看电路实验（含 PLC 续流）')+'</nav>':
+   pack?.id==='math'?'<nav class="mb-pack-links" aria-label="数学工具的相关入口">'+toPack('learning','数据与神经网络','Network')+'</nav>':
+   pack?.id==='learning'?'<nav class="mb-pack-links" aria-label="神经网络工具的相关入口">'+toPack('math','数学与计算','ChartSpline')+toExperiments('神经网络与数据','查看神经网络实验')+'</nav>':
    pack?.id==='tensor'?'<nav class="mb-pack-links" aria-label="张量工具的相关入口">'+toExperiments('tensor','查看张量实验')+'</nav>':
    pack?.id==='external'?'<nav class="mb-pack-links" aria-label="信号工具的相关入口">'+toExperiments('信号与外部仿真','查看信号实验')+'</nav>':''
   const toolRows=ids=>'<div class="mb-tool-result-grid">'+ids.map(command).filter(Boolean).map(d=>row(d)).join('')+'</div>'
@@ -161,7 +165,7 @@ export function workspaceUI(ic,esc){
    '<section id="toolBrowse">'+(pack?
     packContents+links:
     '<div class="mb-pack-grid mb-pack-external-grid">'+packList.filter(p=>p.main).map(card).join('')+'</div><div class="mb-minor-packs">'+
-      packList.filter(p=>p.id==='basics'||p.id==='example').map(p=>'<button data-pack-open="'+p.id+'">'+ic(p.icon)+'<span>'+esc(p.title)+'</span></button>').join('')+'</div>')+
+      ['learning','basics','example'].map(id=>packOf(id)).filter(Boolean).map(p=>'<button data-pack-open="'+p.id+'">'+ic(p.icon)+'<span>'+esc(p.title)+'</span></button>').join('')+'</div>')+
    '</section><section id="toolMatches" hidden><h3>搜索结果 <span id="toolMatchCount" aria-live="polite"></span></h3><div class="mb-tool-result-grid" id="toolMatchRows"></div><p id="toolSearchEmpty" hidden>没有匹配的工具。</p></section>'+
    '</section>'
  }

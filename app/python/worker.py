@@ -34,7 +34,7 @@ if __name__ == "__main__":
 
 PACKAGES = {"NumPy": "numpy", "SymPy": "sympy", "SciPy": "scipy", "PyTorch": "torch"}
 ENGINE = {"exact": "SymPy", "differentiate": "SymPy", "symbolicDet": "SymPy",
-          "solve": "NumPy", "leastSquares": "NumPy", "integrate": "SciPy", "gradient": "PyTorch"}
+          "solve": "NumPy", "leastSquares": "NumPy", "integrate": "SciPy", "gradient": "PyTorch", "nnRun": "PyTorch"}
 ALLOWED = {
     "exact": {"source", "variables", "point"},
     "differentiate": {"source", "variable", "variables", "point"},
@@ -42,6 +42,7 @@ ALLOWED = {
     "solve": {"rows", "rhs"}, "leastSquares": {"rows", "rhs"},
     "integrate": {"source", "variable", "lower", "upper"},
     "gradient": {"source", "variables", "point"},
+    "nnRun": {"network", "dataset", "settings", "checkpoint", "steps", "sampleIndex"},
 }
 NUM = re.compile(r"(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?")
 NAME = re.compile(r"[a-zA-Z][a-zA-Z_0-9]{0,31}")
@@ -666,6 +667,9 @@ def process(req):
             result = numpy_system(op, inputs)
         elif engine == "SciPy":
             result = integrate(inputs)
+        elif op == "nnRun":
+            from nn_tasks import training_job
+            result = training_job(inputs)
         else:
             result = gradient(inputs)
         # Successful traces identify the actual imported module, not only installed metadata.

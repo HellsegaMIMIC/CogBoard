@@ -383,7 +383,7 @@ export function createLtspiceWorkspace(workspaceDir){
      const rawBytes=await boundedFile(join(dir,base+'.raw'),LIMITS.nativeBytes,'ASCII RAW');
      const logBytes=await boundedFile(join(dir,base+'.log'),LIMITS.logBytes,'LOG');
      parsed=parseLtspiceGenericBatch(rawBytes,{maxPoints:1200,maxChannels:16});
-     const logged=parseLtspiceGenericLog(logBytes);
+     const logged=parseLtspiceGenericLog(logBytes,netBytes);
      // Map default probes (.plt or .save) to parsed channel IDs
      const bySpice=new Map(parsed.channels.map(c=>[c.spice.toLowerCase(),c.id]));
      let defaultProbes=(prepared.defaultProbes??[]).map(p=>bySpice.get(p.toLowerCase())).filter(Boolean);

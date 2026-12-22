@@ -1,7 +1,7 @@
 import {portSchema,evaluateScene,participates} from './compute.js'
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const opt=(v,t,c)=>'<option value="'+esc(v)+'"'+(v===c?' selected':'')+'>'+esc(t)+'</option>'
-const kind=o=>o.shape?.join(' × ')||({scalar:'标量',matrix:'矩阵',vector:'向量',function:'函数',points:'坐标点',conditions:'条件',series:'时间序列'})[o.type]||o.type
+const kind=o=>o.shape?.join(' × ')||({scalar:'标量',matrix:'矩阵',vector:'向量',function:'函数',points:'坐标点',conditions:'条件',series:'采样序列','nn-dataset':'数据集','nn-network':'网络规格','nn-trace':'运算追踪'})[o.type]||o.type
 function choices(s,n,p,r,current){
  const out=[]
  for(const o of s.nodes){

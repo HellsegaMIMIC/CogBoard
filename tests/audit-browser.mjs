@@ -510,7 +510,8 @@ async function verifyHighlights(){
     }
     await page.screenshot({path:join(out,'tools-'+(i+1)+'.png')});
    }
-   assert.equal(await page.locator('.coLocate .coTools svg').count(),checked.length);
+   const hiddenCount=Math.max(0,groups.length-10)*4;
+   assert.equal(await page.locator('.coLocate .coTools svg').count(),checked.length-hiddenCount);
    assert.doesNotMatch(await page.locator('#coTimeline').innerText(),/第\s*\d+\s*轮/);
    await writeFile(join(out,'tool-rounds.json'),JSON.stringify(await read(page)));
    await apply([{op:'connect',id:'data-path',kind:'data',from:'matrix.value',to:'vectorPlot.matrix'},
@@ -518,6 +519,8 @@ async function verifyHighlights(){
    for(const id of ['visual-path','data-path'])await page.locator('#wire [data-id="'+id+'"] .round-tag').waitFor({state:'attached',timeout:3000});
    assert.equal(await page.locator('.coRound').count(),10);
    await page.locator('#coTimeline').getByText('更早的更改').click();
+   assert.equal(await page.locator('.coRound').count(),groups.length+1);
+   assert.equal(await page.locator('.coLocate .coTools svg').count(),checked.length+1);
    await page.locator('[data-round="1"] .coLocate').hover();
    assert.equal(await el(page,groups[0][0].id).getAttribute('data-co-age'),'0');
    await page.locator('[data-round="1"] .coLocate').click();

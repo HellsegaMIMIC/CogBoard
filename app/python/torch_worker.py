@@ -1,4 +1,4 @@
-"""Private loopback service worker for bounded, sequential CPU autograd.
+"""Private loopback service worker for bounded, sequential CPU autograd and educational training.
 The only cross-job state is the imported runtime and its native-library caches.
 No task or tensor is retained after a response. No arbitrary module or code input.
 """
@@ -52,7 +52,7 @@ for _ in range(MAX_JOBS):
         sys.exit(2)
     try:
         req = json.loads(raw)
-        if not isinstance(req, dict) or req.get("operation") != "gradient":
+        if not isinstance(req, dict) or req.get("operation") not in ("gradient", "nnRun"):
             sys.exit(2)
     except (ValueError, RecursionError):
         sys.exit(2)

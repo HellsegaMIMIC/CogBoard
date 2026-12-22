@@ -131,13 +131,41 @@ try {
   assert.equal(await page.locator('.home-card', { hasText: '电路草稿 · RC 仿真' }).count(), 0)
   console.log('PASS 5: delete with confirmation removes board cleanly')
 
-  // 6. Built-in courses stay directly inside Home (#examplesCatalog) with all 34 courses & real SVG thumbnails!
+  // 6. Built-in courses stay directly inside Home (#examplesCatalog) with all 52 courses & real SVG thumbnails!
   await page.locator('#examples').click()
   await page.locator('#examplesCatalog').waitFor()
   const courseCards = await page.locator('#examplesCatalog .home-course-card').count()
-  assert.equal(courseCards, 34, 'Expected all 34 built-in courses inside Home')
+  assert.equal(courseCards, 52, 'Expected all 52 built-in courses inside Home')
   const courseSvgs = await page.locator('#examplesCatalog .home-course-card .home-thumb svg').count()
-  assert.equal(courseSvgs, 34, 'Expected all 34 built-in courses to render SVG thumbnails')
+  assert.equal(courseSvgs, 52, 'Expected all 52 built-in courses to render SVG thumbnails')
+
+  // Verify dedicated 大模型与 GPT category pill filters to 18 Karpathy/modern courses across 3 subgroups
+  await page.locator('[data-course-cat="llm"]').click()
+  assert.equal(await page.locator('#examplesCatalog .home-course-group').count(), 3, 'Expected 3 Karpathy subgroups (GPT + nanochat + modern)')
+  assert.equal(await page.locator('#examplesCatalog .home-course-card').count(), 18, 'Expected 18 courses in llm category')
+  if (shotDir) await page.screenshot({ path: join(shotDir, '02-home-courses-llm.png') })
+
+  // Open AK-00 and verify its 3 clickable external link cards render cleanly
+  await page.locator('#examplesCatalog .home-course-card', { hasText: '卡帕西 00' }).click()
+  await page.locator('#homeOverlay').waitFor({ state: 'hidden' })
+  await page.waitForFunction(() => window.mathboard?.read().docId === 'course-AK-00')
+  assert.equal(await page.locator('.node[data-type="link"] a.cb-link-title').count(), 3, 'Expected 3 clickable link cards on AK-00')
+  if (shotDir) await page.screenshot({ path: join(shotDir, '04-ak00-board.png') })
+  await page.locator('#docs').click()
+  await page.locator('#homeOverlay:not([hidden])').waitFor()
+  await page.locator('#examples').click()
+  await page.locator('[data-course-cat="llm"]').click()
+  for (const num of ['15', '16', '17']) {
+    await page.locator('#examplesCatalog .home-course-card', { hasText: '卡帕西 ' + num }).click()
+    await page.locator('#homeOverlay').waitFor({ state: 'hidden' })
+    await page.waitForFunction(k => window.mathboard?.read().docId === 'course-AK-' + k, num)
+    assert.ok(await page.locator('.node[data-id="detail2"] .cb-callout-pop a.cb-ext-link').count() >= 3, 'Expected clickable links on AK-' + num)
+    await page.locator('#docs').click()
+    await page.locator('#homeOverlay:not([hidden])').waitFor()
+    await page.locator('#examples').click()
+    await page.locator('[data-course-cat="llm"]').click()
+  }
+  await page.locator('[data-course-cat="all"]').click()
   if (shotDir) await page.screenshot({ path: join(shotDir, '02-home-courses-thumbs.png') })
 
   // Open a PLCdev circuit course (f02) and verify deterministic course-* docId + unified 课程 badge in Recent!
@@ -162,7 +190,7 @@ try {
   await page.locator('#homeOverlay:not([hidden])').waitFor()
   await page.keyboard.press('Escape')
   await page.locator('#homeOverlay').waitFor({ state: 'hidden' })
-  console.log('PASS 6: all 34 courses render SVG thumbnails & unified course badge; card click / Alt+H / Esc work')
+  console.log('PASS 6: all 52 courses render SVG thumbnails, llm category (18 / 3 groups) & AK-00 links & AK-15–17, unified course badge; card click / Alt+H / Esc work')
 
   assert.deepEqual(errors, [], 'Unexpected console/page errors: ' + errors.join('; '))
   console.log('ALL HOME BROWSER CHECKS PASSED')

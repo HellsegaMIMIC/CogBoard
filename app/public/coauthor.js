@@ -40,7 +40,9 @@ export function mountCoauthor({$,getSummary,getState,getEditScope,element,ic,too
  function shortName(n){
    const first=(n.text||'').split(/\r?\n/).map(t=>t.trim()).find(Boolean)??''
    const label=['text','sticky','frame','divider'].includes(n.type)?(first||n.name):
-     n.type==='callout'?(n.name&&n.name!=='备注'?n.name:first||n.name):n.name
+     n.type==='callout'?(n.name&&n.name!=='备注'?n.name:first||n.name):
+     n.type==='link'?(n.name&&n.name!=='链接'&&n.name!=='外部链接'?n.name:n.url):
+     n.type==='code'?(n.name&&n.name!=='代码块'?n.name:n.lang+' 代码'):n.name
    return String(label||n.type).slice(0,40)
  }
  function context(){

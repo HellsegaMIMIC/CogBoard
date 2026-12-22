@@ -51,7 +51,15 @@ function cardStyle(n) {
   if (n.type === 'callout') {
     return { fill: '#94a3b8', stroke: '#64748b' };
   }
-  if (['circuitBench', 'externalPlot', 'waveform', 'rc', 'circuit3d'].includes(n.type)) {
+  if (n.type === 'link') {
+    const accent = raw.startsWith('#') ? raw : '#315cec';
+    return { fill: '#ffffff', stroke: '#cbd5e1', bar: '#cbd5e1', accent };
+  }
+  if (n.type === 'code') {
+    const accent = raw.startsWith('#') ? raw : '#315cec';
+    return { fill: '#fafbfd', stroke: '#cbd5e1', bar: '#cbd5e1', accent };
+  }
+  if (['circuitBench', 'externalPlot', 'waveform', 'rc', 'circuit3d', 'nnDataset', 'nnNetwork', 'nnTrainer', 'nnGraph', 'nnProbe'].includes(n.type)) {
     return { fill: '#ffffff', stroke: '#cbd5e1', bar: '#cbd5e1', accent: '#64748b', wave: '#0d9488' };
   }
   if (['formula', 'matrix', 'plot', 'atg'].includes(n.type)) {
@@ -151,7 +159,21 @@ export function renderBoardThumb(scene) {
     const r = Math.min(12, Math.min(w, h) * 0.12);
     parts.push(`<rect x="${n.x}" y="${n.y}" width="${w}" height="${h}" rx="${r}" fill="${st.fill}" stroke="${st.stroke}" stroke-width="${sw}"/>`);
 
-    if (['circuitBench', 'externalPlot', 'waveform', 'rc', 'circuit3d'].includes(n.type)) {
+    if (n.type === 'link') {
+      parts.push(`<rect x="${n.x}" y="${n.y}" width="${Math.max(4, sw * 2.5)}" height="${h}" rx="${sw}" fill="${st.accent || '#315cec'}" opacity="0.82"/>`);
+      const pad = Math.min(18, w * 0.08);
+      const barH = Math.max(sw * 2.2, Math.min(9, h * 0.12));
+      parts.push(`<rect x="${n.x + pad + sw * 2}" y="${n.y + h * 0.28}" width="${Math.max(12, w * 0.56)}" height="${barH}" rx="${barH / 2}" fill="#334155" opacity="0.58"/>`);
+      parts.push(`<rect x="${n.x + pad + sw * 2}" y="${n.y + h * 0.56}" width="${Math.max(12, w * 0.40)}" height="${barH * 0.72}" rx="${barH / 2}" fill="#2563eb" opacity="0.45"/>`);
+    } else if (n.type === 'code') {
+      parts.push(`<rect x="${n.x}" y="${n.y}" width="${w}" height="${Math.max(4, sw * 2.5)}" rx="${sw}" fill="${st.accent || '#315cec'}" opacity="0.82"/>`);
+      const pad = Math.min(20, w * 0.06);
+      const barH = Math.max(sw * 1.9, Math.min(8, h * 0.08));
+      const y0 = n.y + h * 0.30;
+      parts.push(`<rect x="${n.x + pad}" y="${y0}" width="${Math.max(18, w * 0.52)}" height="${barH}" rx="${barH / 2}" fill="#7c3aed" opacity="0.45"/>`);
+      parts.push(`<rect x="${n.x + pad + w * 0.04}" y="${y0 + h * 0.22}" width="${Math.max(18, w * 0.68)}" height="${barH}" rx="${barH / 2}" fill="#d97706" opacity="0.42"/>`);
+      parts.push(`<rect x="${n.x + pad}" y="${y0 + h * 0.44}" width="${Math.max(18, w * 0.44)}" height="${barH}" rx="${barH / 2}" fill="#2563eb" opacity="0.40"/>`);
+    } else if (['circuitBench', 'externalPlot', 'waveform', 'rc', 'circuit3d'].includes(n.type)) {
       const pad = Math.min(14, w * 0.08);
       const topH = Math.max(sw * 2.4, Math.min(12, h * 0.11));
       parts.push(`<rect x="${n.x + pad}" y="${n.y + pad}" width="${w * 0.38}" height="${topH}" rx="${topH / 2}" fill="#cbd5e1"/>`);

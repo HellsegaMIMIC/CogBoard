@@ -2,7 +2,7 @@
 export const workspaceStorage='mathboard.arch.workspace.v1'
 const base=['select','pan','ink','text','connect']
 export const presets=Object.freeze({
- notes:{title:'纯笔记',ids:['select','pan','ink','text','sticky','callout','connect','rect','image']},
+ notes:{title:'纯笔记',ids:['select','pan','ink','text','sticky','callout','link','code','connect','rect','image']},
  functions:{title:'函数研究',ids:[...base,'formula','scalar','function','functionPlot']},
  circuit:{title:'电路研究',ids:[...base,'rc','vectorPlot','waveform']}
 })

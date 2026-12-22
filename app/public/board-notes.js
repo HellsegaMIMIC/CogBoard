@@ -24,9 +24,11 @@ export function boardNotes(scene,{ids,offset=0,limit=80}={}){
     rows.push({kind:'annotation',id:a.id,annotationKind:a.kind,text:a.text})
   }
  }
- const noteTypes=['text','rect','sticky','callout','frame','ellipse','diamond','divider']
+ const noteTypes=['text','rect','sticky','callout','link','code','frame','ellipse','diamond','divider']
  for(const n of scene.nodes)if(!n.hidden&&(!only||only.has(n.id))&&noteTypes.includes(n.type)){
-  const body=n.type==='callout'&&n.name&&n.name!=='备注'?[n.name,n.text].filter(text).join('：'):n.text
+  const body=n.type==='callout'&&n.name&&n.name!=='备注'?[n.name,n.text].filter(text).join('：'):
+   n.type==='link'?[n.name&&n.name!=='链接'&&n.name!=='外部链接'?n.name:'',n.url,n.text].filter(text).join(' · '):
+   n.type==='code'?[n.name&&n.name!=='代码块'?n.name:'','['+n.lang+']',n.text].filter(text).join('\n'):n.text
   if(text(body))rows.push({kind:n.type,id:n.id,text:body})
  }
  const notes=[]

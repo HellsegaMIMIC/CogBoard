@@ -77,6 +77,22 @@ const rectangular=x=>!vector(x)?x.value:x.orientation==='row'?[x.value]:x.value.
 const asVector=(matrix,orientation)=>({type:'vector',value:matrix.flat(),orientation});
 function evaluate(op,a,b) {
   switch(op) {
+    case 'softmaxRows': {
+      if(a.type!=='matrix')fail('TYPE','逐行 Softmax 需要矩阵数据');
+      if(a.unit&&a.unit!=='1')fail('UNIT','指数的输入须为无量纲');
+      // Subtract each maximum before exponentiation, including large logits.
+      return {type:'matrix',value:a.value.map(row=>{
+        const pivot=invoke('max',row), exp=invoke('map',invoke('subtract',row,pivot),x=>invoke('exp',x));
+        return invoke('divide',exp,invoke('sum',exp));
+      })};
+    }
+    case 'correlate1d': {
+      if(!vector(a)||!vector(b))fail('TYPE','一维互相关需要信号与卷积核两个向量');
+      const length=a.value.length-b.value.length+1;
+      if(length<1)fail('SHAPE','有效窗口模式下，卷积核不能比信号长');
+      return {type:'vector',orientation:a.orientation,
+        value:Array.from({length},(_,i)=>invoke('dot',a.value.slice(i,i+b.value.length),b.value))};
+    }
     case 'transpose': {
       if(scalar(a)) fail('TYPE','转置需要矩阵或向量');
       const result=invoke('transpose',rectangular(a));
@@ -131,8 +147,8 @@ function evaluate(op,a,b) {
   }
 }
 
-const unary=new Set(['transpose','determinant']);
-const supported=new Set([...unary,'add','scale','multiply','dot','outer']);
+const unary=new Set(['transpose','determinant','softmaxRows']);
+const supported=new Set([...unary,'add','scale','multiply','dot','outer','correlate1d']);
 export function computeRequest(request={}) {
   const {operation,inputs,precision='approx',requestId,revision}=request;
   const scope={...engineInfo,operation,requestId,revision,precision};
