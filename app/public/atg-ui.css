@@ -1,27 +1,28 @@
 /* Tool cards are native MathBoard objects. Measurements are world pixels.
    The board's camera supplies the only zoom. No global button/table overrides. */
 .node[data-type="atg"] .sheet{display:flex;flex-direction:column}
-.node[data-type="atg"] .node-title{height:37px;flex:none;padding:0 13px;gap:8px;letter-spacing:.01em;background:#fafbfd}
-.node[data-type="atg"] .node-title>b{color:#315cec;font:700 12px/1.4 ui-monospace,monospace}
+.node[data-type="atg"] .node-title{height:37px;flex:none;padding:0 13px;gap:8px;letter-spacing:.01em;background:#fafcff}
+.node[data-type="atg"] .node-title>b{color:#2563eb;font:700 12px/1.4 ui-monospace,monospace}
 .node[data-type="atg"] .node-title>span{font-size:14px}
 .atg-body{position:relative;flex:auto;width:100%;min-height:0;overflow:hidden;display:flex;flex-direction:column}
 .atg-scroll{
- --au-0:#2255be;--au-1:#007866;--au-2:#9b4e09;--au-3:#784cbe;--au-4:#aa2851;
- --au-bg:#f2f6fd;--au-line:#dce4f0;--au-rule:#ccd8eb;--au-muted:#506484;
- color:#142541;min-height:0;flex:auto;display:flex;flex-direction:column;gap:7px;
- padding:10px 13px 12px;overflow:auto;scrollbar-color:#c5d3e7 transparent;scrollbar-width:thin;overscroll-behavior:contain;
+ --au-0:#2563eb;--au-1:#0d9488;--au-2:#d97706;--au-3:#7c3aed;--au-4:#e11d48;
+ --au-bg:#f8fafc;--au-line:#dbe6f2;--au-rule:#cbd5e1;--au-muted:#64748b;
+ background:linear-gradient(180deg,#fafcff 0%,#ffffff 100%);
+ color:#0f172a;min-height:0;flex:auto;display:flex;flex-direction:column;gap:7px;
+ padding:10px 13px 12px;overflow:auto;scrollbar-color:#cbd5e1 transparent;scrollbar-width:thin;overscroll-behavior:contain;
  font-size:13px;font-variant-numeric:tabular-nums;line-height:1.44;overflow-wrap:anywhere;
 }
 .atg-scroll>*{flex-shrink:0;min-width:0;max-width:100%}
 .atg-scroll p{margin:7px 0}
 .atg-scroll button,.atg-scroll input,.atg-scroll select,.atg-scroll textarea{
- line-height:1.3;min-height:26px;border:1px solid var(--au-line);border-radius:6px;
- background:#fff;padding:4px 7px;max-width:100%;color:#213957;letter-spacing:0;white-space:normal;
+ line-height:1.3;min-height:26px;border:1px solid var(--au-rule);border-radius:7px;
+ background:#fff;padding:4px 8px;max-width:100%;color:#334155;letter-spacing:0;white-space:normal;
 }
-.atg-scroll button{font-size:12.5px;flex-shrink:1;min-width:0;font-weight:550}
-.atg-scroll button:hover:not(:disabled){border-color:#9ab0ed;color:#1540a5;background:#eef4ff}
-.atg-scroll button[aria-pressed="true"],.atg-scroll button.au-active{background:#e9f0ff;border-color:#b6caf7;color:#1945af}
-.atg-scroll button.au-primary{background:#2659cc;border-color:#2659cc;color:white}
+.atg-scroll button{font-size:12.5px;flex-shrink:1;min-width:0;font-weight:550;transition:background-color .14s ease,border-color .14s ease,color .14s ease}
+.atg-scroll button:hover:not(:disabled){border-color:#93c5fd;color:#1d4ed8;background:#eff6ff}
+.atg-scroll button[aria-pressed="true"],.atg-scroll button.au-active{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8;font-weight:650}
+.atg-scroll button.au-primary{background:#2563eb;border-color:#2563eb;color:white}
 .atg-scroll button.au-link{color:#2553bd;background:#f1f6ff;border-color:#d1dffe;max-width:205px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .atg-scroll button.au-condition{color:#834008;border-color:#f1ccac;background:#fff8ef}
 .atg-scroll input,.atg-scroll select,.atg-scroll textarea{padding:3px 5px;font-size:13px;min-width:0}
@@ -33,12 +34,12 @@
 .atg-scroll .au-note{font-size:12px;color:var(--au-muted);line-height:1.54}
 .atg-scroll .au-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 7px}
 .atg-scroll .au-push{margin-left:auto}
-.atg-scroll .au-band{padding:6px 9px;background:#edf8f6;border-left:3px solid #138774;color:#145045;border-radius:3px 6px 6px 3px;line-height:1.52;font-size:12.5px;user-select:text;cursor:text}
-.atg-scroll .au-band.au-warn{color:#783a09;background:#fff5e9;border-color:#d18741}
+.atg-scroll .au-band{padding:7px 10px;background:#f0fdfa;border-left:3px solid #0d9488;color:#0f766e;border-radius:4px 8px 8px 4px;line-height:1.52;font-size:12.5px;user-select:text;cursor:text}
+.atg-scroll .au-band.au-warn{color:#92400e;background:#fffbeb;border-color:#d97706}
 .atg-scroll .au-band b{font-size:13px}
 .atg-scroll .au-band .au-note{display:block}
-.atg-scroll .au-meters{display:flex;align-items:stretch;gap:1px;border:1px solid var(--au-line);border-radius:7px;background:var(--au-line);overflow:hidden}
-.atg-scroll .au-metric{flex:1;display:flex;flex-direction:column;align-items:center;padding:4px;background:#f7f9fd;line-height:1.45;min-width:0}
+.atg-scroll .au-meters{display:flex;align-items:stretch;gap:1px;border:1px solid var(--au-line);border-radius:9px;background:var(--au-line);overflow:hidden}
+.atg-scroll .au-metric{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px;background:linear-gradient(180deg,#f8fbff,#ffffff);line-height:1.45;min-width:0}
 .atg-scroll .au-metric b{font-size:14px}
 .atg-scroll .au-metric small,.atg-scroll .au-foot{font-size:11.5px;color:var(--au-muted)}
 .atg-scroll .au-foot{text-align:right;user-select:text}
@@ -79,7 +80,7 @@
 .atg-scroll .au-tuples button{min-width:41px}
 .atg-scroll .au-term{display:grid;grid-template-columns:1fr auto minmax(70px,auto);gap:10px;align-items:baseline;padding:4px 7px;border-bottom:1px solid #e1e8f3;font-size:12px}
 .atg-scroll .au-term span:last-child{color:#3058ae;text-align:right}
-.atg-scroll .au-hull{position:relative;border:1px solid var(--au-line);background:#f7faff;border-radius:8px}
+.atg-scroll .au-hull{position:relative;border:1px solid var(--au-line);background:#f8fafc;border-radius:9px;overflow:hidden}
 .atg-scroll .au-hull svg{display:block;width:100%;height:155px}
 .atg-scroll .au-hull circle{cursor:grab;touch-action:none}
 .atg-scroll .au-hull circle:hover,.atg-scroll .au-hull circle:focus-visible{stroke:#f0ae3f;stroke-width:3.5}
@@ -95,7 +96,7 @@
 .atg-scroll .au-numberline,.atg-scroll .au-chart{width:100%;display:block;cursor:crosshair}
 .atg-scroll .au-numberline{height:57px}
 .atg-scroll .au-numberline g{cursor:pointer}
-.atg-scroll .au-chart{height:108px;background:#f5f8fe;border-radius:6px;fill:#425473}
+.atg-scroll .au-chart{height:108px;background:#f8fafc;border:1px solid var(--au-line);border-radius:9px;fill:#475569}
 .atg-scroll .au-lit td,.atg-scroll .au-lit th,.atg-scroll td.au-lit{background:#edf3ff;color:#19478c}
 .atg-scroll .au-check input{width:51px;padding:3px 1px;text-align:center;border-color:transparent;background:#f2f5fc}
 .atg-scroll .au-check+div:empty{display:none}
@@ -120,6 +121,6 @@
 .atg-scroll .au-wires g[aria-pressed=true] circle{stroke:#2356c5;fill:#abc6ff}
 .atg-scroll .au-wires g:hover path:last-child{stroke-width:4}
 .atg-scroll .au-help{color:#2454a4;font-size:11.5px;align-self:start;padding:3px 0}
-.atg-scroll .au-layers{width:100%;height:137px;background:#f3f7fc;border-radius:6px;display:block}.atg-scroll .au-layers g{cursor:pointer}.atg-scroll .au-layers g:focus-visible circle,.atg-scroll .au-layers g:hover circle{stroke:#173e9c;stroke-width:2}.atg-scroll .au-draft-wire{fill:none;stroke:#2967ba;stroke-width:2;stroke-dasharray:4 3;pointer-events:none}.atg-scroll .au-wires .au-leg-target rect,.atg-scroll .au-wires .au-leg-target circle{fill:#cce2ff}
-.atg-scroll .au-basis{display:block;width:100%;height:126px;background:#f4f7fc}.atg-scroll input[type=range]{padding:0;accent-color:#315cec}
+.atg-scroll .au-layers{width:100%;height:137px;background:#f8fafc;border:1px solid var(--au-line);border-radius:9px;display:block}.atg-scroll .au-layers g{cursor:pointer}.atg-scroll .au-layers g:focus-visible circle,.atg-scroll .au-layers g:hover circle{stroke:#1d4ed8;stroke-width:2}.atg-scroll .au-draft-wire{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:4 3;pointer-events:none}.atg-scroll .au-wires .au-leg-target rect,.atg-scroll .au-wires .au-leg-target circle{fill:#dbeafe}
+.atg-scroll .au-basis{display:block;width:100%;height:126px;background:#f8fafc;border:1px solid var(--au-line);border-radius:9px}.atg-scroll input[type=range]{padding:0;accent-color:#2563eb}
 .atg-scroll .au-proof-state .au-metric b{font-size:12px;text-align:center}.atg-scroll .au-proof-state[data-applicability=violated] .au-metric:nth-child(2){background:#fff0e6;color:#82341b}

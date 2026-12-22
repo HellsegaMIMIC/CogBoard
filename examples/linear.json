@@ -4,9 +4,9 @@
   "title": "线性变换 · 矩阵如何移动向量？",
   "revision": 0,
   "viewport": {
-    "x": 36,
-    "y": 24,
-    "zoom": 0.9
+    "x": 24,
+    "y": 18,
+    "zoom": 0.86
   },
   "nodes": [
     {
@@ -14,20 +14,20 @@
       "type": "frame",
       "x": 20,
       "y": 168,
-      "w": 756,
+      "w": 770,
       "h": 434,
       "name": "分区一 · 互动矩阵变换台",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#00847a",
+      "color": "#0d9488",
       "text": "① 互动矩阵变换台\n拖动向量图中的蓝色箭头 v，或双击左侧矩阵 A 改元素，观察网格与橙色结果 Av",
       "style": "solid"
     },
     {
       "id": "fr-guide",
       "type": "frame",
-      "x": 802,
+      "x": 822,
       "y": 168,
       "w": 386,
       "h": 434,
@@ -35,7 +35,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "text": "② 猜想、提示与变式\n先猜结果再动手，悬浮右上角小气泡查看提示与参考答案",
       "style": "dashed"
     },
@@ -50,13 +50,13 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#e8f1ff",
+      "color": "#eff6ff",
       "text": "01 · 矩阵如何移动向量？\n核心问题：把蓝色箭头拖到 (2, 0)，变换结果 Av 会落在哪里？"
     },
     {
       "id": "step-1",
       "type": "ellipse",
-      "x": 702,
+      "x": 722,
       "y": 40,
       "w": 148,
       "h": 44,
@@ -64,13 +64,13 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dbeafe",
+      "color": "#eff6ff",
       "text": "① 先猜落点"
     },
     {
       "id": "step-2",
       "type": "rect",
-      "x": 872,
+      "x": 892,
       "y": 40,
       "w": 148,
       "h": 44,
@@ -78,13 +78,13 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#fff3b0",
+      "color": "#fefce8",
       "text": "② 拖箭头改矩阵"
     },
     {
       "id": "step-3",
       "type": "ellipse",
-      "x": 1042,
+      "x": 1062,
       "y": 40,
       "w": 146,
       "h": 44,
@@ -92,7 +92,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dcfce7",
+      "color": "#f0fdfa",
       "text": "③ 绿气泡对答案"
     },
     {
@@ -100,7 +100,7 @@
       "type": "divider",
       "x": 20,
       "y": 120,
-      "w": 1168,
+      "w": 1188,
       "h": 34,
       "name": "分割线",
       "hidden": false,
@@ -120,7 +120,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "rows": [
         [
           2,
@@ -136,7 +136,7 @@
     {
       "id": "n-ff77fb09-7b93",
       "type": "vectorPlot",
-      "x": 362,
+      "x": 374,
       "y": 236,
       "w": 390,
       "h": 348,
@@ -144,7 +144,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "v": [
         1,
         2
@@ -162,13 +162,13 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#fff3b0",
+      "color": "#fefce8",
       "text": "【先猜一猜】\n如果 v = (2, 0)，Av = ？\n改第二行为 [4, 2] 后，整个网格会塌成什么？"
     },
     {
       "id": "n-8d7c5228-79d2",
       "type": "sticky",
-      "x": 824,
+      "x": 844,
       "y": 240,
       "w": 342,
       "h": 152,
@@ -182,7 +182,7 @@
     {
       "id": "n-60dfd08e-a6b7",
       "type": "sticky",
-      "x": 824,
+      "x": 844,
       "y": 412,
       "w": 342,
       "h": 168,
@@ -190,13 +190,13 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dbeafe",
+      "color": "#eff6ff",
       "text": "【动手 2 · 矩阵变式】\n双击矩阵 A，把第二行改为 [4, 2]，观察蓝色网格如何被压扁，所有输出向量落在了哪条直线上？"
     },
     {
       "id": "n-b05356e1-5fda",
       "type": "callout",
-      "x": 1088,
+      "x": 1108,
       "y": 180,
       "w": 40,
       "h": 40,
@@ -204,7 +204,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "text": "【提示 · 列视角】\n把向量 v 的两个坐标分别乘上矩阵 A 的第一列和第二列，再把两个结果相加：Av = v₁·列₁ + v₂·列₂。",
       "tone": "note",
       "collapsed": true
@@ -212,7 +212,7 @@
     {
       "id": "n-916be612-ae08",
       "type": "callout",
-      "x": 1136,
+      "x": 1156,
       "y": 180,
       "w": 40,
       "h": 40,
@@ -220,7 +220,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#059669",
+      "color": "#0d9488",
       "text": "【参考答案】\n• v = (2, 0) 取两倍第一列，得到 Av = (4, 2)。\n• 第二行改为 [4, 2] 后，第二行是第一行的 2 倍（行列式为 0），整个二维网格塌缩到直线 y = 2x 上。",
       "tone": "ok",
       "collapsed": true

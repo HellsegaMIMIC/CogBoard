@@ -142,11 +142,11 @@ function modernHTML(n,{computed,scene,playing=false}){
   return `<div class="mb-rc"><div class="mb-line mb-presets">
    <div>${presets.map(([a,b],i)=>button('preset'+i,presetNames[i],presetNames[i]+' ('+a+', '+b+') V',
     `aria-pressed="${a===n.initial[0]&&b===n.initial[1]}"`)).join('')}</div><span>LTspice · 双节点 .asc · 非实测</span></div>
-   <div class="mb-line"><strong>${esc(st)}</strong></div>
+   <div class="mb-line"><span class="mb-rc-pill${job?.error?' is-err':entry&&correct?' is-ok':''}">${esc(st)}</span></div>
    <div class="mb-line">设定 A₀=${fmt(n.initial[0])} V · B₀=${fmt(n.initial[1])} V
     ${entry&&!correct?'<span>图线仍使用 A₀='+esc(entry.params.a)+' V、B₀='+esc(entry.params.b)+' V</span>':''}</div>
    <div class="mb-instruments">
-    <div><b>双节点拓扑（.asc）</b><img src="/circuit-results/ltspice-dual-rc-schematic.svg" alt="双节点 RC · LTspice 原理图" style="width:100%;max-height:112px;object-fit:contain;border-radius:6px;background:#0d2036"><small>1 kΩ / 1 µF 对地；桥臂 Rlink = 1 kΩ</small></div>
+    <div><b>双节点拓扑（.asc）</b><img class="mb-rc-sch" src="/circuit-results/ltspice-dual-rc-schematic.svg" alt="双节点 RC · LTspice 原理图"><small>1 kΩ / 1 µF 对地；桥臂 Rlink = 1 kΩ</small></div>
     <div><b>电压（V / ms）</b>${entry?use?voltages(value,n.time,parts):`<svg viewBox="0 0 268 150" aria-label="上次 A、B 电压曲线">${path(parts.a,blue,2)+path(parts.b,amber,2,'stroke-dasharray="5 3"')}</svg>`:'<p>无采样</p>'}
     <output data-rc-output>${use?esc(voltageText(value)):'未知 · 未对当前条件输出新数值'}</output></div>
     <div><b>状态平面</b>${use?phase(n.initial,value,parts):'<p>需匹配的 A、B 样本</p>'}<small>列向量输出：[A, B]ᵀ · V</small></div>

@@ -5,8 +5,8 @@
   "revision": 2,
   "viewport": {
     "x": 24,
-    "y": 20,
-    "zoom": 0.84
+    "y": 18,
+    "zoom": 0.82
   },
   "nodes": [
     {
@@ -15,12 +15,12 @@
       "x": 20,
       "y": 164,
       "w": 766,
-      "h": 548,
+      "h": 564,
       "name": "分区一 · 双节点 RC 实验台",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#00847a",
+      "color": "#0d9488",
       "text": "① 双节点 RC 电路实验台（三电阻均为 R，两电容均为 C）\n先写下右侧预测，再切换三组初态并点击 LTspice 运行或拖动时间游标",
       "style": "solid"
     },
@@ -30,12 +30,12 @@
       "x": 812,
       "y": 164,
       "w": 392,
-      "h": 548,
+      "h": 564,
       "name": "分区二 · 三组初态对照任务",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "text": "② 三组初态对照任务\n逐一对比单侧充电、同向等幅与反向等幅的衰减规律",
       "style": "dashed"
     },
@@ -50,7 +50,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#e8f1ff",
+      "color": "#eff6ff",
       "text": "01A · 两个电容，三种初态\n核心问题：只给 A 充电，B 的电压为什么会先升后降？"
     },
     {
@@ -64,7 +64,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#fff3b0",
+      "color": "#fefce8",
       "text": "① 先写预测"
     },
     {
@@ -78,7 +78,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dcfce7",
+      "color": "#f0fdfa",
       "text": "② 切初态观察"
     },
     {
@@ -92,7 +92,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#ede9fe",
+      "color": "#f5f3ff",
       "text": "③ 总结规律"
     },
     {
@@ -115,12 +115,12 @@
       "x": 42,
       "y": 232,
       "w": 722,
-      "h": 460,
+      "h": 476,
       "name": "实验台 · 三个电阻均为 R，两个电容均为 C",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "initial": [
         1,
         0
@@ -154,7 +154,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dcfce7",
+      "color": "#f0fdfa",
       "text": "【② 同向 (1, 1) vs 反向 (1, −1)】\n比较相同时间内 |A| 的下降幅度，中间电阻上各有多大压差？"
     },
     {
@@ -163,7 +163,7 @@
       "x": 834,
       "y": 560,
       "w": 348,
-      "h": 132,
+      "h": 148,
       "name": "③ 交换两端",
       "hidden": false,
       "locked": false,
@@ -175,28 +175,28 @@
       "id": "note",
       "type": "sticky",
       "x": 20,
-      "y": 736,
+      "y": 752,
       "w": 766,
       "h": 122,
       "name": "我的判断与手写预测区",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#fff3b0",
+      "color": "#fefce8",
       "text": "【我的判断 · 按 B 手写或双击记录】\n我猜 B 会……，理由是……；同向与反向衰减快慢的差别来自……"
     },
     {
       "id": "next",
       "type": "rect",
       "x": 812,
-      "y": 736,
+      "y": 752,
       "w": 392,
       "h": 122,
       "name": "下一张 → 01B",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#ede9fe",
+      "color": "#f5f3ff",
       "text": "下一张 → 01B · 从节点电压到矩阵\n用两个数与一个 2×2 矩阵描述整个电路的变化规律。"
     },
     {
@@ -210,7 +210,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#059669",
+      "color": "#0d9488",
       "text": "【关键洞察】\n• 单侧 (1, 0)：开始时 A 向 B 充电，B 上升；当 A→B 流入电流恰好等于 B 对地流出电流时，B 达到峰值（约 0.192 V，t ≈ 0.549 ms），之后一起衰减。\n• 同向 (1, 1)：中间电阻两端等电位、无电流，衰减最慢（e^−t）。\n• 反向 (1, −1)：中间电阻压差达 2 V，泄放最快（e^−3t）。",
       "tone": "ok",
       "collapsed": true

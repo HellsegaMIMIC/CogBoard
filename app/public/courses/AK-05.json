@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-AK-05",
+  "title": "卡帕西 05 · 注意力 ① 从历史均值开始",
+  "revision": 0,
+  "viewport": {
+    "x": 24,
+    "y": 18,
+    "zoom": 0.78
+  },
+  "nodes": [
+    {
+      "id": "fr-concept",
+      "type": "frame",
+      "x": 24,
+      "y": 104,
+      "w": 1240,
+      "h": 351,
+      "name": "原理与核心公式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "text": "",
+      "style": "dashed"
+    },
+    {
+      "id": "topic",
+      "type": "rect",
+      "x": 24,
+      "y": 20,
+      "w": 420,
+      "h": 62,
+      "name": "矩形",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "GPT  /  05    注意力 ① 从历史均值开始"
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "x": 464,
+      "y": 20,
+      "w": 800,
+      "h": 62,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "不用 Q、K、V，能不能先写出一个“绝不偷看未来”的雏形？"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "x": 46,
+      "y": 152,
+      "w": 486,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "最朴素的办法是“求历史平均”：每走到一个位置，就把自己和前面所有位置的向量平均起来。比如输入是 [2, 4, 9]：第 1 步只能看 2，第 2 步看 2 和 4，第 3 步才看全 2、4、9。用循环写很直白，但速度慢，也不方便一次性并行。"
+    },
+    {
+      "id": "derive",
+      "type": "text",
+      "x": 552,
+      "y": 152,
+      "w": 492,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#334155",
+      "text": "把“每个位置看哪些字”写成一个权重矩阵 A：三行分别是 [1, 0, 0]、[1/2, 1/2, 0]、[1/3, 1/3, 1/3]。做一次矩阵乘法 A @ X 就同时得到 [2, 3, 5]。即便 X 有多列特征，每一列也会套用同一套时间权重——时间维度被混合，特征维度各自保留。"
+    },
+    {
+      "id": "rule",
+      "type": "formula",
+      "x": 46,
+      "y": 356,
+      "w": 998,
+      "h": 77,
+      "name": "推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "latex": "y_t=\\frac{1}{t}\\sum_{j=1}^{t}x_j,\\quad Y=AX"
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "x": 1066,
+      "y": 157,
+      "w": 134,
+      "h": 47,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "悬浮图标查看"
+    },
+    {
+      "id": "detail0",
+      "type": "callout",
+      "x": 1202,
+      "y": 228,
+      "w": 40,
+      "h": 40,
+      "name": "练习核答",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "第二行的第三个权重必须是 0（A₂₃=0），这样才不会读到未来的 9。光检查“每行加起来等于 1”是不够的——比如 [0, 0, 1] 和也是 1，却直接偷看了未来。\n\n把 X 最后一项改成 99 后，只有第 3 行输出从 5 变成 35，前两行纹丝不动。原课用 torch.allclose 比较循环版和矩阵版，因为浮点相加顺序不同，允许极小的舍入误差。",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "label0",
+      "type": "text",
+      "x": 1066,
+      "y": 228,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "练习核答"
+    },
+    {
+      "id": "detail2",
+      "type": "callout",
+      "x": 1202,
+      "y": 318,
+      "w": 40,
+      "h": 40,
+      "name": "原课链接",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "GitHub 源码（gpt.py L76–90）\nhttps://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L76-L90\n\n原课 Colab 笔记本\nhttps://colab.research.google.com/drive/1JMLa53HDuA-i7ZBmqV7ZnA3c_fvtXnx-\n\n视频 · 循环读取历史（42:13）\nhttps://youtu.be/kCc8FmEb1nY?t=2533\n视频 · 矩阵乘法的行视角（47:11）\nhttps://youtu.be/kCc8FmEb1nY?t=2831\n视频 · 替换双重循环（51:54）\nhttps://youtu.be/kCc8FmEb1nY?t=3114",
+      "tone": "note",
+      "collapsed": true
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "x": 1066,
+      "y": 318,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "原课链接"
+    },
+    {
+      "id": "lab",
+      "type": "frame",
+      "x": 24,
+      "y": 479,
+      "w": 1240,
+      "h": 510,
+      "name": "分区画框",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "双击改值  ·  把左下角 X 的末项 9 改成 99，看看右侧 AX 的哪一行会跟着变",
+      "style": "solid"
+    },
+    {
+      "id": "step0",
+      "type": "matrix",
+      "x": 64,
+      "y": 526,
+      "w": 454,
+      "h": 218,
+      "name": "A  ·  每行权重和为 1",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0.5,
+          0.5,
+          0
+        ],
+        [
+          "1/3",
+          "1/3",
+          "1/3"
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "step1",
+      "type": "matrix",
+      "x": 64,
+      "y": 761,
+      "w": 454,
+      "h": 209,
+      "name": "X  ·  三个时刻的输入",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          9
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "step2",
+      "type": "calculation",
+      "x": 742,
+      "y": 643,
+      "w": 470,
+      "h": 210,
+      "name": "AX  ·  前缀均值",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "task",
+      "type": "sticky",
+      "x": 24,
+      "y": 1015,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fefce8",
+      "text": "01  ·  纸笔小练习\n\n先只改 X，把 9 改成 99；复原后再把 A 的第二行改成 [0, 0, 1]。前者改的是“未来的值”，后者破坏了“读取规则”。想清楚哪一次改动让过去偷看到了未来？"
+    },
+    {
+      "id": "read",
+      "type": "sticky",
+      "x": 444,
+      "y": 1015,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "02  ·  原 Colab 第 18–22 格\n\n第 18 格是小节标题；19 格用小矩阵演示加权求和；20–21 格先用循环写出历史均值；22 格把它升级成一行矩阵乘法。"
+    },
+    {
+      "id": "reference",
+      "type": "sticky",
+      "x": 864,
+      "y": 1015,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L76–90\n\n42:13   循环读取历史\n47:11   矩阵乘法的行视角\n51:54   替换双重循环"
+    },
+    {
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 1280,
+      "w": 1240,
+      "h": 180,
+      "name": "前缀均值：从双重循环到矩阵乘法",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "lang": "python",
+      "highlight": "3-5",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L76-L90",
+      "text": "# 矩阵乘法一次算出所有时刻的历史均值\ntril = torch.tril(torch.ones(T, T))        # 下三角 1，上三角 0\nwei = tril / tril.sum(dim=1, keepdim=True) # 每行归一化，和为 1\nout = wei @ x                              # (T, T) @ (B, T, C) -> (B, T, C)\n# 等价于：out[b, t] = x[b, :t+1].mean(dim=0)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "wire-0",
+      "from": "step0.value",
+      "to": "step2.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-1",
+      "from": "step1.value",
+      "to": "step2.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

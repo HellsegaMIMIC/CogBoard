@@ -451,6 +451,178 @@ function formatDirective(text){
  return text.split('\n').map(l=>l.trim()).filter(Boolean);
 }
 
+function symbolBaseName(type){
+ return String(type||'').toLowerCase().replaceAll('\\','/').split('/').at(-1).replace(/\.asy$/i,'');
+}
+
+function classifySymbol(base){
+ if(base==='voltage'||base==='bv')return 'src';
+ if(base==='current'||base==='bi')return 'cur';
+ if(base==='sw'||base==='csw')return 'sw';
+ if(/^(?:nmos|pmos|npn|pnp|njf|pjf|mesfet)\d*$/.test(base))return 'semi';
+ if(/^(?:diode|led|zener|schottky|varactor)$/.test(base))return 'diode';
+ return 'std';
+}
+
+function trimZeros(n,digits=3){
+ return Number(n).toFixed(digits).replace(/\.?0+$/,'');
+}
+
+function formatSciToken(tok){
+ const n=Number(tok);
+ if(!Number.isFinite(n))return tok;
+ if(n===0)return '0';
+ const abs=Math.abs(n);
+ if(abs>=1e-3&&abs<1e4)return trimZeros(n,3);
+ if(abs>=1e6)return trimZeros(n/1e6,2)+'M';
+ if(abs>=1e3)return trimZeros(n/1e3,2)+'k';
+ if(abs>=1e-6)return trimZeros(n*1e6,2)+'u';
+ if(abs>=1e-9)return trimZeros(n*1e9,2)+'n';
+ if(abs>=1e-12)return trimZeros(n*1e12,2)+'p';
+ return n.toExponential(1);
+}
+
+function formatDisplayVal(val,base){
+ const raw=String(val??'').trim();
+ if(!raw)return '';
+ const isV=base==='voltage'||base==='bv';
+ const pulse=/^PULSE\s*\(\s*([^\s,]+)\s+([^\s,]+)/i.exec(raw);
+ if(pulse){
+  return `PULSE ${formatSciToken(pulse[1])}→${formatSciToken(pulse[2])}${isV?'V':''}`;
+ }
+ const sine=/^SINE\s*\(\s*([^\s,]+)\s+([^\s,]+)(?:\s+([^\s,]+))?/i.exec(raw);
+ if(sine){
+  const freq=sine[3]?` ${formatSciToken(sine[3])}Hz`:'';
+  return `SINE ${formatSciToken(sine[2])}${isV?'V':''}${freq}`;
+ }
+ const pwl=/^PWL\s*\(([^)]*)\)/i.exec(raw);
+ if(pwl){
+  const nums=pwl[1].trim().split(/[\s,]+/).filter(Boolean);
+  if(nums.length>=4){
+   const vs=[];
+   for(let i=1;i<nums.length;i+=2){const v=Number(nums[i]);if(Number.isFinite(v))vs.push(v);}
+   if(vs.length>=2){
+    const hi=Math.max(...vs),lo=Math.min(...vs);
+    if(hi!==lo)return `PWL ${formatSciToken(lo)}→${formatSciToken(hi)}${isV?'V':''}`;
+   }
+  }
+  return 'PWL(…)';
+ }
+ if(/^[+-]?\d+(?:\.\d+)?e[+-]?\d+$/i.test(raw)){
+  return formatSciToken(raw);
+ }
+ let s=raw;
+ if(/^[IV]\s*=/i.test(s)){
+  s=s.replace(/\b1(?:\.0+)?(?:e\+0+)?\s*\*\s*/gi,'');
+  s=s.replace(/(?<![A-Za-z0-9_])([+-]?\d+(?:\.\d+)?e[+-]?\d+)(?![A-Za-z0-9_])/gi,(_,m)=>formatSciToken(m));
+  return s.length>14?s.slice(0,13)+'…':s;
+ }
+ return s.length>18?s.slice(0,17)+'…':s;
+}
+
+function findTriangleVertices(segList){
+ // Find 3 segments whose endpoints form a closed triangle (e.g., diode body)
+ const ptKey=([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`;
+ const adj=new Map();
+ const coords=new Map();
+ for(const [a,b] of segList){
+  const ka=ptKey(a),kb=ptKey(b);
+  if(ka===kb)continue;
+  coords.set(ka,a);coords.set(kb,b);
+  if(!adj.has(ka))adj.set(ka,new Set());
+  if(!adj.has(kb))adj.set(kb,new Set());
+  adj.get(ka).add(kb);adj.get(kb).add(ka);
+ }
+ const keys=[...adj.keys()];
+ for(let i=0;i<keys.length;i++){
+  const k1=keys[i],n1=adj.get(k1);
+  for(const k2 of n1){
+   if(k2<=k1)continue;
+   const n2=adj.get(k2);
+   for(const k3 of n2){
+    if(k3<=k2)continue;
+    if(n1.has(k3)){
+     const p1=coords.get(k1),p2=coords.get(k2),p3=coords.get(k3);
+     const area=Math.abs((p2[0]-p1[0])*(p3[1]-p1[1])-(p3[0]-p1[0])*(p2[1]-p1[1]))/2;
+     if(area>40)return [p1,p2,p3];
+    }
+   }
+  }
+ }
+ return null;
+}
+
+function estTextWidth(str,fontSize){
+ let w=0;
+ for(const ch of String(str??'')){
+  if("iIl1.,:;|!'".includes(ch))w+=0.42;
+  else if('MW@#%→←↑↓Ωμ'.includes(ch))w+=0.74;
+  else if(ch.charCodeAt(0)>127)w+=1.0;
+  else w+=0.62;
+ }
+ return w*fontSize;
+}
+
+function rectOverlapArea(a,b){
+ const ox=Math.min(a[2],b[2])-Math.max(a[0],b[0]);
+ const oy=Math.min(a[3],b[3])-Math.max(a[1],b[1]);
+ return ox>0&&oy>0?ox*oy:0;
+}
+
+function segIntersectsRect(seg,r,pad=4){
+ const rx1=r[0]-pad,ry1=r[1]-pad,rx2=r[2]+pad,ry2=r[3]+pad;
+ const x1=seg.x1,y1=seg.y1,x2=seg.x2,y2=seg.y2;
+ if(x1===x2){
+  return x1>=rx1&&x1<=rx2&&Math.max(y1,y2)>=ry1&&Math.min(y1,y2)<=ry2;
+ }
+ if(y1===y2){
+  return y1>=ry1&&y1<=ry2&&Math.max(x1,x2)>=rx1&&Math.min(x1,x2)<=rx2;
+ }
+ // Liang-Barsky clipping for diagonal segments
+ let t0=0,t1=1;
+ const dx=x2-x1,dy=y2-y1;
+ const checks=[[-dx,x1-rx1],[dx,rx2-x1],[-dy,y1-ry1],[dy,ry2-y1]];
+ for(const [p,q] of checks){
+  if(p===0){if(q<0)return false;}
+  else{
+   const t=q/p;
+   if(p<0){if(t>t1)return false;if(t>t0)t0=t;}
+   else{if(t<t0)return false;if(t<t1)t1=t;}
+  }
+ }
+ return t0<=t1;
+}
+
+function rectEdgePoint(r,fx,fy){
+ return [Math.max(r[0],Math.min(r[2],fx)),Math.max(r[1],Math.min(r[3],fy))];
+}
+
+function scoreCandidate(box,{placed,partBoxes,gndBoxes,wires,dots,ignoreDotIdx=-1}){
+ let score=0;
+ for(const pb of partBoxes){
+  const area=rectOverlapArea(box,pb);
+  if(area>0)score+=5000+area*10;
+ }
+ const padded=[box[0]-3,box[1]-3,box[2]+3,box[3]+3];
+ for(const pl of placed){
+  const area=rectOverlapArea(padded,pl);
+  if(area>0)score+=4000+area*10;
+ }
+ for(const gb of gndBoxes){
+  const area=rectOverlapArea(box,gb);
+  if(area>0)score+=3000+area*8;
+ }
+ for(let i=0;i<dots.length;i++){
+  if(i===ignoreDotIdx)continue;
+  if(rectOverlapArea(box,dots[i])>0)score+=2000;
+ }
+ for(const w of wires){
+  if(segIntersectsRect(w,box,4))score+=600;
+  else if(segIntersectsRect(w,box,9))score+=120;
+ }
+ return score;
+}
+
 export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='',sourceHash=null}={}){
  const raw=decodeText(ascText);
  const digest=sourceHash??sha(raw);
@@ -501,13 +673,20 @@ export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='
  const pltProbes=pltText?parsePltProbes(pltText):[];
  const defaultProbes=pltProbes.length?pltProbes:saveProbes;
 
- // Render components
- const partEls=[];
+ // Pass 1: build component geometry & collect obstacles
+ const partRecs=[];
  const parts=[];
  for(const {sym,def} of resolvedSymbols){
   const inst=sym.attrs.InstName||sym.type;
   const val=[sym.attrs.Value,sym.attrs.Value2].filter(Boolean).join(' ');
-  const shapes=[];
+  const base=symbolBaseName(sym.type);
+  const kind=classifySymbol(base);
+  const isPulse=kind==='src'&&/^PULSE\s*\(/i.test(val);
+  const isSine=kind==='src'&&/^(?:SINE|AC)\b/i.test(val);
+  const bodyShapes=[];
+  const lineShapes=[];
+  const arcShapes=[];
+  const termShapes=[];
   const xs=[],ys=[];
   const tPt=(x,y)=>{
    const [rx,ry]=transformPoint(x,y,sym.orient);
@@ -515,67 +694,102 @@ export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='
    xs.push(wx);ys.push(wy);track(wx,wy);
    return [wx,wy];
   };
+  let bodyCircle=null;
   if(def){
-   for(const [x1,y1,x2,y2] of def.lines){
-    const [a,b]=tPt(x1,y1),[c,d]=tPt(x2,y2);
-    shapes.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}"/>`);
-   }
+   // 1) Body rectangles and large circles first so internal glyphs render on top
    for(const [x1,y1,x2,y2] of def.rects){
     const [a,b]=tPt(x1,y1),[c,d]=tPt(x2,y2);
-    shapes.push(`<rect x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}" fill="#10263c"/>`);
+    const cls=kind!=='std'?` class="lt-body lt-body-${kind}"`:' class="lt-body"';
+    bodyShapes.push(`<rect${cls} x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}"/>`);
    }
    for(const [x1,y1,x2,y2] of def.circles){
     const [a,b]=tPt(x1,y1),[c,d]=tPt(x2,y2);
     const cx=(a+c)/2,cy=(b+d)/2,rx=Math.abs(c-a)/2,ry=Math.abs(d-b)/2;
-    shapes.push(`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="#10263c"/>`);
+    const isLarge=Math.max(rx,ry)>=10;
+    if(isLarge){
+     if(!bodyCircle)bodyCircle={cx,cy,r:Math.min(rx,ry)};
+     const cls=kind!=='std'?` class="lt-body lt-body-${kind}"`:' class="lt-body"';
+     bodyShapes.push(`<ellipse${cls} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`);
+    }else{
+     const cls=kind==='sw'?' class="lt-term-sw"':' class="lt-term-dot"';
+     termShapes.push(`<ellipse${cls} cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/>`);
+    }
    }
+   // 2) Diode triangle fill behind outline
+   const tLines=def.lines.map(([x1,y1,x2,y2])=>[tPt(x1,y1),tPt(x2,y2)]);
+   if(kind==='diode'){
+    const tri=findTriangleVertices(tLines);
+    if(tri){
+     bodyShapes.push(`<polygon class="lt-body lt-body-diode" points="${tri.map(([x,y])=>`${x.toFixed(1)},${y.toFixed(1)}`).join(' ')}"/>`);
+    }
+   }
+   // 3) Lines on top of body shapes; classify inner glyphs vs external lead stubs
+   const isInside=(p,pad=-0.5)=>bodyCircle?Math.hypot(p[0]-bodyCircle.cx,p[1]-bodyCircle.cy)<bodyCircle.r+pad:false;
+   for(const [p1,p2] of tLines){
+    const inner=bodyCircle&&isInside(p1,kind==='sw'?1.0:-0.5)&&isInside(p2,kind==='sw'?1.0:-0.5);
+    if((isPulse||isSine)&&bodyCircle&&isInside(p1,-0.5)&&isInside(p2,-0.5)){
+     // Replace internal DC +/- marks with pulse/sine waveform glyph
+     continue;
+    }
+    let cls='';
+    if(inner){
+     if(kind==='src')cls=' class="lt-glyph-dc"';
+     else if(kind==='cur')cls=' class="lt-glyph-cur"';
+     else if(kind==='sw')cls=' class="lt-glyph-sw"';
+    }
+    lineShapes.push(`<line${cls} x1="${p1[0]}" y1="${p1[1]}" x2="${p2[0]}" y2="${p2[1]}"/>`);
+   }
+   if(bodyCircle&&isPulse){
+    const {cx,cy}=bodyCircle;
+    const d=`M${(cx-15).toFixed(1)} ${(cy+7).toFixed(1)} H${(cx-8).toFixed(1)} V${(cy-7).toFixed(1)} H${(cx+3).toFixed(1)} V${(cy+7).toFixed(1)} H${(cx+15).toFixed(1)}`;
+    lineShapes.push(`<path class="lt-glyph-src" d="${d}"/>`);
+   }else if(bodyCircle&&isSine){
+    const {cx,cy}=bodyCircle;
+    const d=`M${(cx-14).toFixed(1)} ${cy.toFixed(1)} C${(cx-9).toFixed(1)} ${(cy-12).toFixed(1)}, ${(cx-3).toFixed(1)} ${(cy-12).toFixed(1)}, ${cx.toFixed(1)} ${cy.toFixed(1)} C${(cx+3).toFixed(1)} ${(cy+12).toFixed(1)}, ${(cx+9).toFixed(1)} ${(cy+12).toFixed(1)}, ${(cx+14).toFixed(1)} ${cy.toFixed(1)}`;
+    lineShapes.push(`<path class="lt-glyph-src" d="${d}"/>`);
+   }
+   // 4) Arcs
    for(const [x1,y1,x2,y2,x3,y3,x4,y4] of def.arcs){
     tPt(x1,y1);tPt(x2,y2);
     const d=arcToSvgPath(x1,y1,x2,y2,x3,y3,x4,y4,sym.orient,sym.x,sym.y);
-    if(d)shapes.push(`<path d="${d}" fill="none"/>`);
+    if(d)arcShapes.push(`<path d="${d}" fill="none"/>`);
    }
   }else{
    // Unknown custom symbol fallback box
    const [a,b]=tPt(-24,-24),[c,d]=tPt(24,24);
-   shapes.push(`<rect x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}" rx="6" fill="#10263c"/>`);
+   bodyShapes.push(`<rect class="lt-body" x="${Math.min(a,c)}" y="${Math.min(b,d)}" width="${Math.abs(c-a)}" height="${Math.abs(d-b)}" rx="6"/>`);
   }
   const minX=xs.length?Math.min(...xs):sym.x-24,maxX=xs.length?Math.max(...xs):sym.x+24;
   const minY=ys.length?Math.min(...ys):sym.y-24,maxY=ys.length?Math.max(...ys):sym.y+24;
   const cx=(minX+maxX)/2,cy=(minY+maxY)/2;
-  const hitPad=12;
-  const w0=sym.windows.get(0)??def?.windows?.get(0);
-  const w3=sym.windows.get(3)??def?.windows?.get(3);
-  const labelPos=(win,dx,dy)=>{
-   if(win){
-    const [tx,ty]=transformPoint(win.x,win.y,sym.orient);
-    return [sym.x+tx,sym.y+ty];
-   }
-   return [cx+dx,cy+dy];
-  };
-  let [lx,ly]=labelPos(w0,28,-10);
-  let [vx,vy]=labelPos(w3,28,16);
-  // Prevent overlapping labels when rotated
-  if(Math.hypot(lx-vx,ly-vy)<18){vx=lx;vy=ly+22;}
-  const shortVal=val.length>28?val.slice(0,27)+'…':val;
-  const labelW=Math.max(inst.length*10.5,shortVal.length*9)+8;
-  track(lx+labelW,ly);
-  track(lx-20,ly-16);track(vx,vy+16);
-  const hitMinX=Math.min(minX-hitPad,lx-6,shortVal?vx-6:Infinity);
-  const hitMaxX=Math.max(maxX+hitPad,lx+labelW,shortVal?vx+shortVal.length*9+6:-Infinity);
-  const hitMinY=Math.min(minY-hitPad,ly-18,shortVal?vy-16:Infinity);
-  const hitMaxY=Math.max(maxY+hitPad,ly+6,shortVal?vy+8:-Infinity);
+  if(kind==='semi'){
+   bodyShapes.unshift(`<circle class="lt-body lt-body-semi" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="30"/>`);
+  }
+  const shapes=[...bodyShapes,...lineShapes,...arcShapes,...termShapes];
+  const shortVal=formatDisplayVal(val,base);
   const probeI=`I(${inst})`;
   parts.push({id:inst,type:sym.type,value:val,probe:probeI,x:cx,y:cy});
-  partEls.push(
-   `<g class="lt-part" data-part="${esc(inst)}" data-probe-current="${esc(probeI)}" tabindex="0" role="button" aria-label="${esc(inst+(val?' '+val:''))}">`+
-   `<title>${esc(inst+(val?' · '+val:''))}（点击选中 / 查看电流 ${esc(probeI)}）</title>`+
-   `<rect class="lt-part-hit" x="${hitMinX.toFixed(1)}" y="${hitMinY.toFixed(1)}" width="${(hitMaxX-hitMinX).toFixed(1)}" height="${(hitMaxY-hitMinY).toFixed(1)}" rx="8"/>`+
-   `<g class="lt-part-geo">${shapes.join('')}</g>`+
-   `<text class="lt-part-name" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}">${esc(inst)}</text>`+
-   (shortVal?`<text class="lt-part-val" x="${vx.toFixed(1)}" y="${vy.toFixed(1)}">${esc(shortVal)}</text>`:'')+
-   `</g>`
-  );
+  partRecs.push({inst,val,shortVal,kind,shapes,minX,maxX,minY,maxY,cx,cy,probeI});
  }
+
+ // Fixed obstacle lists for collision avoidance
+ const partBoxes=partRecs.map(r=>
+  r.kind==='semi'
+   ?[Math.min(r.minX-6,r.cx-34),Math.min(r.minY-6,r.cy-34),Math.max(r.maxX+6,r.cx+34),Math.max(r.maxY+6,r.cy+34)]
+   :[r.minX-6,r.minY-6,r.maxX+6,r.maxY+6]
+ );
+ const gndBoxes=[];
+ const namedFlags=[];
+ const dots=[];
+ for(const f of parsed.flags){
+  if(f.name==='0')gndBoxes.push([f.x-18,f.y-2,f.x+18,f.y+28]);
+  else{
+   namedFlags.push(f);
+   dots.push([f.x-7,f.y-7,f.x+7,f.y+7]);
+  }
+ }
+ const placed=[];
+ const obs={placed,partBoxes,gndBoxes,wires:parsed.wires,dots};
 
  // Render wires grouped by net
  const wireEls=parsed.wires.map((w,i)=>{
@@ -592,7 +806,7 @@ export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='
 
  const junctionEls=junctions.map(([x,y])=>`<circle class="lt-junc" cx="${x}" cy="${y}" r="4.8"/>`);
 
- // Render flags (ground symbols and clickable net probe badges)
+ // Pass 2: place net probe pills FIRST with leader stems (avoiding parts, wires, grounds, dots, and other pills)
  const flagEls=[];
  for(const f of parsed.flags){
   if(f.name==='0'){
@@ -605,20 +819,117 @@ export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='
     `<line x1="-5" y1="24" x2="5" y2="24"/>`+
     `</g>`
    );
-  }else{
-   const probe=`V(${f.name})`;
-   const bw=Math.max(44,f.name.length*11+22);
-   track(f.x-bw/2,f.y-32);track(f.x+bw/2,f.y+12);
-   flagEls.push(
-    `<g class="lt-net" data-net="${esc(f.name)}" data-probe="${esc(probe)}" tabindex="0" role="button" aria-label="电压探针 ${esc(probe)}">`+
-    `<title>点击切换电压探针 ${esc(probe)}</title>`+
-    `<rect class="lt-net-hit" x="${(f.x-bw/2).toFixed(1)}" y="${(f.y-30).toFixed(1)}" width="${bw}" height="36" rx="7"/>`+
-    `<circle class="lt-net-dot" cx="${f.x}" cy="${f.y}" r="5.5"/>`+
-    `<rect class="lt-net-pill" x="${(f.x-bw/2).toFixed(1)}" y="${(f.y-30).toFixed(1)}" width="${bw}" height="22" rx="7"/>`+
-    `<text class="lt-net-label" x="${f.x}" y="${(f.y-14).toFixed(1)}" text-anchor="middle">${esc(f.name)}</text>`+
-    `</g>`
-   );
   }
+ }
+ namedFlags.forEach((f,dotIdx)=>{
+  const probe=`V(${f.name})`;
+  const bh=20;
+  const bw=Math.max(38,Math.ceil(estTextWidth(f.name,13.5)+18));
+  const fx=f.x,fy=f.y;
+  const cands=[
+   // Tight cardinal (gap=12)
+   {box:[fx-bw/2,fy-12-bh,fx+bw/2,fy-12],pref:0},
+   {box:[fx-12-bw,fy-bh/2,fx-12,fy+bh/2],pref:10},
+   {box:[fx+12,fy-bh/2,fx+12+bw,fy+bh/2],pref:12},
+   {box:[fx-bw/2,fy+12,fx+bw/2,fy+12+bh],pref:22},
+   // Tight diagonals
+   {box:[fx-12-bw,fy-10-bh,fx-12,fy-10],pref:28},
+   {box:[fx+12,fy-10-bh,fx+12+bw,fy-10],pref:30},
+   {box:[fx-12-bw,fy+10,fx-12,fy+10+bh],pref:34},
+   {box:[fx+12,fy+10,fx+12+bw,fy+10+bh],pref:36},
+   // Medium diagonals
+   {box:[fx-20-bw,fy-14-bh,fx-20,fy-14],pref:44},
+   {box:[fx+20,fy-14-bh,fx+20+bw,fy-14],pref:46},
+   {box:[fx-20-bw,fy+14,fx-20,fy+14+bh],pref:50},
+   {box:[fx+20,fy+14,fx+20+bw,fy+14+bh],pref:52},
+   // Extended cardinal (gap=24)
+   {box:[fx-bw/2,fy-24-bh,fx+bw/2,fy-24],pref:60},
+   {box:[fx-24-bw,fy-bh/2,fx-24,fy+bh/2],pref:64},
+   {box:[fx+24,fy-bh/2,fx+24+bw,fy+bh/2],pref:66},
+   {box:[fx-bw/2,fy+24,fx+bw/2,fy+24+bh],pref:72},
+   // Far diagonals
+   {box:[fx-32-bw,fy-20-bh,fx-32,fy-20],pref:80},
+   {box:[fx+32,fy-20-bh,fx+32+bw,fy-20],pref:82},
+   {box:[fx-32-bw,fy+20,fx-32,fy+20+bh],pref:86},
+   {box:[fx+32,fy+20,fx+32+bw,fy+20+bh],pref:88}
+  ];
+  let best=cands[0],bestCost=Infinity;
+  for(const c of cands){
+   const cost=scoreCandidate(c.box,{...obs,ignoreDotIdx:dotIdx})+c.pref;
+   if(cost<bestCost){bestCost=cost;best=c;}
+  }
+  const pill=best.box;
+  placed.push(pill);
+  const [px1,py1,px2,py2]=pill;
+  track(px1,py1);track(px2,py2);
+  const [sx,sy]=rectEdgePoint(pill,fx,fy);
+  flagEls.push(
+   `<g class="lt-net" data-net="${esc(f.name)}" data-probe="${esc(probe)}" tabindex="0" role="button" aria-label="电压探针 ${esc(probe)}">`+
+   `<title>点击切换电压探针 ${esc(probe)}</title>`+
+   `<rect class="lt-net-hit" x="${(px1-3).toFixed(1)}" y="${(py1-3).toFixed(1)}" width="${(bw+6).toFixed(1)}" height="${(bh+6).toFixed(1)}" rx="8"/>`+
+   `<line class="lt-net-stem" x1="${fx}" y1="${fy}" x2="${sx.toFixed(1)}" y2="${sy.toFixed(1)}"/>`+
+   `<circle class="lt-net-dot" cx="${fx}" cy="${fy}" r="4.8"/>`+
+   `<rect class="lt-net-pill" x="${px1.toFixed(1)}" y="${py1.toFixed(1)}" width="${bw}" height="${bh}" rx="7"/>`+
+   `<text class="lt-net-label" x="${((px1+px2)/2).toFixed(1)}" y="${(py1+14.5).toFixed(1)}" text-anchor="middle">${esc(f.name)}</text>`+
+   `</g>`
+  );
+ });
+
+ // Pass 3: place component label blocks (InstName + Value) avoiding all geometry, wires, grounds, dots, pills, and prior labels
+ const partEls=[];
+ for(const r of partRecs){
+  const {inst,val,shortVal,kind,shapes,minX,maxX,minY,maxY,cx,cy,probeI}=r;
+  const nameW=estTextWidth(inst,15);
+  const valW=shortVal?estTextWidth(shortVal,12.5):0;
+  const blkW=Math.ceil(Math.max(nameW,valW)+4);
+  const blkH=shortVal?32:16;
+  const isHoriz=(maxX-minX)>(maxY-minY)+12;
+  const geoMinX=kind==='semi'?Math.min(minX,cx-30):minX;
+  const geoMaxX=kind==='semi'?Math.max(maxX,cx+30):maxX;
+  const geoMinY=kind==='semi'?Math.min(minY,cy-30):minY;
+  const geoMaxY=kind==='semi'?Math.max(maxY,cy+30):maxY;
+  const mkRight=(m,dy,pref)=>({box:[geoMaxX+m,cy-blkH/2+dy,geoMaxX+m+blkW,cy+blkH/2+dy],anchor:'start',pref});
+  const mkLeft=(m,dy,pref)=>({box:[geoMinX-m-blkW,cy-blkH/2+dy,geoMinX-m,cy+blkH/2+dy],anchor:'end',pref});
+  const mkTop=(m,dx,pref)=>({box:[cx-blkW/2+dx,geoMinY-m-blkH,cx+blkW/2+dx,geoMinY-m],anchor:'middle',pref});
+  const mkBot=(m,dx,pref)=>({box:[cx-blkW/2+dx,geoMaxY+m,cx+blkW/2+dx,geoMaxY+m+blkH],anchor:'middle',pref});
+  const cands=isHoriz?[
+   mkTop(10,0,0),mkTop(10,-24,16),mkTop(10,24,16),
+   mkBot(10,0,8),mkBot(10,-24,20),mkBot(10,24,20),
+   mkRight(10,0,30),mkLeft(10,0,34),
+   mkTop(20,0,48),mkTop(20,-28,54),mkTop(20,28,54),
+   mkBot(20,0,50),mkBot(20,-28,58),mkBot(20,28,58)
+  ]:[
+   mkRight(10,0,0),mkRight(10,-18,14),mkRight(10,18,14),
+   mkLeft(10,0,10),mkLeft(10,-18,22),mkLeft(10,18,22),
+   mkTop(10,0,32),mkBot(10,0,36),
+   mkRight(20,0,52),mkRight(20,-22,60),mkRight(20,22,60),
+   mkLeft(20,0,56),mkLeft(20,-22,68),mkLeft(20,22,68),
+   mkTop(10,-28,72),mkTop(10,28,72),mkBot(10,-28,78),mkBot(10,28,78)
+  ];
+  let best=cands[0],bestCost=Infinity;
+  for(const c of cands){
+   const cost=scoreCandidate(c.box,obs)+c.pref;
+   if(cost<bestCost){bestCost=cost;best=c;}
+  }
+  const [bx1,by1,bx2,by2]=best.box;
+  placed.push(best.box);
+  track(bx1,by1);track(bx2,by2);
+  const tx=best.anchor==='start'?bx1+2:best.anchor==='end'?bx2-2:(bx1+bx2)/2;
+  const anchorAttr=best.anchor==='start'?'':` text-anchor="${best.anchor}"`;
+  const ty1=by1+13.5,ty2=by1+29;
+  const hitMinX=Math.min(geoMinX-10,bx1-4);
+  const hitMaxX=Math.max(geoMaxX+10,bx2+4);
+  const hitMinY=Math.min(geoMinY-10,by1-4);
+  const hitMaxY=Math.max(geoMaxY+10,by2+4);
+  partEls.push(
+   `<g class="lt-part lt-kind-${kind}" data-part="${esc(inst)}" data-probe-current="${esc(probeI)}" tabindex="0" role="button" aria-label="${esc(inst+(val?' '+val:''))}">`+
+   `<title>${esc(inst+(val?' · '+val:''))}（点击选中 / 查看电流 ${esc(probeI)}）</title>`+
+   `<rect class="lt-part-hit" x="${hitMinX.toFixed(1)}" y="${hitMinY.toFixed(1)}" width="${(hitMaxX-hitMinX).toFixed(1)}" height="${(hitMaxY-hitMinY).toFixed(1)}" rx="8"/>`+
+   `<g class="lt-part-geo">${shapes.join('')}</g>`+
+   `<text class="lt-part-name" x="${tx.toFixed(1)}" y="${ty1.toFixed(1)}"${anchorAttr}>${esc(inst)}</text>`+
+   (shortVal?`<text class="lt-part-val" x="${tx.toFixed(1)}" y="${ty2.toFixed(1)}"${anchorAttr}>${esc(shortVal)}</text>`:'')+
+   `</g>`
+  );
  }
 
  const pad=54;
@@ -632,30 +943,45 @@ export function renderAscSchematic(ascText,{extraSymDirs=[],pltText=null,title='
  const svg=
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${Math.round(minX)} ${Math.round(minY)} ${vw} ${vh}" class="lt-asc-svg" role="group" aria-label="${esc(title||'LTspice 原理图')}">`+
   `<title>${esc(title||'LTspice .asc 原理图')}</title>`+
-  `<defs><pattern id="lt-grid-${digest.slice(0,8)}" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2c4964" stroke-width="0.8" opacity="0.42"/></pattern></defs>`+
+  `<defs><pattern id="lt-grid-${digest.slice(0,8)}" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#cbd5e1" stroke-width="0.8" opacity="0.65"/></pattern></defs>`+
   `<style>`+
   `.lt-asc-svg{display:block;width:100%;height:100%;max-height:100%;font-family:system-ui,-apple-system,Segoe UI,sans-serif;user-select:none}`+
-  `.lt-wire{stroke:#9fc3df;stroke-width:2.6;stroke-linecap:round;fill:none}`+
-  `.lt-wire-gnd{stroke:#6888a3}`+
+  `.lt-wire{stroke:#475569;stroke-width:2.6;stroke-linecap:round;fill:none}`+
+  `.lt-wire-gnd{stroke:#94a3b8}`+
   `.lt-wire-hit{stroke:transparent;stroke-width:14;cursor:pointer;pointer-events:stroke}`+
-  `.lt-wire-net{cursor:pointer}.lt-wire-net:hover .lt-wire-named,.lt-wire-net.probe-on .lt-wire-named{stroke:#59edcf;stroke-width:3.6}`+
-  `.lt-junc{fill:#9fc3df;pointer-events:none}.lt-gnd line{stroke:#7fa2be;stroke-width:2.4;stroke-linecap:round;pointer-events:none}`+
+  `.lt-wire-net{cursor:pointer}.lt-wire-net:hover .lt-wire-named,.lt-wire-net.probe-on .lt-wire-named{stroke:#0d9488;stroke-width:3.6}`+
+  `.lt-junc{fill:#334155;pointer-events:none}.lt-gnd line{stroke:#64748b;stroke-width:2.4;stroke-linecap:round;pointer-events:none}`+
   `.lt-part{cursor:pointer;outline:none}.lt-part-hit{fill:transparent;stroke:transparent;pointer-events:all}`+
-  `.lt-part-geo{stroke:#d7ebfb;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}`+
-  `.lt-part:hover .lt-part-hit,.lt-part:focus-visible .lt-part-hit{fill:#50e5c516;stroke:#59edcf;stroke-width:1.4;stroke-dasharray:5 4}`+
-  `.lt-part.active .lt-part-geo,.lt-part.probe-on .lt-part-geo{stroke:#ffbf5c}`+
-  `.lt-part.active .lt-part-hit,.lt-part.probe-on .lt-part-hit{fill:#ffbf5c1c;stroke:#ffbf5c;stroke-width:1.8}`+
-  `.lt-part-name{fill:#eaf5ff;font-size:17px;font-weight:650}`+
-  `.lt-part-val{fill:#90b4cf;font-size:14.5px;font-weight:500}`+
+  `.lt-part-geo{stroke:#1e293b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;fill:none}`+
+  `.lt-body{fill:#ffffff;stroke:#1e293b;stroke-width:2.4}`+
+  `.lt-body-src{fill:#fffbeb;stroke:#d97706;stroke-width:2.5}`+
+  `.lt-body-cur{fill:#f0fdfa;stroke:#0d9488;stroke-width:2.5}`+
+  `.lt-body-sw{fill:#eef2ff;stroke:#4f46e5;stroke-width:2.5}`+
+  `.lt-body-semi{fill:#f5f3ff;stroke:#8b5cf6;stroke-width:1.6}`+
+  `.lt-body-diode{fill:#f0fdfa;stroke:#0f766e;stroke-width:2.2}`+
+  `.lt-glyph-dc{stroke:#b45309;stroke-width:2.8;stroke-linecap:round}`+
+  `.lt-glyph-src{stroke:#b45309;stroke-width:2.6;fill:none;stroke-linecap:round;stroke-linejoin:round}`+
+  `.lt-glyph-cur{stroke:#0f766e;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}`+
+  `.lt-glyph-sw{stroke:#4338ca;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}`+
+  `.lt-term-sw{fill:#ffffff;stroke:#4338ca;stroke-width:2.2}`+
+  `.lt-term-dot{fill:#ffffff;stroke:#1e293b;stroke-width:2}`+
+  `.lt-part:hover .lt-part-hit,.lt-part:focus-visible .lt-part-hit{fill:rgba(13,148,136,.08);stroke:#0d9488;stroke-width:1.4;stroke-dasharray:5 4}`+
+  `.lt-part.active .lt-part-geo,.lt-part.probe-on .lt-part-geo,.lt-part.active .lt-body,.lt-part.probe-on .lt-body{stroke:#d97706}`+
+  `.lt-part.active .lt-part-hit,.lt-part.probe-on .lt-part-hit{fill:rgba(217,119,6,.09);stroke:#d97706;stroke-width:1.8}`+
+  `.lt-part-name{fill:#0f172a;font-size:15px;font-weight:650;paint-order:stroke;stroke:#f8fafc;stroke-width:3.5px;stroke-linejoin:round}`+
+  `.lt-part-val{fill:#475569;font-size:12.5px;font-weight:500;paint-order:stroke;stroke:#f8fafc;stroke-width:3.2px;stroke-linejoin:round}`+
   `.lt-net{cursor:pointer;outline:none}.lt-net-hit{fill:transparent;stroke:transparent;pointer-events:all}`+
-  `.lt-net-dot{fill:#59edcf}`+
-  `.lt-net-pill{fill:#0c2841;stroke:#386182;stroke-width:1.6;pointer-events:all}`+
-  `.lt-net-label{fill:#a9e6da;font-size:15px;font-weight:650}`+
-  `.lt-net:hover .lt-net-pill,.lt-net:focus-visible .lt-net-pill{fill:#133d5a;stroke:#59edcf;stroke-width:2.2}`+
-  `.lt-net.probe-on .lt-net-pill{fill:#0c4d49;stroke:#59edcf;stroke-width:2.4}`+
+  `.lt-net-stem{stroke:#60a5fa;stroke-width:1.8;stroke-linecap:round;pointer-events:none}`+
+  `.lt-net-dot{fill:#0d9488}`+
+  `.lt-net-pill{fill:#eff6ff;stroke:#93c5fd;stroke-width:1.6;pointer-events:all}`+
+  `.lt-net-label{fill:#1d4ed8;font-size:13.5px;font-weight:650}`+
+  `.lt-net:hover .lt-net-stem,.lt-net:focus-visible .lt-net-stem{stroke:#2563eb;stroke-width:2.2}`+
+  `.lt-net:hover .lt-net-pill,.lt-net:focus-visible .lt-net-pill{fill:#dbeafe;stroke:#2563eb;stroke-width:2.2}`+
+  `.lt-net.probe-on .lt-net-stem{stroke:#0d9488;stroke-width:2.2}`+
+  `.lt-net.probe-on .lt-net-pill{fill:#0d9488;stroke:#0f766e;stroke-width:2.4}`+
   `.lt-net.probe-on .lt-net-label{fill:#ffffff}`+
   `</style>`+
-  `<rect x="${Math.round(minX)}" y="${Math.round(minY)}" width="${vw}" height="${vh}" rx="12" fill="#0d2036" pointer-events="none"/>`+
+  `<rect x="${Math.round(minX)}" y="${Math.round(minY)}" width="${vw}" height="${vh}" rx="12" fill="#f8fafc" pointer-events="none"/>`+
   `<rect x="${Math.round(minX)}" y="${Math.round(minY)}" width="${vw}" height="${vh}" rx="12" fill="url(#lt-grid-${digest.slice(0,8)})" pointer-events="none"/>`+
   `<g class="lt-wires">${wireEls.join('')}</g>`+
   `<g class="lt-junctions">${junctionEls.join('')}</g>`+

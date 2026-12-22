@@ -2,7 +2,7 @@ import {VCC,si,declarativeSpec} from './circuit-model.js';
 // PLCdev CircuitLab — original, offline IEC-style teaching schematic symbols.
 // Connection points are explicit; the animated overlays are qualitative only.
 function schematic(id,p={},s={}) {
-  const ink='#b1cee5', white='#e9f4ff', muted='#90aec5', teal='#59edcf', amber='#ffbf5c';
+  const ink='#334155', white='#0f172a', muted='#64748b', teal='#0d9488', amber='#d97706';
   const ref=s?.selectedPart?.id || s?.selectedPart || s?.part;
   const active=n=>ref===n?' active':'';
   const safe=v=>String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -15,11 +15,11 @@ function schematic(id,p={},s={}) {
   const flow=(pts,col=teal)=>bones.push(path(pts,col,3,'class="sch-flow" stroke-dasharray="4 7"'+(s.running===false?' style="animation-play-state:paused"':'')));
   const dot=(x,y,col=ink,r=3.4)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+col+'"/>';
   const node=(x,y)=>pieces.push(dot(x,y,teal,4));
-  const circle=(x,y,r,fill='#10263c',stroke=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.65"/>';
-  const rect=(x,y,w,h,fill='#10263c',stroke=ink,rx=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.65"/>';
+  const circle=(x,y,r,fill='#ffffff',stroke=ink)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.65"/>';
+  const rect=(x,y,w,h,fill='#ffffff',stroke=ink,rx=2)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+rx+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="1.65"/>';
   const txt=(x,y,t,fill=white,a='middle',size=13,weight=550)=>'<text x="'+x+'" y="'+y+'" text-anchor="'+a+'" fill="'+fill+'" font-size="'+size+'" font-weight="'+weight+'">'+safe(t)+'</text>';
   const label=(x,y,t,fill=muted,a='middle')=>notes.push(txt(x,y,t,fill,a,12));
-  const pill=(x,y,t,col=teal)=>{const w=Math.max(76,Array.from(String(t)).reduce((n,c)=>n+(/[\u3000-\uffff]/.test(c)?13:7.1),0)+20);notes.push(rect(x,y-17,w,23,'#0b243b','#30506c',6)+txt(x+10,y,t,col,'start',12,620));};
+  const pill=(x,y,t,col=teal)=>{const w=Math.max(76,Array.from(String(t)).reduce((n,c)=>n+(/[\u3000-\uffff]/.test(c)?13:7.1),0)+20);notes.push(rect(x,y-17,w,23,'#eff6ff','#93c5fd',6)+txt(x+10,y,t,col,'start',12,620));};
   const sym=(name,x,y,shape,value='',vertical=false,lit=false)=>{
     const col=lit||ref===name?teal:ink, on=lit||ref===name;
     const cx=vertical?25:0, cy=vertical?-11:-29, a=vertical?'start':'middle';
@@ -29,13 +29,13 @@ function schematic(id,p={},s={}) {
       (value?txt(cx,vertical?9:31,value,muted,a,11,500):'')+'</g>';
     pieces.push(html);
   };
-  const R=(name,x,y,value,v=false)=>sym(name,x,y,c=>line(-40,0,-24,0,c)+rect(-24,-8,48,16,'#10263c',c)+line(24,0,40,0,c),value,v);
+  const R=(name,x,y,value,v=false)=>sym(name,x,y,c=>line(-40,0,-24,0,c)+rect(-24,-8,48,16,'#ffffff',c)+line(24,0,40,0,c),value,v);
   const C=(name,x,y,value,v=false)=>sym(name,x,y,c=>line(-40,0,-5,0,c)+line(-5,-13,-5,13,c,2.4)+line(5,-13,5,13,c,2.4)+line(5,0,40,0,c),value,v);
-  const K=(name,x,y,closed,value='',v=false)=>sym(name,x,y,c=>line(-40,0,-22,0,c)+line(22,0,40,0,c)+circle(-19,0,3,'#10263c',c)+circle(19,0,3,'#10263c',c)+line(-16,0,16,closed?0:-16,c,2.3),value,v,closed);
+  const K=(name,x,y,closed,value='',v=false)=>sym(name,x,y,c=>line(-40,0,-22,0,c)+line(22,0,40,0,c)+circle(-19,0,3,'#ffffff',c)+circle(19,0,3,'#ffffff',c)+line(-16,0,16,closed?0:-16,c,2.3),value,v,closed);
   const LED=(name,x,y,on,v=false)=>sym(name,x,y,c=>line(-40,0,-13,0,c)+path([[-13,-12],[7,0],[-13,12],[-13,-12]],c)+line(7,-13,7,13,c,2.1)+line(7,0,40,0,c)+
     path([[-5,-16],[11,-29],[5,-28]],on?amber:c)+path([[8,-13],[24,-26],[17,-25]],on?amber:c),on?'发光':'熄灭',v,on);
   const L=(name,x,y,val)=>sym(name,x,y,c=>line(-40,0,-28,0,c)+'<path d="M-28,0 q7,-22 14,0 q7,-22 14,0 q7,-22 14,0 q7,-22 14,0" fill="none" stroke="'+c+'" stroke-width="1.8"/>'+line(28,0,40,0,c),val);
-  const X=(name,x,y,val)=>sym(name,x,y,c=>line(-40,0,-16,0,c)+line(-16,-15,-16,15,c)+rect(-11,-11,22,22,'#10263c',c)+line(16,-15,16,15,c)+line(16,0,40,0,c),val);
+  const X=(name,x,y,val)=>sym(name,x,y,c=>line(-40,0,-16,0,c)+line(-16,-15,-16,15,c)+rect(-11,-11,22,22,'#ffffff',c)+line(16,-15,16,15,c)+line(16,0,40,0,c),val);
   const S=(x,y,name='VCC',val='3.3 V')=>{pieces.push(path([[x,y],[x,y-14],[x-7,y-7],[x,y-14],[x+7,y-7]],amber,1.7)); label(x,y-21,name+' '+val,amber);};
   const G=(x,y,name='0 V')=>{pieces.push(line(x,y,x,y+6)+line(x-12,y+6,x+12,y+6)+line(x-8,y+10,x+8,y+10)+line(x-4,y+14,x+4,y+14));if(name)label(x+20,y+13,name,muted,'start');};
   const source=(x,y,n,kind='∿')=>{ pieces.push('<g class="sch-part'+active(n)+'" data-part="'+safe(n)+'" tabindex="0" role="button" aria-label="'+safe(n)+' 信号源">'+line(x,y-40,x,y-18)+circle(x,y,18)+line(x,y+18,x,y+40)+txt(x,y+5,kind,amber)+'</g>');label(x-25,y+4,n,muted,'end');};
@@ -47,9 +47,9 @@ function schematic(id,p={},s={}) {
     label(x-43,y+17,mos?'G':'B',amber);label(x+30,y-32,mos?'D':'C',amber);label(x+30,y+42,mos?'S':'E',amber);
   };
   const block=(name,x,y,w,h,line1,line2='',accent=ink)=>{pieces.push('<g class="sch-part'+active(name)+'" data-part="'+safe(name)+'" tabindex="0" role="button" aria-label="'+safe(name)+'">'+
-    rect(x,y,w,h,'#10263c',accent,6)+txt(x+w/2,y+h/2+(line2?-4:4),line1,white)+(line2?txt(x+w/2,y+h/2+16,line2,muted,'middle',11):'')+'</g>');};
+    rect(x,y,w,h,'#ffffff',accent,6)+txt(x+w/2,y+h/2+(line2?-4:4),line1,white)+(line2?txt(x+w/2,y+h/2+16,line2,muted,'middle',11):'')+'</g>');};
   const comparator=(name,x,y,hyst,yHigh)=>{pieces.push('<g class="sch-part'+active(name)+'" data-part="'+safe(name)+'" tabindex="0" role="button" aria-label="'+safe(name)+'">'+
-    path([[x,y-38],[x+95,y],[x,y+38],[x,y-38]],ink,1.8,'style="fill:#10263c"')+
+    path([[x,y-38],[x+95,y],[x,y+38],[x,y-38]],ink,1.8,'style="fill:#ffffff"')+
     txt(x+10,y-9,'+',white)+txt(x+10,y+21,'−',white)+
     (hyst?path([[x+32,y+8],[x+32,y-7],[x+57,y-7],[x+57,y+8],[x+32,y+8],[x+42,y-7],[x+50,y+8]],teal,1.3):txt(x+39,y+4,name,yHigh?teal:white))+'</g>');};
   const rail=(name,x,y,t)=>{wire([x,y],[x+55,y]);node(x,y);pill(x+66,y+4,name+' '+t);};
@@ -220,21 +220,21 @@ function schematic(id,p={},s={}) {
     default: label(300,150,'此课程未注册教学原理图');
   }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="group" aria-label="课程 '+safe(id)+' 的电气原理图" class="lab-schematic">'+
-    '<title>课程 '+safe(id)+' · 电气原理图</title><defs><pattern id="sch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#3b5d78" stroke-width=".6" opacity=".48"/></pattern></defs>'+
-    '<style>@keyframes schDash{to{stroke-dashoffset:-11}}.lab-schematic{display:block;width:100%;height:100%;max-height:100%;font-family:system-ui,sans-serif}.sch-flow{animation:schDash .55s linear infinite;pointer-events:none}.sch-part{cursor:pointer;outline:none}.sch-part:hover,.sch-part:focus-visible,.sch-part.active{filter:drop-shadow(0px 0px 4px #4eead464)}.sch-part:hover .sch-hit,.sch-part:focus-visible .sch-hit{stroke:#59edcf;stroke-width:.8;stroke-dasharray:3 3;fill:#50e5c512}@media(prefers-reduced-motion:reduce){.sch-flow{animation:none}}</style>'+
-    '<rect width="600" height="300" rx="8" fill="#0d2036"/><rect width="600" height="300" rx="8" fill="url(#sch-grid)"/>'+
+    '<title>课程 '+safe(id)+' · 电气原理图</title><defs><pattern id="sch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cbd5e1" stroke-width=".6" opacity=".48"/></pattern></defs>'+
+    '<style>@keyframes schDash{to{stroke-dashoffset:-11}}.lab-schematic{display:block;width:100%;height:100%;max-height:100%;font-family:system-ui,sans-serif}.sch-flow{animation:schDash .55s linear infinite;pointer-events:none}.sch-part{cursor:pointer;outline:none}.sch-part:hover,.sch-part:focus-visible,.sch-part.active{filter:drop-shadow(0px 0px 4px rgba(13,148,136,.28))}.sch-part:hover .sch-hit,.sch-part:focus-visible .sch-hit{stroke:#0d9488;stroke-width:.8;stroke-dasharray:3 3;fill:rgba(13,148,136,.08)}@media(prefers-reduced-motion:reduce){.sch-flow{animation:none}}</style>'+
+    '<rect width="600" height="300" rx="8" fill="#f8fafc"/><rect width="600" height="300" rx="8" fill="url(#sch-grid)"/>'+
     bones.join('')+pieces.join('')+notes.join('')+txt(18,290,caption,muted,'start',11,500)+'</svg>';
 }
 
 
 function renderDeclarativeSchematic(spec, p = {}, s = {}) {
  const sc = spec.schematic || {};
- const ink = '#b1cee5', white = '#e9f4ff', muted = '#90aec5', teal = '#59edcf', amber = '#ffbf5c', dim = '#4a647a';
+ const ink = '#334155', white = '#0f172a', muted = '#64748b', teal = '#0d9488', amber = '#d97706', dim = '#94a3b8';
  const ref = s?.selectedPart?.id || s?.selectedPart || s?.part || '';
  const safe = v => String(v ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
  const path = (pts, col = ink, w = 1.8) => '<polyline points="' + pts.map(q => q.join(',')).join(' ') + '" stroke="' + col + '" stroke-width="' + w + '" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
  const line = (x, y, x2, y2, col = ink, w = 1.8) => path([[x, y], [x2, y2]], col, w);
- const rect = (x, y, w, h, fill = '#10263c', stroke = ink, rx = 2) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.65"/>';
+ const rect = (x, y, w, h, fill = '#ffffff', stroke = ink, rx = 2) => '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + rx + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.65"/>';
  const txt = (x, y, t, fill = white, a = 'middle', size = 12.5, weight = 550) => '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" fill="' + fill + '" font-size="' + size + '" font-weight="' + weight + '">' + safe(t) + '</text>';
  const bones = (sc.wires || []).map(pts => path(pts));
  const pieces = [];
@@ -255,7 +255,7 @@ function renderDeclarativeSchematic(spec, p = {}, s = {}) {
   } else if (pt.kind === 'gnd') {
    pieces.push(line(pt.x, pt.y, pt.x, pt.y + 6) + line(pt.x - 12, pt.y + 6, pt.x + 12, pt.y + 6) + line(pt.x - 8, pt.y + 10, pt.x + 8, pt.y + 10) + line(pt.x - 4, pt.y + 14, pt.x + 4, pt.y + 14) + txt(pt.x + 18, pt.y + 13, pt.label || '0V', muted, 'start', 11));
   } else if (pt.kind === 'R') {
-   sym(pt.id, pt.x, pt.y, c => line(-40, 0, -24, 0, c) + rect(-24, -8, 48, 16, '#10263c', c) + line(24, 0, 40, 0, c), pt.label, val, pt.vertical, enabled);
+   sym(pt.id, pt.x, pt.y, c => line(-40, 0, -24, 0, c) + rect(-24, -8, 48, 16, '#ffffff', c) + line(24, 0, 40, 0, c), pt.label, val, pt.vertical, enabled);
   } else if (pt.kind === 'C') {
    sym(pt.id, pt.x, pt.y, c => line(-40, 0, -5, 0, c) + line(-5, -13, -5, 13, c, 2.3) + line(5, -13, 5, 13, c, 2.3) + line(5, 0, 40, 0, c), pt.label, val, pt.vertical, enabled);
   } else if (pt.kind === 'L') {
@@ -265,14 +265,14 @@ function renderDeclarativeSchematic(spec, p = {}, s = {}) {
   } else if (pt.kind === 'mos') {
    const on = !!s.on;
    pieces.push('<g class="sch-part' + (ref === pt.id ? ' active' : '') + '" data-part="' + safe(pt.id) + '" tabindex="0" role="button">' +
-    '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="32" fill="#10263c" stroke="' + (on ? teal : ink) + '" stroke-width="1.7"/>' +
+    '<circle cx="' + pt.x + '" cy="' + pt.y + '" r="32" fill="#ffffff" stroke="' + (on ? teal : ink) + '" stroke-width="1.7"/>' +
     line(pt.x - 36, pt.y, pt.x - 12, pt.y, ink) + line(pt.x - 12, pt.y - 16, pt.x - 12, pt.y + 16, ink) +
     line(pt.x - 4, pt.y - 16, pt.x + 16, pt.y - 16, ink) + line(pt.x - 4, pt.y + 16, pt.x + 16, pt.y + 16, on ? teal : ink) +
     line(pt.x + 16, pt.y - 40, pt.x + 16, pt.y - 16, ink) + line(pt.x + 16, pt.y + 16, pt.x + 16, pt.y + 40, on ? teal : ink) +
     txt(pt.x - 44, pt.y + 5, pt.label || pt.id, on ? teal : white, 'end', 12) + '</g>');
   } else if (pt.kind === 'block') {
    pieces.push('<g class="sch-part' + (ref === pt.id ? ' active' : '') + '" data-part="' + safe(pt.id) + '" tabindex="0" role="button">' +
-    rect(pt.x, pt.y, pt.w || 100, pt.h || 60, '#10263c', ref === pt.id ? teal : ink, 6) +
+    rect(pt.x, pt.y, pt.w || 100, pt.h || 60, '#ffffff', ref === pt.id ? teal : ink, 6) +
     txt(pt.x + (pt.w || 100) / 2, pt.y + (pt.h || 60) / 2 - 4, pt.label || pt.id, white) +
     (pt.sub ? txt(pt.x + (pt.w || 100) / 2, pt.y + (pt.h || 60) / 2 + 14, pt.sub, muted, 'middle', 10.5) : '') + '</g>');
   }
@@ -281,12 +281,12 @@ function renderDeclarativeSchematic(spec, p = {}, s = {}) {
   const raw = s[pl.field];
   const label = (pl.prefix || '') + (typeof raw === 'number' && Number.isFinite(raw) ? raw.toFixed(2) : '—') + ' ' + (pl.unit || '');
   const w = Math.max(82, label.length * 8.5 + 18);
-  return rect(pl.x, pl.y - 17, w, 23, '#0b243b', '#30506c', 6) + txt(pl.x + 9, pl.y, label, pl.color || teal, 'start', 11.5, 620);
+  return rect(pl.x, pl.y - 17, w, 23, '#eff6ff', '#93c5fd', 6) + txt(pl.x + 9, pl.y, label, pl.color || teal, 'start', 11.5, 620);
  });
  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" role="group" aria-label="' + safe(spec.title) + ' 声明式原理图" class="lab-schematic">' +
-  '<title>' + safe(spec.title) + '</title><defs><pattern id="sch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#3b5d78" stroke-width=".6" opacity=".48"/></pattern></defs>' +
-  '<style>.lab-schematic{display:block;width:100%;height:100%;max-height:100%;font-family:system-ui,sans-serif}.sch-part{cursor:pointer;outline:none}.sch-part:hover,.sch-part.active{filter:drop-shadow(0 0 4px #4eead464)}.sch-part:hover .sch-hit{stroke:#59edcf;stroke-width:.8;stroke-dasharray:3 3;fill:#50e5c512}</style>' +
-  '<rect width="600" height="300" rx="8" fill="#0d2036"/><rect width="600" height="300" rx="8" fill="url(#sch-grid)"/>' +
+  '<title>' + safe(spec.title) + '</title><defs><pattern id="sch-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#cbd5e1" stroke-width=".6" opacity=".48"/></pattern></defs>' +
+  '<style>.lab-schematic{display:block;width:100%;height:100%;max-height:100%;font-family:system-ui,sans-serif}.sch-part{cursor:pointer;outline:none}.sch-part:hover,.sch-part.active{filter:drop-shadow(0 0 4px rgba(13,148,136,.28))}.sch-part:hover .sch-hit{stroke:#0d9488;stroke-width:.8;stroke-dasharray:3 3;fill:rgba(13,148,136,.08)}</style>' +
+  '<rect width="600" height="300" rx="8" fill="#f8fafc"/><rect width="600" height="300" rx="8" fill="url(#sch-grid)"/>' +
   bones.join('') + pieces.join('') + pills.join('') + txt(18, 290, sc.caption || spec.title, muted, 'start', 11, 500) + '</svg>';
 }
 export function renderSchematic(id, p = {}, s = {}) {

@@ -1,0 +1,451 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-AK-07",
+  "title": "卡帕西 07 · 注意力 ③ Q/K/V 与按需选择",
+  "revision": 0,
+  "viewport": {
+    "x": 24,
+    "y": 18,
+    "zoom": 0.78
+  },
+  "nodes": [
+    {
+      "id": "fr-concept",
+      "type": "frame",
+      "x": 24,
+      "y": 104,
+      "w": 1240,
+      "h": 351,
+      "name": "原理与核心公式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "text": "",
+      "style": "dashed"
+    },
+    {
+      "id": "topic",
+      "type": "rect",
+      "x": 24,
+      "y": 20,
+      "w": 420,
+      "h": 62,
+      "name": "矩形",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "GPT  /  07    注意力 ③ Q/K/V 与按需选择"
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "x": 464,
+      "y": 20,
+      "w": 800,
+      "h": 62,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "面对两个历史位置，模型怎么决定此刻更该听哪一个的？"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "x": 46,
+      "y": 152,
+      "w": 486,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "上一讲把历史平均分权重，太死板了。现在每个位置用自己的向量算出三个角色：查询 Q（我想找什么）、键 K（我有什么标签）、值 V（被选中时递出什么内容）。Q 和 K 的点积决定关注多少，最后搬运的是 V。三套投影矩阵都会随训练自动学好。"
+    },
+    {
+      "id": "derive",
+      "type": "text",
+      "x": 552,
+      "y": 152,
+      "w": 492,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#334155",
+      "text": "第 24 格输入形状为 [4, 8, 32]，Q/K/V 各自投影成 [4, 8, 16]。把 K 转置最后两维变成 [4, 16, 8]，相乘得到的打分表 Q @ Kᵀ 是 [4, 8, 8]，每个样本互不串通。打分经过掩码和 Softmax 后再乘 V，输出回到 [4, 8, 16]。"
+    },
+    {
+      "id": "rule",
+      "type": "formula",
+      "x": 46,
+      "y": 356,
+      "w": 998,
+      "h": 77,
+      "name": "推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "latex": "A=\\mathrm{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt d}+M\\right),\\quad Z=AV"
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "x": 1066,
+      "y": 157,
+      "w": 134,
+      "h": 47,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "悬浮图标查看"
+    },
+    {
+      "id": "detail0",
+      "type": "callout",
+      "x": 1202,
+      "y": 228,
+      "w": 40,
+      "h": 40,
+      "name": "练习核答",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "默认 Q=K=I 时，位置 1 的分数为 [1, 0]，Softmax 权重约为 [0.731, 0.269]，乘以 V=[2, 6] 得到约 3.076。若把 Q 首行改成 [0, 3]，分数变成 [0, 3]，第二项权重升至约 0.953，输出升至约 5.810。\n\n只改 V 会改变“搬运的内容”，只要 Q 和 K 不变，注意力权重 A 本身纹丝不动。另注意本实验台为演示 Q/K/V 通道，暂未叠加因果掩码和 1/√d 缩放（见 06、08 讲）。",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "label0",
+      "type": "text",
+      "x": 1066,
+      "y": 228,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "练习核答"
+    },
+    {
+      "id": "detail2",
+      "type": "callout",
+      "x": 1202,
+      "y": 318,
+      "w": 40,
+      "h": 40,
+      "name": "原课链接",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "GitHub 源码（gpt.py L64–90）\nhttps://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L64-L90\n\n原课 Colab 笔记本\nhttps://colab.research.google.com/drive/1JMLa53HDuA-i7ZBmqV7ZnA3c_fvtXnx-\n\n视频 · 位置向量（1:00:18）\nhttps://youtu.be/kCc8FmEb1nY?t=3618\n视频 · Q、K、V（1:02:00）\nhttps://youtu.be/kCc8FmEb1nY?t=3720\n视频 · 位置间通信（1:11:38）\nhttps://youtu.be/kCc8FmEb1nY?t=4298\n视频 · 顺序信息（1:12:46）\nhttps://youtu.be/kCc8FmEb1nY?t=4366\n视频 · 批次隔离（1:13:40）\nhttps://youtu.be/kCc8FmEb1nY?t=4420",
+      "tone": "note",
+      "collapsed": true
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "x": 1066,
+      "y": 318,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "原课链接"
+    },
+    {
+      "id": "lab",
+      "type": "frame",
+      "x": 24,
+      "y": 479,
+      "w": 1240,
+      "h": 525,
+      "name": "分区画框",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "双击 Q / K / V 改值  ·  把 Q 首行改成 [0, 3] 看权重与输出偏向 6；把 V 互换为 [[6],[2]] 看权重不变",
+      "style": "solid"
+    },
+    {
+      "id": "q",
+      "type": "matrix",
+      "x": 46,
+      "y": 528,
+      "w": 265,
+      "h": 205,
+      "name": "查询 Q（2×2）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "k",
+      "type": "matrix",
+      "x": 336,
+      "y": 528,
+      "w": 265,
+      "h": 205,
+      "name": "键 K（2×2）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "kt",
+      "type": "calculation",
+      "x": 626,
+      "y": 528,
+      "w": 285,
+      "h": 205,
+      "name": "转置键 Kᵀ",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "transpose",
+      "precision": "approx"
+    },
+    {
+      "id": "scores",
+      "type": "calculation",
+      "x": 936,
+      "y": 528,
+      "w": 305,
+      "h": 205,
+      "name": "打分 Q × Kᵀ",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "v",
+      "type": "matrix",
+      "x": 46,
+      "y": 766,
+      "w": 265,
+      "h": 212,
+      "name": "值 V（历史 2 与 6）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          2
+        ],
+        [
+          6
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "weights",
+      "type": "calculation",
+      "x": 336,
+      "y": 766,
+      "w": 285,
+      "h": 212,
+      "name": "注意力权重 A",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "softmaxRows",
+      "precision": "approx"
+    },
+    {
+      "id": "attnOut",
+      "type": "calculation",
+      "x": 646,
+      "y": 766,
+      "w": 285,
+      "h": 212,
+      "name": "加权输出 A × V",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "probe",
+      "type": "nnProbe",
+      "x": 956,
+      "y": 766,
+      "w": 285,
+      "h": 212,
+      "name": "探针 · 位置 1 输出",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "path": "0.0"
+      }
+    },
+    {
+      "id": "task",
+      "type": "sticky",
+      "x": 24,
+      "y": 1030,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fefce8",
+      "text": "01  ·  动手改 Q / K / V 验证\n\n默认 Q=K=I 时，位置 1 打分为 [1, 0]，输出约 3.076（更靠 2）。试着把 Q 首行改成 [0, 3]，看权重和探针输出如何倒向 6；再把 V 互换成 [[6],[2]]，观察权重 A 完全不变、只有输出翻转。"
+    },
+    {
+      "id": "read",
+      "type": "sticky",
+      "x": 444,
+      "y": 1030,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "02  ·  原 Colab 第 24–26 格\n\n对比 wei[0] 的第 1 行、第 2 行和最后一行，体会“每个位置都按自己的需求给历史打分”。注意第 24 格先演示未缩放的点积，位置向量会在完整模型里叠加。"
+    },
+    {
+      "id": "reference",
+      "type": "sticky",
+      "x": 864,
+      "y": 1030,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L64–90\n\n1:00:18   位置向量\n1:02:00   Q、K、V\n1:11:38   位置间通信\n1:12:46   顺序信息\n1:13:40   批次隔离"
+    },
+    {
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 1297,
+      "w": 1240,
+      "h": 180,
+      "name": "单头自注意力（Q / K / V）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "lang": "python",
+      "highlight": "2-4",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L64-L90",
+      "text": "k, q, v = self.key(x), self.query(x), self.value(x)   # (B, T, head_size)\nwei = q @ k.transpose(-2, -1) * k.shape[-1]**-0.5     # (B, T, T) 打分表\nwei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf'))\nwei = F.softmax(wei, dim=-1)                          # 注意力权重\nout = wei @ v                                         # (B, T, head_size)"
+    }
+  ],
+  "edges": [
+    {
+      "id": "wire-0",
+      "from": "k.value",
+      "to": "kt.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-1",
+      "from": "q.value",
+      "to": "scores.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-2",
+      "from": "kt.value",
+      "to": "scores.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-3",
+      "from": "scores.value",
+      "to": "weights.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-4",
+      "from": "weights.value",
+      "to": "attnOut.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-5",
+      "from": "v.value",
+      "to": "attnOut.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-6",
+      "from": "attnOut.value",
+      "to": "probe.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

@@ -1,7 +1,7 @@
 // Backward-compatible generic math UI exports; no experiment side effects.
 export {renderLatex,validateMath,mathHTML} from './formula-render.js';
-const navy='#162239', gray='#566478', faint='#e3eaf2', axis='#94a4b8';
-const blue='#315cec', amber='#c15a06', teal='#00847a';
+const navy='#0f172a', gray='#64748b', faint='#e2e8f0', axis='#94a3b8';
+const blue='#2563eb', amber='#d97706', teal='#0d9488';
 const clamp=(z,l,h)=>Math.max(l,Math.min(h,z));
 const snap=(z,step)=>+(Math.round(z/step)*step).toFixed(6);
 const pos=z=>+z.toFixed(3);

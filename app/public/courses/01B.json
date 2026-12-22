@@ -5,8 +5,8 @@
   "revision": 2,
   "viewport": {
     "x": 24,
-    "y": 16,
-    "zoom": 0.82
+    "y": 18,
+    "zoom": 0.8
   },
   "nodes": [
     {
@@ -20,7 +20,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "text": "① 从 KCL 到矩阵方程（静态推导公式，不随下方候选矩阵改变）",
       "style": "dashed"
     },
@@ -35,7 +35,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#00847a",
+      "color": "#0d9488",
       "text": "② 互动矩阵 A 与输入状态向量 u → 观察蓝 v 与橙 Av 是否共线",
       "style": "solid"
     },
@@ -65,7 +65,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#e8f1ff",
+      "color": "#eff6ff",
       "text": "01B · 哪些电压组合在放电时保持原来的比例？\n蓝 v 是当前节点电压，橙 Av 是候选矩阵对变化率 dv/dτ 的预测。"
     },
     {
@@ -79,7 +79,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#192239",
+      "color": "#0f172a",
       "latex": "\\tau=\\frac{t}{RC},\\quad v=\\binom{u_A}{u_B}"
     },
     {
@@ -93,7 +93,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#192239",
+      "color": "#0f172a",
       "latex": "\\frac{dv}{d\\tau}=A v"
     },
     {
@@ -107,7 +107,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#192239",
+      "color": "#0f172a",
       "latex": "Av=\\binom{u_B-2u_A}{u_A-2u_B}"
     },
     {
@@ -135,7 +135,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "rows": [
         [
           -2,
@@ -159,7 +159,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "values": [
         1,
         0
@@ -178,7 +178,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#315cec",
+      "color": "#2563eb",
       "v": [
         1,
         0
@@ -210,7 +210,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#dcfce7",
+      "color": "#f0fdfa",
       "text": "【② 双击左下角向量 u】\n依次改为 1,1 和 1,-1。橙箭头是蓝箭头的几倍？负号表示什么？"
     },
     {
@@ -238,7 +238,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#fff3b0",
+      "color": "#fefce8",
       "text": "【我的判断 · 双击写下理由，再做实验】\n保持比例不变的两个电压组合是……，它们对应的缩放倍数（特征值）是……"
     },
     {
@@ -252,7 +252,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#ede9fe",
+      "color": "#f5f3ff",
       "text": "【挑战】用 (1, 1) 与 (1, −1) 的线性组合拼出单侧初态 (1, 0)。"
     },
     {
@@ -266,7 +266,7 @@
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#059669",
+      "color": "#0d9488",
       "text": "【参考核对】\n• u = (1, 1) → Av = (−1, −1) = −1·u（同向等幅，特征值 λ₁ = −1）。\n• u = (1, −1) → Av = (−3, 3) = −3·u（反向等幅，特征值 λ₂ = −3，衰减快 3 倍）。\n• 挑战分解：(1, 0) = 0.5·(1, 1) + 0.5·(1, −1)。",
       "tone": "ok",
       "collapsed": true

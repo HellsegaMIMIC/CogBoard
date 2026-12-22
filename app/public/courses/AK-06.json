@@ -1,0 +1,383 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-AK-06",
+  "title": "卡帕西 06 · 注意力 ② 填 0 为何仍会泄漏",
+  "revision": 0,
+  "viewport": {
+    "x": 24,
+    "y": 18,
+    "zoom": 0.78
+  },
+  "nodes": [
+    {
+      "id": "fr-concept",
+      "type": "frame",
+      "x": 24,
+      "y": 104,
+      "w": 1240,
+      "h": 351,
+      "name": "原理与核心公式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "text": "",
+      "style": "dashed"
+    },
+    {
+      "id": "topic",
+      "type": "rect",
+      "x": 24,
+      "y": 20,
+      "w": 420,
+      "h": 62,
+      "name": "矩形",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "GPT  /  06    注意力 ② 填 0 为何仍会泄漏"
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "x": 464,
+      "y": 20,
+      "w": 800,
+      "h": 62,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "明明已经把上三角填成 0 了，未来的信息为什么还是漏了进来？"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "x": 46,
+      "y": 152,
+      "w": 486,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "关键在于分清“分数”和“权重”。上一讲里直接乘 X 的是权重，写 0 当然没问题；但接下来我们要先对分数做 Softmax（先取指数再归一化）。因为 e⁰ = 1 而不是 0，如果把禁止的位置填 0，它反而会分走一份权重！"
+    },
+    {
+      "id": "derive",
+      "type": "text",
+      "x": 552,
+      "y": 152,
+      "w": 492,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#334155",
+      "text": "看第 2 步：能看到的历史是 2 和 4，未来是 99。若分数为 [0, 0, 0]，权重就变成各 1/3，输出被拉到 35！只有把未来分数填成 −∞，即 [0, 0, −∞]，取指数后才会变成 [1, 1, 0]，归一化得到权重 [1/2, 1/2, 0]，输出干净地回到 3。"
+    },
+    {
+      "id": "rule",
+      "type": "formula",
+      "x": 46,
+      "y": 356,
+      "w": 998,
+      "h": 77,
+      "name": "推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "latex": "p_3=\\frac{e^s}{2+e^s},\\quad y=3(1-p_3)+99p_3"
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "x": 1066,
+      "y": 157,
+      "w": 134,
+      "h": 47,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "悬浮图标查看"
+    },
+    {
+      "id": "detail0",
+      "type": "callout",
+      "x": 1202,
+      "y": 228,
+      "w": 40,
+      "h": 40,
+      "name": "练习核答",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "当未来分数 s=−5 时，它仍有约 0.00336 的权重流向 99，把输出拉到约 3.322——虽小但没彻底切断。所以必须在 Softmax 之前把禁止位置填成真正的 −∞。\n\n另一个细节：因果掩码保留了“当前位置”（对角线），不会偷看答案，因为输入 X 和标签 Y 已经错开了一位。如果把对角线也遮掉，第 1 行就全是 −∞，Softmax 分母为 0 会算出 NaN。",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "label0",
+      "type": "text",
+      "x": 1066,
+      "y": 228,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "练习核答"
+    },
+    {
+      "id": "detail2",
+      "type": "callout",
+      "x": 1202,
+      "y": 318,
+      "w": 40,
+      "h": 40,
+      "name": "原课链接",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "GitHub 源码（gpt.py L82–88）\nhttps://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L82-L88\n\n原课 Colab 笔记本\nhttps://colab.research.google.com/drive/1JMLa53HDuA-i7ZBmqV7ZnA3c_fvtXnx-\n\n视频 · 掩码和 Softmax（54:42）\nhttps://youtu.be/kCc8FmEb1nY?t=3282\n视频 · 整理中间实现（58:26）\nhttps://youtu.be/kCc8FmEb1nY?t=3506",
+      "tone": "note",
+      "collapsed": true
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "x": 1066,
+      "y": 318,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "原课链接"
+    },
+    {
+      "id": "lab",
+      "type": "frame",
+      "x": 24,
+      "y": 479,
+      "w": 1240,
+      "h": 516,
+      "name": "分区画框",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "双击矩阵改值  ·  把 S 第 2 行第 3 列（未来位置）从 0 改成 −5、−100，看探针输出如何回到 3",
+      "style": "solid"
+    },
+    {
+      "id": "step0",
+      "type": "matrix",
+      "x": 46,
+      "y": 528,
+      "w": 360,
+      "h": 202,
+      "name": "分数矩阵 S（第 2 行未来填 0）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          0,
+          -100,
+          -100
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "step1",
+      "type": "calculation",
+      "x": 454,
+      "y": 528,
+      "w": 370,
+      "h": 202,
+      "name": "逐行 Softmax → 权重 W",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "softmaxRows",
+      "precision": "approx"
+    },
+    {
+      "id": "step2",
+      "type": "matrix",
+      "x": 872,
+      "y": 528,
+      "w": 370,
+      "h": 202,
+      "name": "值 X（历史 2,4 · 未来 99）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "rows": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          99
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "step3",
+      "type": "calculation",
+      "x": 46,
+      "y": 752,
+      "w": 570,
+      "h": 220,
+      "name": "加权输出 W × X",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "step4",
+      "type": "nnProbe",
+      "x": 656,
+      "y": 752,
+      "w": 586,
+      "h": 220,
+      "name": "探针 · 第 2 步输出（应为 3）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "path": "1.0"
+      }
+    },
+    {
+      "id": "task",
+      "type": "sticky",
+      "x": 24,
+      "y": 1021,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fefce8",
+      "text": "01  ·  动手改矩阵验证\n\n双击左上角 S，把第 2 行第 3 列（未来 99 对应的分数）从 0 依次改成 −5 和 −100，看右下角探针是否从 35 降到约 3.322 再回到 3。思考：如果连对角线也遮住，Softmax 会发生什么？"
+    },
+    {
+      "id": "read",
+      "type": "sticky",
+      "x": 444,
+      "y": 1021,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "02  ·  原 Colab 第 23 格\n\n先找出代码里 masked_fill 和 softmax 的先后顺序。再打印 wei 的第一行和上三角，确认每行之和为 1、未来权重严格为 0。"
+    },
+    {
+      "id": "reference",
+      "type": "sticky",
+      "x": 864,
+      "y": 1021,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L82–88\n\n54:42   掩码和 Softmax\n58:26   整理中间实现"
+    },
+    {
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 1288,
+      "w": 1240,
+      "h": 158,
+      "name": "因果掩码必须填 -inf 再做 Softmax",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "lang": "python",
+      "highlight": "2-3",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L82-L88",
+      "text": "wei = torch.zeros((T, T))                  # 初始打分（示例全 0）\nwei = wei.masked_fill(tril == 0, float('-inf'))  # 关键：exp(-inf) == 0\nwei = F.softmax(wei, dim=-1)               # 若填 0，exp(0)=1 会泄漏未来！\nout = wei @ x                              # 输出回到干净的前缀均值"
+    }
+  ],
+  "edges": [
+    {
+      "id": "wire-0",
+      "from": "step0.value",
+      "to": "step1.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-1",
+      "from": "step1.value",
+      "to": "step3.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-2",
+      "from": "step2.value",
+      "to": "step3.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-3",
+      "from": "step3.value",
+      "to": "step4.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

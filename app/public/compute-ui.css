@@ -24,11 +24,11 @@
 .compute-curve-form label{display:grid;gap:4px;color:#526581;font-size:12px;min-width:0}
 .compute-curve-form input{min-width:0;width:100%;font:13px ui-monospace,monospace}
 .compute-error{color:#ac2037!important;overflow-wrap:anywhere;white-space:normal;font-size:12px}
-.compute-card{height:100%;padding:9px 11px;display:flex;flex-direction:column;gap:5px;color:#24324a}
+.compute-card{height:100%;padding:9px 11px;display:flex;flex-direction:column;gap:5px;color:#0f172a;background:linear-gradient(180deg,#fafcff 0%,#ffffff 100%)}
 .compute-card-value{display:flex;gap:6px;min-height:0;flex:1}
-.compute-card-tag{line-height:1.25;color:#60718a;font-size:12px;font-weight:600}
-.compute-card .compute-number{font-size:23px;font-weight:600}
-.compute-edit{border:1px solid #dce6fa;align-self:flex-start;padding:3px 7px;color:#3155a6;font-size:11px;cursor:pointer}
+.compute-card-tag{line-height:1.25;color:#64748b;font-size:12px;font-weight:600}
+.compute-card .compute-number{font-size:23px;font-weight:650}
+.compute-edit{border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;align-self:flex-start;padding:3px 8px;color:#1d4ed8;font-size:11px;font-weight:550;cursor:pointer}
 .compute-card .compute-scroll,.compute-inspector-table .compute-scroll{width:100%;max-height:100%;overflow:auto}
 .compute-card .compute-scroll{overscroll-behavior:contain}
 .compute-inspector-table .compute-scroll,.compute-preview-value .compute-scroll{max-height:135px;max-width:100%}
@@ -40,18 +40,18 @@
 .compute-scalar b{color:#315cec}.compute-scalar .katex-display{margin:0;font-size:13px}
 .projection{width:44%;flex:none;font-size:11px;color:#587086;overflow:hidden;display:flex;flex-direction:column;text-align:center}
 .projection svg{width:100%;max-height:min(100%,90px);min-height:0}
-.compute-plot{height:100%;padding:6px 10px;display:flex;flex-direction:column;color:#526782;gap:5px}
-.compute-formulas{max-height:52px;overflow:auto;display:flex;flex-wrap:wrap;gap:4px;min-height:0}
+.compute-plot{height:100%;padding:8px 11px 10px;display:flex;flex-direction:column;color:#334155;gap:6px;background:linear-gradient(180deg,#fafcff 0%,#ffffff 100%)}
+.compute-formulas{max-height:52px;overflow:auto;display:flex;flex-wrap:wrap;gap:5px;min-height:0}
 .compute-formulas div{display:flex;min-width:0;align-items:center;gap:4px}
-.compute-formulas button{max-width:100%;overflow:hidden;white-space:nowrap;min-height:22px;padding:3px 6px;background:#f7f9fe;font-size:12px}
-.compute-formulas button:hover{background:#eaf1ff}
+.compute-formulas button{max-width:100%;overflow:hidden;white-space:nowrap;min-height:22px;padding:3px 8px;background:#ffffff;border:1px solid #dbe6f2;border-radius:7px;font-size:12px}
+.compute-formulas button:hover{background:#eff6ff;border-color:#93c5fd}
 .compute-formulas .katex-display{margin:0;font-size:12px}
-.compute-plot>svg{width:100%;min-height:110px;flex:1}
-.compute-plot-grid path{stroke:#e4ebf4}.compute-plot-grid .axis{stroke:#9fadc0}
+.compute-plot>svg{width:100%;min-height:110px;flex:1;background:#f8fafc;border:1px solid #dbe6f2;border-radius:9px;box-sizing:border-box}
+.compute-plot-grid path{stroke:#e2e8f0}.compute-plot-grid .axis{stroke:#94a3b8}
 .compute-curve path{stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.compute-plot-label{font-size:8px;fill:#637994}
-.compute-probes{max-height:55px;overflow:auto;gap:4px;display:flex;flex-wrap:wrap;align-items:center;font-size:11px}
-.compute-probes label{background:#f5f8fc;border-radius:4px;padding:4px 5px;font-variant-numeric:tabular-nums}
+.compute-plot-label{font-size:8px;fill:#64748b}
+.compute-probes{max-height:55px;overflow:auto;gap:5px;display:flex;flex-wrap:wrap;align-items:center;font-size:11px}
+.compute-probes label{background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;padding:3px 7px;font-variant-numeric:tabular-nums}
 .compute-bind{display:grid;gap:4px;margin:8px 0 10px}
 .compute-bind label{color:#354966;font-size:12px;font-weight:650}
 .compute-bind label small{display:inline!important;margin-left:4px;font-weight:400}
@@ -164,3 +164,17 @@
 
 #board[data-playing] .math-pending>span{display:none}
 #board[data-playing] .math-pending::before{content:'暂停后更新科学计算'}
+
+/* Studio visual sample: soft heatmap matrix & Softmax probability bars */
+.compute-result.is-heatmap{border-collapse:separate;border-spacing:3px;width:100%}
+.compute-result.is-heatmap tr:nth-child(2n){background:transparent}
+.compute-result.is-heatmap th{background:#f1f5f9;color:#64748b;border:0;border-radius:4px;font-size:10px;padding:3px 6px;min-width:20px;text-align:center}
+.compute-result.is-heatmap td{position:relative;border:0;border-radius:6px;padding:6px 8px;font:600 12px/1.25 ui-monospace,SFMono-Regular,Consolas,monospace;color:#1e293b;overflow:hidden;min-width:44px;transition:background-color .18s ease}
+.compute-result.is-heatmap td.is-zero{background:#f8fafc;color:#94a3b8;font-weight:500}
+.compute-result.is-heatmap td.is-dim{color:#94a3b8;font-weight:500}
+.compute-result.is-heatmap td.is-pos{color:#1e3a8a}
+.compute-result.is-heatmap td.is-neg{color:#991b1b}
+.compute-result.is-heatmap td.is-hi{color:#ffffff}
+.compute-result.is-prob td{padding-bottom:9px}
+.compute-result.is-prob td .cm-bar{position:absolute;left:0;bottom:0;height:3px;background:rgba(49,92,236,.58);border-radius:0 2px 0 0;pointer-events:none}
+.compute-result.is-prob td.is-hi .cm-bar{background:rgba(255,255,255,.78)}

@@ -1,0 +1,501 @@
+{
+  "schemaVersion": 2,
+  "docId": "course-AK-04",
+  "title": "卡帕西 04 · 训练一步，到底改了什么",
+  "revision": 0,
+  "viewport": {
+    "x": 24,
+    "y": 18,
+    "zoom": 0.78
+  },
+  "nodes": [
+    {
+      "id": "fr-concept",
+      "type": "frame",
+      "x": 24,
+      "y": 104,
+      "w": 1240,
+      "h": 351,
+      "name": "原理与核心公式",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "text": "",
+      "style": "dashed"
+    },
+    {
+      "id": "topic",
+      "type": "rect",
+      "x": 24,
+      "y": 20,
+      "w": 420,
+      "h": 62,
+      "name": "矩形",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "GPT  /  04    训练一步，到底改了什么"
+    },
+    {
+      "id": "question",
+      "type": "text",
+      "x": 464,
+      "y": 20,
+      "w": 800,
+      "h": 62,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "已经跑完 loss.backward() 了，为什么模型的预测一点没变？"
+    },
+    {
+      "id": "idea",
+      "type": "text",
+      "x": 46,
+      "y": 152,
+      "w": 486,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "一次训练分五步：取批次、前向算损失、清空旧梯度、反向求梯度、优化器更新权重。前四步都只是在“算账”，真正把新数值写进模型参数的是最后一步 optimizer.step()。另外，重复运行训练格会接着当前参数继续练，不会自动重置。"
+    },
+    {
+      "id": "derive",
+      "type": "text",
+      "x": 552,
+      "y": 152,
+      "w": 492,
+      "h": 188,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#334155",
+      "text": "假如两类概率是 [0.25, 0.75]，正确类是第二项，它对应的独热标签（正确答案 1，其余 0）是 [0, 1]。交叉熵对分数的梯度就是“预测减标签”：[0.25, −0.25]——压低错的、抬高对的。注意实际用到的 AdamW 还会参考历史梯度和权重衰减，步长不等于直接减梯度。"
+    },
+    {
+      "id": "rule",
+      "type": "formula",
+      "x": 46,
+      "y": 356,
+      "w": 998,
+      "h": 77,
+      "name": "推导",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "latex": "z_{new}=z-\\eta(p-1),\\quad p_{new}=1/(1+e^{-z_{new}})"
+    },
+    {
+      "id": "more",
+      "type": "text",
+      "x": 1066,
+      "y": 157,
+      "w": 134,
+      "h": 47,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0f172a",
+      "text": "悬浮图标查看"
+    },
+    {
+      "id": "detail0",
+      "type": "callout",
+      "x": 1202,
+      "y": 228,
+      "w": 40,
+      "h": 40,
+      "name": "练习核答",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "用最简单的 SGD 演示：学习率 η=0.2 时，正确类分数从 0 升到 0.1，概率从 0.5 升到约 0.525；把 η 改成 1，分数升到 0.5，概率约 0.622。这里固定了错误类分数，方便看清更新方向。\n\n第 16 格只打印单批损失，波动较大，不能单凭一个数判断模型有没有学好。正式脚本里的 estimate_loss 会切到 eval 模式、关掉梯度，对训练和验证集各抽多批求平均，再切回 train。",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "label0",
+      "type": "text",
+      "x": 1066,
+      "y": 228,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "练习核答"
+    },
+    {
+      "id": "detail2",
+      "type": "callout",
+      "x": 1202,
+      "y": 318,
+      "w": 40,
+      "h": 40,
+      "name": "原课链接",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "GitHub 源码（bigram.py L98–122）\nhttps://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/bigram.py#L98-L122\n\n原课 Colab 笔记本\nhttps://colab.research.google.com/drive/1JMLa53HDuA-i7ZBmqV7ZnA3c_fvtXnx-\n\n视频 · 训练二元模型（34:53）\nhttps://youtu.be/kCc8FmEb1nY?t=2093\n视频 · 整理脚本与评估（38:00）\nhttps://youtu.be/kCc8FmEb1nY?t=2280",
+      "tone": "note",
+      "collapsed": true
+    },
+    {
+      "id": "label2",
+      "type": "text",
+      "x": 1066,
+      "y": 318,
+      "w": 134,
+      "h": 46,
+      "name": "文字",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#7c3aed",
+      "text": "原课链接"
+    },
+    {
+      "id": "lab",
+      "type": "frame",
+      "x": 24,
+      "y": 479,
+      "w": 1240,
+      "h": 276,
+      "name": "分区画框",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "双击改值  ·  初始概率 p=0.5，试把学习率 η 从 0.2 改成 1，观察更新幅度",
+      "style": "solid"
+    },
+    {
+      "id": "step0",
+      "type": "scalar",
+      "x": 46,
+      "y": 528,
+      "w": 333,
+      "h": 208,
+      "name": "学习率（演示 SGD）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "symbol": "eta",
+      "source": "0.2",
+      "precision": "approx"
+    },
+    {
+      "id": "step1",
+      "type": "scalar",
+      "x": 476,
+      "y": 528,
+      "w": 333,
+      "h": 208,
+      "name": "更新后的正确类分数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "symbol": "z",
+      "source": "0.5*eta",
+      "refs": {
+        "eta": null
+      },
+      "precision": "approx"
+    },
+    {
+      "id": "step2",
+      "type": "scalar",
+      "x": 906,
+      "y": 528,
+      "w": 333,
+      "h": 208,
+      "name": "更新后的概率",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "symbol": "p",
+      "source": "1/(1+exp(-z))",
+      "refs": {
+        "z": null
+      },
+      "precision": "approx"
+    },
+    {
+      "id": "task",
+      "type": "sticky",
+      "x": 24,
+      "y": 781,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#fefce8",
+      "text": "01  ·  纸笔小练习\n\n先假设错误类分数固定为 0、正确类也从 0 起步，用普通梯度下降走一步。把学习率从 0.2 调到 1，记下正确类的新分数和概率，体会学习率控制“迈多大一步”。"
+    },
+    {
+      "id": "read",
+      "type": "sticky",
+      "x": 444,
+      "y": 781,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#eff6ff",
+      "text": "02  ·  原 Colab 第 15–17 格（含训练）\n\n第 15 格创建优化器，第 16 格会真正训练 100 步（可按需运行），第 17 格用训练后的模型采样。如果想先看注意力，也可以保留前面的 import 直接跳到 18 格。"
+    },
+    {
+      "id": "reference",
+      "type": "sticky",
+      "x": 864,
+      "y": 781,
+      "w": 400,
+      "h": 241,
+      "name": "便签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "03   /   ng-video-lecture    ·    源码对照\nbigram.py    L98–122\n\n34:53   训练二元模型\n38:00   整理脚本与评估"
+    },
+    {
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 1046,
+      "w": 1240,
+      "h": 180,
+      "name": "训练一步的五件套（PyTorch）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#2563eb",
+      "lang": "python",
+      "highlight": "2-5",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/bigram.py#L98-L122",
+      "text": "xb, yb = get_batch('train')                # 1. 取一批数据\nlogits, loss = model(xb, yb)               # 2. 前向计算损失\noptimizer.zero_grad(set_to_none=True)      # 3. 清空上一轮旧梯度\nloss.backward()                            # 4. 反向求导（此时权重未变）\noptimizer.step()                           # 5. 优化器真正更新参数"
+    },
+    {
+      "id": "nnLab",
+      "type": "frame",
+      "x": 24,
+      "y": 1254,
+      "w": 1240,
+      "h": 954,
+      "name": "可选实训台",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "text": "可选实训  ·  本机 CPU PyTorch 训练沙盒（不会自动运行；点击「仅计算 / 训练 1 步」才调用）",
+      "style": "dashed"
+    },
+    {
+      "id": "nnData",
+      "type": "nnDataset",
+      "x": 46,
+      "y": 1304,
+      "w": 390,
+      "h": 474,
+      "name": "线性样本（2 训练 + 1 验证）",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "features": [
+          [
+            -1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "targets": [
+          [
+            -1
+          ],
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ],
+        "split": [
+          "train",
+          "train",
+          "validation"
+        ]
+      }
+    },
+    {
+      "id": "nnTrain",
+      "type": "nnTrainer",
+      "x": 452,
+      "y": 1304,
+      "w": 390,
+      "h": 474,
+      "name": "训练控制器",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "settings": {
+          "learningRate": 0.1,
+          "optimizer": "sgd",
+          "loss": "mse",
+          "seed": 17
+        },
+        "sampleIndex": 2,
+        "runSteps": 5
+      }
+    },
+    {
+      "id": "nnTrace",
+      "type": "nnGraph",
+      "x": 858,
+      "y": 1304,
+      "w": 384,
+      "h": 474,
+      "name": "计算图 · 前向 / 反向追踪",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "direction": "forward",
+        "layer": 0,
+        "stage": 0
+      }
+    },
+    {
+      "id": "nnNet",
+      "type": "nnNetwork",
+      "x": 46,
+      "y": 1800,
+      "w": 390,
+      "h": 378,
+      "name": "单线性单元 1 → 1",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "inputSize": 1,
+        "layers": [
+          {
+            "size": 1,
+            "activation": "linear"
+          }
+        ]
+      }
+    },
+    {
+      "id": "nnGradProbe",
+      "type": "nnProbe",
+      "x": 452,
+      "y": 1800,
+      "w": 390,
+      "h": 378,
+      "name": "权重梯度探针",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#0d9488",
+      "config": {
+        "path": "layers.0.weightGradient"
+      }
+    },
+    {
+      "id": "nnNote",
+      "type": "sticky",
+      "x": 858,
+      "y": 1800,
+      "w": 384,
+      "h": 295,
+      "name": "实训说明",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#f0fdfa",
+      "text": "怎么用这个沙盒\n\n1. 需先在本机安装 CPU PyTorch（运行 launcher\\安装训练环境.cmd 或配置 app/.venv）。\n2. 点「仅计算」查看当前参数在验证行 (2, 2) 上的前向与梯度，权重不变。\n3. 点「训练 1 步」对比参数变化——重开白板不会自动训练。\n4. 未安装 PyTorch 时，上方标量实验仍可直接互动。"
+    }
+  ],
+  "edges": [
+    {
+      "id": "wire-0",
+      "from": "step0.value",
+      "to": "step1.eta",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "wire-1",
+      "from": "step1.value",
+      "to": "step2.z",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "nn-wire-0",
+      "from": "nnData.dataset",
+      "to": "nnTrain.dataset",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "nn-wire-1",
+      "from": "nnNet.network",
+      "to": "nnTrain.network",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "nn-wire-2",
+      "from": "nnTrain.trace",
+      "to": "nnTrace.trace",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "nn-wire-3",
+      "from": "nnTrain.trace",
+      "to": "nnGradProbe.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    }
+  ],
+  "selection": []
+}

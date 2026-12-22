@@ -145,26 +145,29 @@ function chart(snapshot,displayTimeUnit){
  const x=a=>x0+(dx?(a*factor-first)/dx*wx:wx/2);
  const y=b=>y0+(high-b)/dy*hy;
  const coords=p.map(([a,b])=>x(a).toFixed(2)+','+y(b).toFixed(2)).join(' ');
- const circles=p.length<=40?p.map(([a,b])=>'<circle cx="'+x(a).toFixed(2)+'" cy="'+y(b).toFixed(2)+'" r="3.9" fill="currentColor"><title>'+
+ const area=p.length>1?x(p[0][0]).toFixed(2)+',148 '+coords+' '+x(p.at(-1)[0]).toFixed(2)+',148':'';
+ const circles=p.length<=40?p.map(([a,b])=>'<circle cx="'+x(a).toFixed(2)+'" cy="'+y(b).toFixed(2)+'" r="3.6" fill="#0d9488" stroke="#ffffff" stroke-width="1.2"><title>'+
    esc(pretty(a*factor)+' '+fmtUnit(displayTimeUnit)+' · '+pretty(b)+' '+fmtUnit(snapshot.valueUnit))+'</title></circle>').join(''):'';
  const xt=(a,label)=>'<text x="'+a+'" y="169" text-anchor="middle">'+esc(label)+'</text>';
  const yt=(b,label)=>'<text x="68" y="'+b+'" text-anchor="end">'+esc(label)+'</text>';
- return '<svg data-waveform-chart role="img" aria-label="'+esc(snapshot.channel+' 采样曲线')+'" width="100%" height="172" viewBox="0 0 450 193">'+
-  '<rect x="76" y="23" width="348" height="125" rx="4" fill="currentColor" opacity=".032"/>'+
-  '<path d="M76 23H424 M76 85.5H424 M76 148H424 M76 23V148 M424 23V148" fill="none" stroke="currentColor" opacity=".26"/>'+
-  '<g fill="currentColor" font-size="11" font-family="sans-serif">'+yt(27,pretty(high))+yt(89.5,pretty((low+high)/2))+yt(152,pretty(low))+
+ return '<svg data-waveform-chart role="img" aria-label="'+esc(snapshot.channel+' 采样曲线')+'" width="100%" height="156" viewBox="0 0 450 193">'+
+  '<rect x="76" y="23" width="348" height="125" rx="6" fill="#f8fbff" stroke="#dbe6f2"/>'+
+  '<path d="M76 54.25H424 M76 85.5H424 M76 116.75H424 M163 23V148 M250 23V148 M337 23V148" fill="none" stroke="#e2ecf5" stroke-dasharray="3 3"/>'+
+  '<g fill="#475569" font-size="10.5" font-family="ui-monospace,Consolas,sans-serif">'+yt(27,pretty(high))+yt(89.5,pretty((low+high)/2))+yt(152,pretty(low))+
   (dx?xt(76,pretty(first))+xt(250,pretty((first+last)/2))+xt(424,pretty(last)):xt(250,pretty(first)))+
-  '<text x="76" y="15">'+esc(snapshot.channel+' / '+fmtUnit(snapshot.valueUnit))+'</text><text x="424" y="187" text-anchor="end">时间 / '+esc(fmtUnit(displayTimeUnit))+'</text></g>'+
-  '<g color="#0891b2"><polyline points="'+coords+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'+circles+'</g></svg>';
+  '<text x="76" y="15" font-family="system-ui,sans-serif" font-weight="600" fill="#0f172a">'+esc(snapshot.channel+' / '+fmtUnit(snapshot.valueUnit))+'</text><text x="424" y="187" text-anchor="end" font-family="system-ui,sans-serif" fill="#64748b">时间 / '+esc(fmtUnit(displayTimeUnit))+'</text></g>'+
+  '<g>'+ (area?'<polygon points="'+area+'" fill="rgba(13,148,136,0.09)"/>':'') +
+  '<polyline points="'+coords+'" fill="none" stroke="#0d9488" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>'+circles+'</g></svg>';
 }
 function render(n){
  const p=n.snapshot;
  if(!p)return '<p role="status">无采样快照，请从本地导入 CSV。</p>';
  const f=TIME[p.timeUnit]/TIME[n.displayTimeUnit];
  const range=pretty(p.samples[0][0]*f)+' 至 '+pretty(p.samples.at(-1)[0]*f)+' '+fmtUnit(n.displayTimeUnit);
- return '<div style="padding:5px 14px 8px;line-height:1.5"><div data-waveform-source><b>冻结快照</b> · '+esc(KIND[p.source.kind])+' · '+esc(p.source.name)+'</div>'+
-  chart(p,n.displayTimeUnit)+'<div data-waveform-count>'+esc(p.channel)+' · '+p.samples.length+' 个采样点 · <span data-waveform-range>'+esc(range)+'</span></div>'+
-  '<small style="opacity:.78">原始时间 '+esc(fmtUnit(p.timeUnit))+' · '+esc(p.source.runId)+' · RC 参数变更不会重写</small></div>';
+ return '<div class="cb-wave-card"><div class="cb-wave-head" data-waveform-source><b>冻结快照</b><span>'+esc(KIND[p.source.kind])+' · '+esc(p.source.name)+'</span></div>'+
+  '<div class="cb-wave-stage">'+chart(p,n.displayTimeUnit)+'</div>'+
+  '<div class="cb-wave-meta" data-waveform-count>'+esc(p.channel)+' · '+p.samples.length+' 个采样点 · <span data-waveform-range>'+esc(range)+'</span></div>'+
+  '<small class="cb-wave-foot">原始时间 '+esc(fmtUnit(p.timeUnit))+' · '+esc(p.source.runId)+' · RC 参数变更不会重写</small></div>';
 }
 function inspect(n,ctx={}){
  const {snapshot:p,displayTimeUnit}=n;if(!p)return '';

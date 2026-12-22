@@ -9,8 +9,8 @@ const val=x=>Number.isFinite(x) ? (Math.abs(x)>=1e8||Math.abs(x)>0&&Math.abs(x)<
 // must not read as the same rounded input when one of them is undefined.
 const probeText=x=>x===Math.PI/2?'π/2':x===-Math.PI/2?'−π/2':String(x);
 const types={rationalArray:'精确数组',points:'点集',measurement:'测量',series:'序列样本',conditions:'条件依据',domains:'有限域',tuples:'有限元组',constraints:'等式约束',tensor:'张量',groups:'共享组',geometry:'几何',metric:'度量',budget:'预算',experiment:'实验',proof:'推理',scalar:'标量',matrix:'矩阵',vector:'向量',function:'函数',functionGroup:'函数图',expression:'解析式',unknown:'待计算'};
-const operations={multiply:'矩阵乘法',transpose:'转置',determinant:'行列式',add:'相加',scale:'数乘',dot:'点积',outer:'外积',solve:'解方程组',leastSquares:'最小二乘'};
-const dual={multiply:'A × B',transpose:'Aᵀ',determinant:'det A',add:'A + B',scale:'k · A',dot:'u · v',outer:'u ⊗ v',solve:'Ax = b',leastSquares:'min ‖Ax − b‖₂'};
+const operations={multiply:'矩阵乘法',transpose:'转置',determinant:'行列式',add:'相加',scale:'数乘',dot:'点积',outer:'外积',softmaxRows:'逐行 Softmax',correlate1d:'一维互相关（不翻核）',solve:'解方程组',leastSquares:'最小二乘'};
+const dual={multiply:'A × B',transpose:'Aᵀ',determinant:'det A',add:'A + B',scale:'k · A',dot:'u · v',outer:'u ⊗ v',softmaxRows:'softmax(A)',correlate1d:'x ★ k',solve:'Ax = b',leastSquares:'min ‖Ax − b‖₂'};
 const opHints={
  multiply:'左、右输入按矩阵形状相乘。内维须相等；行向量和列向量可用转置转换。',
  transpose:'把矩阵的行列互换；行向量变列向量，列向量变行向量。',
@@ -19,6 +19,8 @@ const opHints={
  scale:'左侧连接标量参数或标量结果，右侧连接向量或矩阵。',
  dot:'连接两个等长向量，结果为标量。若要生成矩阵，请选外积。',
  outer:'连接两个向量，用各自的分量生成矩阵。顺序会改变行列。',
+ softmaxRows:'对矩阵每一行先减去该行最大值再做指数归一化，要求输入无量纲。',
+ correlate1d:'左端连接一维信号向量，右端连接卷积核向量，按有效窗口滑动求点积（不翻转卷积核）。',
  solve:'左侧连接方阵 A，右侧连接列向量 b。NumPy 求解 Ax = b，返回解和残差。',
  leastSquares:'左侧连接系数矩阵 A，右侧连接列向量 b。NumPy 最小化残差的二范数。'
 };
@@ -54,7 +56,31 @@ const dims=v=>Array.isArray(v)?(Array.isArray(v[0])?v.length+' × '+v[0].length:
 function latex(tex,fallback=tex){
   try{return renderLatex(tex)}catch{return '<code>'+html(fallback)+'</code>'}
 }
-function mathTable(value,record={}){
+function heatCell(x, mode, maxAbs) {
+  const num = Number(x);
+  if (!Number.isFinite(num)) return { cls: '', style: '', bar: '' };
+  if (mode === 'prob') {
+    const p = Math.max(0, Math.min(1, num));
+    const alpha = p < 1e-4 ? 0.02 : 0.08 + p * 0.72;
+    const cls = p >= 0.58 ? 'is-hi' : p < 1e-4 ? 'is-dim' : '';
+    return {
+      cls,
+      style: 'background:rgba(49,92,236,' + alpha.toFixed(3) + ')',
+      bar: '<span class="cm-bar" aria-hidden="true" style="width:' + (p * 100).toFixed(1) + '%"></span>'
+    };
+  }
+  if (num === 0) return { cls: 'is-zero', style: '', bar: '' };
+  const ratio = Math.min(1, Math.abs(num) / maxAbs);
+  const alpha = (0.045 + ratio * 0.165).toFixed(3);
+  return {
+    cls: num > 0 ? 'is-pos' : 'is-neg',
+    style: num > 0
+      ? 'background:rgba(37,99,235,' + alpha + ')'
+      : 'background:rgba(220,38,38,' + alpha + ')',
+    bar: ''
+  };
+}
+function mathTable(value,record={},opts={}){
   if(record.type==='expression'||typeof value==='string'){
     return '<div class="math-expression" data-compute-value data-raw="'+html(value)+'" title="'+html(value)+'">'+
       (record.latex?latex(record.latex,value):'<code>'+html(value)+'</code>')+'</div>';
@@ -62,8 +88,16 @@ function mathTable(value,record={}){
   if(!Array.isArray(value))return '<output class="compute-number" title="'+html(value)+'" data-compute-value>'+val(value)+'</output>';
   const matrix=Array.isArray(value[0]);
   const rows=matrix?value:record.orientation==='row'?[value]:value.map(x=>[x]);
-  return '<div class="compute-scroll" tabindex="0" aria-label="完整结果，可滚动查看"><table class="compute-result" aria-label="'+dims(value)+'结果" data-compute-value><tbody>'+
-    rows.map((row,i)=>'<tr><th scope="row">'+(i+1)+'</th>'+row.map(x=>'<td title="'+html(x)+'">'+val(x)+'</td>').join('')+'</tr>').join('')+
+  const numeric=rows.every(r=>r.every(x=>typeof x==='number'&&Number.isFinite(x)));
+  const mode=numeric?(opts.mode==='prob'?'prob':'signed'):'';
+  const maxAbs=mode==='signed'?Math.max(0,...rows.flat().map(Math.abs))||1:1;
+  const cls='compute-result'+(mode?' is-heatmap is-'+mode:'');
+  return '<div class="compute-scroll" tabindex="0" aria-label="完整结果，可滚动查看"><table class="'+cls+'" aria-label="'+dims(value)+'结果" data-compute-value><tbody>'+
+    rows.map((row,i)=>'<tr><th scope="row">'+(i+1)+'</th>'+row.map(x=>{
+      if(!mode)return '<td title="'+html(x)+'">'+val(x)+'</td>';
+      const h=heatCell(x,mode,maxAbs);
+      return '<td class="'+h.cls+'" style="'+h.style+'" title="'+html(x)+'">'+val(x)+h.bar+'</td>';
+    }).join('')+'</tr>').join('')+
     '</tbody></table></div>';
 }
 function projection(v,n){
@@ -189,7 +223,8 @@ export function computeCard(n,result,scene){
   const label=n.type==='calculation'?dual[n.operation]:n.type==='vectorPlot'?(hasInput(scene,n,'matrix')?'Av':'v'):'';
   let detail=[label,summary(r,value)].filter(Boolean).join(' · ');
   if(n.type==='matrix'&&square)detail+=' · det A = '+val(diagnostics?.determinant);
-  return '<div class="compute-card"><div class="compute-card-tag">'+html(detail)+'</div><div class="compute-card-value">'+mathTable(value,r)+projection(value,n)+'</div>'+diagnostic(diagnostics)+edit()+'</div>';
+  const mode=n.type==='calculation'&&n.operation==='softmaxRows'?'prob':'signed';
+  return '<div class="compute-card"><div class="compute-card-tag">'+html(detail)+'</div><div class="compute-card-value">'+mathTable(value,r,{mode})+projection(value,n)+'</div>'+diagnostic(diagnostics)+edit()+'</div>';
 }
 const cellValue=raw=>{
   const t=String(raw).trim();
