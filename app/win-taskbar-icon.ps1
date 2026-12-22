@@ -2,14 +2,16 @@
   [string]$IconPath = (Join-Path $PSScriptRoot 'public\favicon.ico'),
   [string]$TitleMatch = 'AI白板（CogBoard）',
   [int]$WaitSeconds = 30,
-  [int]$PollSeconds = 3
+  [int]$PollSeconds = 3,
+  [string]$MutexName = 'Local\CogBoardTaskbarIconWatcher',
+  [int]$TargetPid = 0
 )
 
 $ErrorActionPreference = 'SilentlyContinue'
 if (-not $IconPath -or -not (Test-Path -LiteralPath $IconPath)) { exit 0 }
 
 $createdNew = $false
-$mutex = New-Object System.Threading.Mutex($true, 'Local\CogBoardTaskbarIconWatcher', [ref]$createdNew)
+$mutex = New-Object System.Threading.Mutex($true, $MutexName, [ref]$createdNew)
 if (-not $createdNew) { exit 0 }
 
 Add-Type -TypeDefinition @'
@@ -21,6 +23,7 @@ using System.Runtime.InteropServices;
 public static class CogBoardTaskbarIcon {
   public delegate bool EnumWindowsProc(IntPtr hWnd, IntPtr lParam);
 
+  [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr value);
   [DllImport("user32.dll")] public static extern bool EnumWindows(EnumWindowsProc lpEnumFunc, IntPtr lParam);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr hWnd);
   [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern int GetWindowTextLength(IntPtr hWnd);
@@ -46,8 +49,8 @@ public static class CogBoardTaskbarIcon {
     return set;
   }
 
-  public static List<IntPtr> FindMatchingWindows(string titleMatch) {
-    var targetPids = GetBrowserPids();
+  public static List<IntPtr> FindMatchingWindows(string titleMatch, int targetPid) {
+    var targetPids = targetPid > 0 ? new HashSet<uint> { (uint)targetPid } : GetBrowserPids();
     var list = new List<IntPtr>();
     if (targetPids.Count == 0) return list;
     EnumWindows((hWnd, lParam) => {
@@ -70,6 +73,8 @@ public static class CogBoardTaskbarIcon {
 }
 '@
 
+[void][CogBoardTaskbarIcon]::SetProcessDpiAwarenessContext([IntPtr](-4))
+
 $iconCache = @{} # dpi -> @{ small = HICON; big = HICON }
 
 function Get-DpiIcons([uint32]$dpi) {
@@ -91,13 +96,17 @@ $WM_GETICON = [uint32]0x007F
 $WM_SETICON = [uint32]0x0080
 $SMTO_ABORTIFHUNG = [uint32]0x0002
 $seenAny = $false
+$firstSeenAt = $null
 $deadline = (Get-Date).AddSeconds([Math]::Max(5, $WaitSeconds))
 
 try {
   while ($true) {
-    $wins = [CogBoardTaskbarIcon]::FindMatchingWindows($TitleMatch)
+    $wins = [CogBoardTaskbarIcon]::FindMatchingWindows($TitleMatch, $TargetPid)
     if ($wins.Count -gt 0) {
-      $seenAny = $true
+      if (-not $seenAny) {
+        $seenAny = $true
+        $firstSeenAt = Get-Date
+      }
       foreach ($h in $wins) {
         $dpi = [CogBoardTaskbarIcon]::GetDpiForWindow($h)
         $pair = Get-DpiIcons $dpi
@@ -117,7 +126,11 @@ try {
           }
         }
       }
-      Start-Sleep -Seconds ([Math]::Max(2, $PollSeconds))
+      if ($firstSeenAt -and ((Get-Date) - $firstSeenAt).TotalSeconds -lt 12) {
+        Start-Sleep -Milliseconds 400
+      } else {
+        Start-Sleep -Seconds ([Math]::Max(2, $PollSeconds))
+      }
     } elseif ($seenAny) {
       break
     } elseif ((Get-Date) -ge $deadline) {

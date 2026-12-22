@@ -1,4 +1,4 @@
-import {spawn} from 'node:child_process'
+import {spawn,spawnSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
 import {join} from 'node:path'
 import {existsSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs'
@@ -56,9 +56,12 @@ try{
     const iconScript=join(app,'win-taskbar-icon.ps1')
     const iconFile=join(app,'public','favicon.ico')
     if(existsSync(iconScript)&&existsSync(iconFile)){
-      const iconWatcher=spawn(join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe'),['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',iconScript,'-IconPath',iconFile],{windowsHide:true,detached:true,stdio:'ignore'})
-      iconWatcher.on('error',()=>{})
-      iconWatcher.unref()
+      const psExe=join(process.env.SystemRoot||'C:\\Windows','System32','WindowsPowerShell','v1.0','powershell.exe')
+      const launchCmd="Start-Process -FilePath $env:MB_PS_EXE -WindowStyle Hidden -ArgumentList @('-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-File',([char]34+$env:MB_ICON_SCRIPT+[char]34),'-IconPath',([char]34+$env:MB_ICON_FILE+[char]34))"
+      spawnSync(psExe,['-NoProfile','-NonInteractive','-ExecutionPolicy','Bypass','-Command',launchCmd],{
+        windowsHide:true,stdio:'ignore',timeout:5000,
+        env:{...process.env,MB_PS_EXE:psExe,MB_ICON_SCRIPT:iconScript,MB_ICON_FILE:iconFile}
+      })
     }
     console.log('已请求 Chrome 打开 AI白板（CogBoard） '+version+' · '+url)
   }
