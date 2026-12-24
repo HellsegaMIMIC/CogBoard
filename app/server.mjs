@@ -59,11 +59,25 @@ if (!/^\d{1,5}$/.test(portSetting) || Number(portSetting)>65535) throw Error('PO
 const reservedServerPorts = process.env.MB_DESKTOP_PROMOTED === '1' ? [4317,4318,4319,4386] : [4317,4318,4319,4320,4386];
 if (reservedServerPorts.includes(Number(portSetting))) throw Error('4317–4320 和 4386 保留给旧版；候选版请用独立端口。');
 const aiDisabled=process.env.MB_DISABLE_AI==='1';
+const dshEmbed=process.env.MB_DSH_EMBED==='1';
+let dshParentOrigin=null;
+if(process.env.MB_DSH_PARENT_ORIGIN){
+ try{
+  const parsed=new URL(process.env.MB_DSH_PARENT_ORIGIN);
+  if(parsed.protocol!=='http:'||!['127.0.0.1','localhost'].includes(parsed.hostname)||parsed.pathname!=='/'||parsed.search||parsed.hash)throw Error();
+  dshParentOrigin=parsed.origin;
+ }catch{throw Error('MB_DSH_PARENT_ORIGIN 必须是本机 HTTP 来源');}
+}
+// DSH Desktop renders its UI under a custom scheme, separate from its HTTP listener.
+const dshFrameAncestors=dshParentOrigin ? dshParentOrigin+' dsh-app://app' : "'none'";
 const supportedTypes=new Set(aiToolSchema().types);
 const types = {'.pdf':'application/pdf','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.json':'application/json; charset=utf-8','.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf'};
 const headers = {
-  'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff', 'X-Frame-Options':'DENY',
-  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
+  'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff',
+  // DSH 桌面端在独立回环端口的主面板 iframe 中运行 CogBoard。仅该显式模式
+  // 放开回环父页面嵌入；普通启动仍用 DENY / frame-ancestors 'none'。
+  ...(dshEmbed?{}:{'X-Frame-Options':'DENY'}),
+  'Content-Security-Policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' data: blob:; manifest-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors "+(dshEmbed?dshFrameAncestors:"'none'")+"; form-action 'none'",
   'Referrer-Policy':'no-referrer', 'Cross-Origin-Resource-Policy':'same-origin',
   'Permissions-Policy':'camera=(), microphone=(), geolocation=()'
 };
@@ -95,7 +109,9 @@ function indexSession(req,res) {
     for(const old of sessions) if(old!==active?.session) {sessions.delete(old); break;}
   }
   sessions.add(s);
-  res.setHeader('Set-Cookie',cookieName+'='+s+'; HttpOnly; SameSite=Strict; Path=/');
+  // The desktop iframe is cross-site. Keep its session scoped to the embedding site.
+  const policy=dshEmbed && dshParentOrigin ? 'SameSite=None; Secure; Partitioned' : 'SameSite=Strict';
+  res.setHeader('Set-Cookie',cookieName+'='+s+'; HttpOnly; '+policy+'; Path=/');
 }
 async function serve(req,res,path) {
   if (!['GET','HEAD'].includes(req.method)) return reject(res,405,'请求方法错误');
@@ -129,7 +145,16 @@ async function serve(req,res,path) {
   if(!file || !mime) return reject(res,404,'没有该资源');
   let bytes;
   try {bytes=await readFile(file);} catch {return reject(res,404,'没有该资源');}
-  if(path==='/index.html') indexSession(req,res);
+  if(path==='/index.html') {
+    indexSession(req,res);
+    // Keep normal CogBoard byte-for-byte unchanged. In the DSH embedding mode
+    // only, add the small handshake script that posts ready/theme messages to
+    // the parent; all serving stays on this isolated loopback origin.
+    if(dshEmbed){
+     const parentMeta=dshParentOrigin?'<meta name="cogboard-dsh-parent" content="'+dshParentOrigin+'">':'';
+     bytes=Buffer.from(bytes.toString('utf8').replace('</head>',parentMeta+'<script src="/dsh-embed.js" defer></script></head>'));
+    }
+  }
   res.writeHead(200,{'Content-Type':mime,'Content-Length':bytes.length});
   res.end(req.method==='HEAD'?undefined:bytes);
 }
@@ -485,6 +510,15 @@ function shutdown(){
  stopping=true;for(const fn of [...activeCircuitWatchers])try{fn()}catch{}
  external.shutdown();stopScience();close('本机服务已退出');
  cleanStopFile();server.close();server.closeAllConnections();
+}
+const embedParentPid=Number(process.env.MB_DSH_PARENT_PID);
+if(process.env.MB_DSH_EMBED==='1'&&Number.isSafeInteger(embedParentPid)&&embedParentPid>0){
+ // The DSH host owns this short-lived isolated service. If the host exits
+ // without disposing the plugin, do not leave an orphan listener behind.
+ const parentWatch=setInterval(()=>{
+  try{process.kill(embedParentPid,0)}catch(error){if(error.code==='ESRCH')shutdown()}
+ },3000);
+ parentWatch.unref();
 }
 process.on('exit',()=>{revoke(active?.key);cleanStopFile()});
 for(const sig of ['SIGINT','SIGTERM']) process.once(sig,shutdown);

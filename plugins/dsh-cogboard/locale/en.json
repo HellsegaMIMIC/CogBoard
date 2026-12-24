@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "CogBoard",
+    "description": "Use CogBoard on the DeepSeek Harness conversation page with the composer still available: a Whiteboard view sits beside Chat and shares the same input box. Enabling it sets the conversation view to Whiteboard by default; choose Chat anytime to see text replies. CogBoard runs on its own local origin and data folder, separate from the desktop CogBoard app. Boards, backups and circuit files stay local; the embedded board keeps CogBoard's light canvas."
+  }
+}
