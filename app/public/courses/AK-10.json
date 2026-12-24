@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-10",
-  "title": "卡帕西 10 · 残差连接与 LayerNorm",
+  "docId": "course-AK-10-tensor1",
+  "title": "卡帕西 10 · 张量图解版 · 残差连接与 LayerNorm",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "网络越叠越深，怎样给信息和梯度留一条“直达高速路”？"
+      "color": "#174660",
+      "text": "归一化后，原始信息还在吗？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 242,
+      "name": "教学简写  ·  AK-10",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "残差连接不让新层推倒重来，而是写成“在原输入上做小修补”：y = x + f(x)。求导时 dy/dx = 1 + f'(x)，多出来的那个 1 就是一条直通高速路——就算分支刚初始化很弱，信号和梯度也能直接顺着主干传回去，大大缓解深层网络难训练的问题。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "GPT 采用 Pre-LN 结构：先做 LayerNorm 归一化，再进注意力或前馈支路，最后加回主干。它对“每个字自己的所有通道”单独拉齐均值 0、方差 1：比如向量 [2, 6]，均值 4、总体方差 4，归一化后约 [−1, 1]。就算给所有分量统一加 10，归一化结果也完全不变。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "\\hat{x}_i=(x_i-\\mu)/\\sqrt{\\sigma^2+10^{-5}}"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#2563eb",
+      "lang": "python",
+      "highlight": "1-3",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L121-L136",
+      "text": "u = self.ln1(x)\ndelta = self.sa(u)\nx = x + delta\nx = x + self.ffwd(self.ln2(x))\n# (12 − 14) / 2 = (2 − 4) / 2 = −1"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,129 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "残差连接不让新层推倒重来，而是写成“在原输入上做小修补”：y = x + f(x)。求导时 dy/dx = 1 + f'(x)，多出来的那个 1 就是一条直通高速路——就算分支刚初始化很弱，信号和梯度也能直接顺着主干传回去，大大缓解深层网络难训练的问题。\n\nGPT 采用 Pre-LN 结构：先做 LayerNorm 归一化，再进注意力或前馈支路，最后加回主干。它对“每个字自己的所有通道”单独拉齐均值 0、方差 1：比如向量 [2, 6]，均值 4、总体方差 4，归一化后约 [−1, 1]。就算给所有分量统一加 10，归一化结果也完全不变。\n\ndef forward(self, x):\n    x = x + self.sa(self.ln1(x))   # 残差相加：两侧都是 (B, T, C)\n    x = x + self.ffwd(self.ln2(x)) # 先 LayerNorm，再过支路，再加回主干\n    return x",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "两行输入 · 第二行整体加 10",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "C"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            2,
+            6,
+            12,
+            16
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "transform",
+      "type": "atg",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "沿通道减均值 · LayerNorm 第一步",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T5",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "C"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            2,
+            6,
+            12,
+            16
+          ]
+        },
+        "axes": [
+          1
+        ],
+        "matrix": [
+          [
+            0.5,
+            -0.5
+          ],
+          [
+            -0.5,
+            0.5
+          ]
+        ],
+        "maps": [],
+        "focus": [],
+        "measureRank": false,
+        "progress": 1
+      }
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 24,
+      "y": 360,
+      "w": 460,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "沿通道减均值后，两行都变成 [−2,2]。还要除以标准差才能归一化。残差支路把结果加回原输入。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +223,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "共同偏移量",
@@ -202,8 +239,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "通道均值",
@@ -221,8 +258,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "第一个通道归一化",
@@ -237,65 +274,6 @@
         "mu": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n把左侧偏移量改成 10 验证平移不变性。再画一个 [B, T, C] 的长方体，用彩笔标出 LayerNorm 是在哪一根轴上求均值和方差，为什么它不像 BatchNorm 那样依赖批次大小？"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  原 Colab 第 33–35 格\n\n依次读 33–35 格的小例子。留意第 33 格会改写变量 x 为二维张量；如果之后想回头重跑前面的注意力实验，记得先重新运行 20 或 24 格恢复 x。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L121–136\n\n1:26:48   残差支路\n1:32:51   比较归一化轴"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 158,
-      "name": "Pre-LN 残差连接（Transformer Block）",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "lang": "python",
-      "highlight": "2-3",
-      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L121-L136",
-      "text": "def forward(self, x):\n    x = x + self.sa(self.ln1(x))   # 残差相加：两侧都是 (B, T, C)\n    x = x + self.ffwd(self.ln2(x)) # 先 LayerNorm，再过支路，再加回主干\n    return x"
     }
   ],
   "edges": [
@@ -311,6 +289,14 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.mu",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.tensor",
+      "to": "transform.tensor",
       "kind": "data",
       "label": "",
       "arrow": true

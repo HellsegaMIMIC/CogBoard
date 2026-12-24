@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-12",
-  "title": "卡帕西 12 · 多头注意力的并行实现",
+  "docId": "course-AK-12-tensor1",
+  "title": "卡帕西 12 · 张量图解版 · 多头注意力的并行实现",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "怎样把 4 次循环调用各头，合并成一次痛快的矩阵乘法？"
+      "color": "#174660",
+      "text": "怎么让两个头同时算注意力？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 242,
+      "name": "教学简写  ·  AK-12",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "前面为了好懂，用列表推导式一个个跑注意力头，但真实工程里（如 nanoGPT 和 build-nanogpt）都把它们合在一起：先用一个大线性层一次性算出全部 Q、K、V，再把张量从 [B, T, C] 拆成 [B, H, T, d]。因为矩阵乘法默认只作用在最后两轴，多出来的 H 轴就被当成批处理并行算掉了。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "带具体数字走一遍：设 B=2、T=3、C=8、H=2。大投影产出 [2, 3, 24]，切 3 份得 [2, 3, 8]，重排成 [2, 2, 3, 4]。显式算出的注意力分数表形状是 [2, 2, 3, 3]。最后把头轴和时间轴换回去再拼回 [2, 3, 8]。另外，FlashAttention 等融合算子在底层甚至不用真的存下整张分数表。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "[B,T,H,d]\\rightarrow[B,H,T,d],\\qquad d=C/H"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#2563eb",
+      "lang": "python",
+      "highlight": "2-3",
+      "sourceUrl": "https://github.com/karpathy/build-nanogpt/blob/6104ab1b53920f6e2159749676073ff7d815c1fa/train_gpt2.py#L26-L41",
+      "text": "B, T, C = q.shape\nq = q.view(B, T, H, C // H)\nq = q.transpose(1, 2)\n# k 和 v 同样换轴\ny = F.scaled_dot_product_attention(\n    q, k, v, is_causal=True)\n# B × H × T × T = 2 × 2 × 3 × 3 = 36"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,146 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "前面为了好懂，用列表推导式一个个跑注意力头，但真实工程里（如 nanoGPT 和 build-nanogpt）都把它们合在一起：先用一个大线性层一次性算出全部 Q、K、V，再把张量从 [B, T, C] 拆成 [B, H, T, d]。因为矩阵乘法默认只作用在最后两轴，多出来的 H 轴就被当成批处理并行算掉了。\n\n带具体数字走一遍：设 B=2、T=3、C=8、H=2。大投影产出 [2, 3, 24]，切 3 份得 [2, 3, 8]，重排成 [2, 2, 3, 4]。显式算出的注意力分数表形状是 [2, 2, 3, 3]。最后把头轴和时间轴换回去再拼回 [2, 3, 8]。另外，FlashAttention 等融合算子在底层甚至不用真的存下整张分数表。\n\nqkv = self.c_attn(x)                                   # (B, T, 3*C)\nq, k, v = qkv.split(self.n_embd, dim=2)                # 各为 (B, T, C)\nq = q.view(B, T, H, d).transpose(1, 2)                 # (B, H, T, d)\nk = k.view(B, T, H, d).transpose(1, 2)                 # (B, H, T, d)\nv = v.view(B, T, H, d).transpose(1, 2)\ny = F.scaled_dot_product_attention(q, k, v, is_causal=True)\ny = y.transpose(1, 2).contiguous().view(B, T, C)       # 拼回 (B, T, C)",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "固定一个样本 · T × H × d",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "H",
+            "d"
+          ],
+          "shape": [
+            3,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            21,
+            22,
+            13,
+            14,
+            23,
+            24,
+            15,
+            16,
+            25,
+            26
+          ]
+        },
+        "order": [],
+        "rows": [
+          "T"
+        ],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "transform",
+      "type": "atg",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "换轴 · H × T × d，每行一个头",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "H",
+            "d"
+          ],
+          "shape": [
+            3,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            21,
+            22,
+            13,
+            14,
+            23,
+            24,
+            15,
+            16,
+            25,
+            26
+          ]
+        },
+        "order": [
+          "H",
+          "T",
+          "d"
+        ],
+        "rows": [
+          "H"
+        ],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 24,
+      "y": 360,
+      "w": 460,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "左边按时刻，右边按头。找到 23，核对它仍属于第 2 头、第 2 个时刻。换轴保留全部 12 个数。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +240,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "头数（取 1、2、4、8）",
@@ -202,8 +256,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "每头通道数",
@@ -221,8 +275,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "所有头的分数元素数",
@@ -236,65 +290,6 @@
         "d": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n用三种颜色分别画出批次轴 B、时间轴 T、头轴 H。试着推演：如果漏掉了 transpose(1, 2)，最后两维的矩阵乘法会把哪些维度错误地乘到一起？"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  源码对照阅读\n\n先读原 Colab 第 38 格里的逐头版本，再打开上方 build-nanogpt 的 train_gpt2.py 第 26–41 行对比。只需读懂维度变换，不必在笔记本里启动完整训练。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   build-nanogpt    ·    源码对照\ntrain_gpt2.py    L26–41\n\n1:46:22   对照 nanoGPT 的多头实现"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 228,
-      "name": "多头并行实现（build-nanogpt）",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "lang": "python",
-      "highlight": "3-4, 6",
-      "sourceUrl": "https://github.com/karpathy/build-nanogpt/blob/6104ab1b53920f6e2159749676073ff7d815c1fa/train_gpt2.py#L26-L41",
-      "text": "qkv = self.c_attn(x)                                   # (B, T, 3*C)\nq, k, v = qkv.split(self.n_embd, dim=2)                # 各为 (B, T, C)\nq = q.view(B, T, H, d).transpose(1, 2)                 # (B, H, T, d)\nk = k.view(B, T, H, d).transpose(1, 2)                 # (B, H, T, d)\nv = v.view(B, T, H, d).transpose(1, 2)\ny = F.scaled_dot_product_attention(q, k, v, is_causal=True)\ny = y.transpose(1, 2).contiguous().view(B, T, C)       # 拼回 (B, T, C)"
     }
   ],
   "edges": [
@@ -310,6 +305,14 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.d",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.tensor",
+      "to": "transform.tensor",
       "kind": "data",
       "label": "",
       "arrow": true

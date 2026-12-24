@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-16",
-  "title": "卡帕西 16 · 高效推理：GQA、KV Cache 与 FlashAttention",
+  "docId": "course-AK-16-tensor1",
+  "title": "卡帕西 16 · 张量图解版 · 高效推理：GQA、KV Cache 与 FlashAttention",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#db2777",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "上下文拉长到几万字，模型怎么做到既不爆显存又吐字飞快？"
+      "color": "#174660",
+      "text": "四个查询头需要存四份 KV 吗？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 220,
+      "name": "教学简写  ·  AK-16",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "逐字生成时，前面所有字的 K 和 V 都不会再变。KV Cache 把它们存进显存，新字只需算自己再去查缓存，省掉大量重复计算。但对话越长缓存越大。GQA（分组查询注意力）让多个 Q 头共用 1 组 KV 头（如 32 Q 共享 8 KV），显存直降到 1/4！"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "FlashAttention 解决的是另一种显存爆炸：常规注意力要先把整张 T×T 分数矩阵写回慢速显存（HBM）。它把 Q、K、V 切成小块放进极快的片上 SRAM，边算边做在线 Softmax，结果数学上完全等价，显存降为 O(T)，速度却快数倍。下例按 32 层/d=128/FP16/4K 算。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "\\mathrm{KV\\;Mem}=2\\,L\\,n_{\\mathrm{kv}}\\,d\\,T\\,b,\\qquad \\text{GQA: }n_{\\mathrm{kv}}\\ll n_q"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#be3647",
+      "lang": "python",
+      "highlight": "1-3",
+      "sourceUrl": "https://github.com/karpathy/nanochat",
+      "text": "K = torch.cat([K_cache, k_new], dim=2)\nV = torch.cat([V_cache, v_new], dim=2)\nk = K.repeat_interleave(2, dim=1)\nv = V.repeat_interleave(2, dim=1)\n# 单步解码，所有缓存位置均可见\ny = F.scaled_dot_product_attention(q, k, v)\n# 2 组 KV / 4 个查询头 = 50% 的原缓存量"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "参考链接",
@@ -155,24 +87,126 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "逐字生成时，前面所有字的 K 和 V 都不会再变。KV Cache 把它们存进显存，新字只需算自己再去查缓存，省掉大量重复计算。但对话越长缓存越大。GQA（分组查询注意力）让多个 Q 头共用 1 组 KV 头（如 32 Q 共享 8 KV），显存直降到 1/4！\n\nFlashAttention 解决的是另一种显存爆炸：常规注意力要先把整张 T×T 分数矩阵写回慢速显存（HBM）。它把 Q、K、V 切成小块放进极快的片上 SRAM，边算边做在线 Softmax，结果数学上完全等价，显存降为 O(T)，速度却快数倍。下例按 32 层/d=128/FP16/4K 算。\n\n# Decode 阶段只算新 token，历史 K/V 直接从显存拼接复用\nk_all = torch.cat([k_cache, k_new], dim=2)             # (B, n_kv, T_all, d)\nv_all = torch.cat([v_cache, v_new], dim=2)\n# GQA：多个 Q 头共享一组 KV 头，计算前按组展开\nk_rep = k_all.repeat_interleave(n_q // n_kv, dim=1)\nv_rep = v_all.repeat_interleave(n_q // n_kv, dim=1)\ny = F.scaled_dot_product_attention(q_new, k_rep, v_rep)",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "缓存 · 两组 KV，各两个时刻",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "H",
+            "T"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            21,
+            22
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "mapMatrix",
+      "type": "matrix",
+      "x": 24,
+      "y": 337,
+      "w": 460,
+      "h": 230,
+      "name": "左乘矩阵 · 双击改系数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "transform",
+      "type": "calculation",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 288,
+      "name": "复制索引 · 四个查询头共用两组",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 990,
+      "y": 401,
+      "w": 437,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "参考链接"
+      "color": "#174660",
+      "text": "改第一组的一个值，看输出前两行一起变。右边是读取时展开的 K，持久缓存仍只存左侧两组。V 同理。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +220,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "KV 头数（1–32）",
@@ -202,8 +236,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "单条 4K 对话 KV 显存（MB）",
@@ -221,8 +255,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "相比 MHA 节省倍数",
@@ -236,65 +270,6 @@
         "mem": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n如果把上下文从 4K 拉长到 32K（8 倍），并且同时服务 16 个用户（batch=16），在 kv=8 的 GQA 下，光 KV Cache 一共要占多少 GB 显存？"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  源码对照阅读\n\n去 nanochat 的 engine.py 看一眼 prefill 和 decode 怎么复用 KV Cache；想深入 GPU 分块加速，推荐 Stanford CS336 的 Triton FlashAttention 章节。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03  ·  推理瓶颈速查\n\nPrefill（读问题）：并行度高 → 算力受限\nDecode（逐字写）：每步搬权重+缓存 → 显存带宽受限\n\n所以长对话最怕 KV Cache 爆显存和拖慢带宽。"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 228,
-      "name": "GQA + KV Cache 增量推理",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#be3647",
-      "lang": "python",
-      "highlight": "2-3, 5",
-      "sourceUrl": "https://github.com/karpathy/nanochat",
-      "text": "# Decode 阶段只算新 token，历史 K/V 直接从显存拼接复用\nk_all = torch.cat([k_cache, k_new], dim=2)             # (B, n_kv, T_all, d)\nv_all = torch.cat([v_cache, v_new], dim=2)\n# GQA：多个 Q 头共享一组 KV 头，计算前按组展开\nk_rep = k_all.repeat_interleave(n_q // n_kv, dim=1)\nv_rep = v_all.repeat_interleave(n_q // n_kv, dim=1)\ny = F.scaled_dot_product_attention(q_new, k_rep, v_rep)"
     }
   ],
   "edges": [
@@ -310,6 +285,22 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.mem",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "map-link",
+      "from": "mapMatrix.value",
+      "to": "transform.left",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.matrix",
+      "to": "transform.right",
       "kind": "data",
       "label": "",
       "arrow": true

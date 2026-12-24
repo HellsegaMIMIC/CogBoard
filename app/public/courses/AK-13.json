@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-13",
-  "title": "卡帕西 13 · 从文本续写到 nanochat 对话",
+  "docId": "course-AK-13-tensor1",
+  "title": "卡帕西 13 · 张量图解版 · 从文本续写到 nanochat 对话",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "为什么一个很会续写莎士比亚的模型，你问它问题它却不会好好回答？"
+      "color": "#174660",
+      "text": "从续写到对话，训练目标变在哪？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 242,
+      "name": "教学简写  ·  AK-13",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "预训练只教模型一件事：顺着语料把下一个 token（分词单元）接着写下去。所以你问它一个问题，它可能会接着写出另一个问题！要让它变身“助手”，还需要监督微调（SFT）——把用户/助手的角色标记、对话边界和标准回答放进训练样本。注：nanochat 是卡帕西后来开源的延伸工程，不属于原视频现场代码。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "看懂 nanochat 的训练流水线（speedrun.sh）：准备语料 → 训练并评估分词器 → 预训练基座模型 → 评估基础能力 → 对话监督微调（SFT）→ 评估助手表现 → 启动对话。记住：分词器一旦换了，每个编号代表的词就全变了，不能硬套到已训练好的模型上。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "L_{SFT}=-\\frac1{|A|}\\sum_{t\\in A}\\log p(y_t\\mid x_{\\le t})"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#d97706",
+      "lang": "bash",
+      "highlight": "3-4",
+      "sourceUrl": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/runs/speedrun.sh#L47-L79",
+      "text": "# nanochat 阶段示意，省略启动参数\npython -m scripts.tok_train\npython -m scripts.base_train\npython -m scripts.chat_sft\npython -m scripts.chat_eval\n# 8 条 × 2 轮 × 2 个计分标签 = 32"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,138 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "预训练只教模型一件事：顺着语料把下一个 token（分词单元）接着写下去。所以你问它一个问题，它可能会接着写出另一个问题！要让它变身“助手”，还需要监督微调（SFT）——把用户/助手的角色标记、对话边界和标准回答放进训练样本。注：nanochat 是卡帕西后来开源的延伸工程，不属于原视频现场代码。\n\n看懂 nanochat 的训练流水线（speedrun.sh）：准备语料 → 训练并评估分词器 → 预训练基座模型 → 评估基础能力 → 对话监督微调（SFT）→ 评估助手表现 → 启动对话。记住：分词器一旦换了，每个编号代表的词就全变了，不能硬套到已训练好的模型上。\n\n# 1) 训练并评估自定义 BPE 分词器\npython -m scripts.tok_train && python -m scripts.tok_eval\n# 2) 预训练基座模型并评测基础能力\ntorchrun --nproc_per_node=8 -m scripts.base_train\npython -m scripts.base_eval\n# 3) 对话监督微调（SFT）并评测助手表现\ntorchrun --nproc_per_node=8 -m scripts.chat_sft\npython -m scripts.chat_eval",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "两轮对话 · 角色 × 轮次 × 位置",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "R",
+            "T",
+            "P"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            13,
+            14,
+            4,
+            99,
+            5,
+            99
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "layers",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "transform",
+      "type": "atg",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "固定角色 R＝1 · 只看助手标签",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "R",
+            "T",
+            "P"
+          ],
+          "shape": [
+            2,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            13,
+            14,
+            4,
+            99,
+            5,
+            99
+          ]
+        },
+        "order": [
+          "R",
+          "T",
+          "P"
+        ],
+        "rows": [
+          "T"
+        ],
+        "fixed": {
+          "R": 1
+        },
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 24,
+      "y": 360,
+      "w": 460,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "R＝0 表示用户，R＝1 表示助手。每轮回答有一个数字和结束符 99。切换右侧角色层，看哪些标签参与计分。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +232,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "对话轮数",
@@ -202,8 +248,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "每轮两项回答标签",
@@ -221,8 +267,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "每批 8 条的计分项",
@@ -236,65 +282,6 @@
         "labels": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n把“用户问 2+2，助手答 4”拆成一排格子，标出角色标记、正文和结束符。用不同颜色圈出：哪些 token 只需要模型读进去理解问题，哪些应该计入损失给回答打分。"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  nanochat 源码阅读顺序\n\n打开上方 speedrun.sh 链接当作地图阅读即可（脚本含安装与多卡训练命令，不必直接执行）。重点先读第 57–59 行，再读第 67–76 行。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   nanochat    ·    源码对照\nruns/speedrun.sh    L47–79\n\n1:48:53   预训练与对话微调\n1:54:32   回顾与延伸实验"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 252,
-      "name": "nanochat 全流程流水线（speedrun.sh 节选）",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#d97706",
-      "lang": "bash",
-      "highlight": "2, 5, 8",
-      "sourceUrl": "https://github.com/karpathy/nanochat/blob/92d63d4e8bb4df75c3b71618f31ddde2378b2bcd/runs/speedrun.sh#L47-L79",
-      "text": "# 1) 训练并评估自定义 BPE 分词器\npython -m scripts.tok_train && python -m scripts.tok_eval\n# 2) 预训练基座模型并评测基础能力\ntorchrun --nproc_per_node=8 -m scripts.base_train\npython -m scripts.base_eval\n# 3) 对话监督微调（SFT）并评测助手表现\ntorchrun --nproc_per_node=8 -m scripts.chat_sft\npython -m scripts.chat_eval"
     }
   ],
   "edges": [
@@ -310,6 +297,14 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.labels",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.tensor",
+      "to": "transform.tensor",
       "kind": "data",
       "label": "",
       "arrow": true

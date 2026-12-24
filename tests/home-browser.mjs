@@ -148,7 +148,7 @@ try {
   // Open AK-00 and verify its 3 clickable external link cards render cleanly
   await page.locator('#examplesCatalog .home-course-card', { hasText: '卡帕西 00' }).click()
   await page.locator('#homeOverlay').waitFor({ state: 'hidden' })
-  await page.waitForFunction(() => window.mathboard?.read().docId === 'course-AK-00')
+  await page.waitForFunction(() => window.mathboard?.read().docId === 'course-AK-00-tensor1')
   assert.equal(await page.locator('.node[data-type="link"] a.cb-link-title').count(), 3, 'Expected 3 clickable link cards on AK-00')
   if (shotDir) await page.screenshot({ path: join(shotDir, '04-ak00-board.png') })
   await page.locator('#docs').click()
@@ -158,7 +158,7 @@ try {
   for (const num of ['15', '16', '17']) {
     await page.locator('#examplesCatalog .home-course-card', { hasText: '卡帕西 ' + num }).click()
     await page.locator('#homeOverlay').waitFor({ state: 'hidden' })
-    await page.waitForFunction(k => window.mathboard?.read().docId === 'course-AK-' + k, num)
+    await page.waitForFunction(k => window.mathboard?.read().docId === 'course-AK-' + k + '-tensor1', num)
     assert.ok(await page.locator('.node[data-id="detail2"] .cb-callout-pop a.cb-ext-link').count() >= 3, 'Expected clickable links on AK-' + num)
     await page.locator('#docs').click()
     await page.locator('#homeOverlay:not([hidden])').waitFor()

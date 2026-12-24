@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-07",
-  "title": "卡帕西 07 · 注意力 ③ Q/K/V 与按需选择",
+  "docId": "course-AK-07-tensor1",
+  "title": "卡帕西 07 · 张量图解版 · 注意力 ③ Q/K/V 与按需选择",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "面对两个历史位置，模型怎么决定此刻更该听哪一个的？"
+      "color": "#174660",
+      "text": "换一条查询，会更关注谁？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 242,
+      "name": "教学简写  ·  AK-07",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "上一讲把历史平均分权重，太死板了。现在每个位置用自己的向量算出三个角色：查询 Q（我想找什么）、键 K（我有什么标签）、值 V（被选中时递出什么内容）。Q 和 K 的点积决定关注多少，最后搬运的是 V。三套投影矩阵都会随训练自动学好。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "第 24 格输入形状为 [4, 8, 32]，Q/K/V 各自投影成 [4, 8, 16]。把 K 转置最后两维变成 [4, 16, 8]，相乘得到的打分表 Q @ Kᵀ 是 [4, 8, 8]，每个样本互不串通。打分经过掩码和 Softmax 后再乘 V，输出回到 [4, 8, 16]。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "A=\\mathrm{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt d}+M\\right),\\quad Z=AV"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#7c3aed",
+      "lang": "python",
+      "highlight": "2-4",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L64-L90",
+      "text": "# 拆解实验，K 为单位矩阵\nscores = Q @ K.T\nA = F.softmax(scores, dim=-1)\nout = A @ V\n# 第一行 ≈ 0.73 × 2 + 0.27 × 6 = 3.08"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,123 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "上一讲把历史平均分权重，太死板了。现在每个位置用自己的向量算出三个角色：查询 Q（我想找什么）、键 K（我有什么标签）、值 V（被选中时递出什么内容）。Q 和 K 的点积决定关注多少，最后搬运的是 V。三套投影矩阵都会随训练自动学好。\n\n第 24 格输入形状为 [4, 8, 32]，Q/K/V 各自投影成 [4, 8, 16]。把 K 转置最后两维变成 [4, 16, 8]，相乘得到的打分表 Q @ Kᵀ 是 [4, 8, 8]，每个样本互不串通。打分经过掩码和 Softmax 后再乘 V，输出回到 [4, 8, 16]。\n\nk, q, v = self.key(x), self.query(x), self.value(x)   # (B, T, head_size)\nwei = q @ k.transpose(-2, -1) * k.shape[-1]**-0.5     # (B, T, T) 打分表\nwei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf'))\nwei = F.softmax(wei, dim=-1)                          # 注意力权重\nout = wei @ v                                         # (B, T, head_size)",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "K · 两个位置的键向量",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "d"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "transform",
+      "type": "atg",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "Kᵀ · 每列一个键，供查询点积",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "d"
+          ],
+          "shape": [
+            2,
+            2
+          ],
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "order": [
+          "d",
+          "T"
+        ],
+        "rows": [
+          "d"
+        ],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 24,
+      "y": 360,
+      "w": 460,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "上方用非对称的 K 看清转置。下方从单位矩阵开始，改 K 追踪打分、权重和输出。这里省去缩放与掩码。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 525,
       "name": "分区画框",
@@ -186,8 +217,8 @@
     {
       "id": "q",
       "type": "matrix",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 265,
       "h": 205,
       "name": "查询 Q（2×2）",
@@ -210,8 +241,8 @@
     {
       "id": "k",
       "type": "matrix",
-      "x": 336,
-      "y": 528,
+      "x": 412,
+      "y": 639,
       "w": 265,
       "h": 205,
       "name": "键 K（2×2）",
@@ -234,8 +265,8 @@
     {
       "id": "kt",
       "type": "calculation",
-      "x": 626,
-      "y": 528,
+      "x": 702,
+      "y": 639,
       "w": 285,
       "h": 205,
       "name": "转置键 Kᵀ",
@@ -249,8 +280,8 @@
     {
       "id": "scores",
       "type": "calculation",
-      "x": 936,
-      "y": 528,
+      "x": 1012,
+      "y": 639,
       "w": 305,
       "h": 205,
       "name": "打分 Q × Kᵀ",
@@ -264,8 +295,8 @@
     {
       "id": "v",
       "type": "matrix",
-      "x": 46,
-      "y": 766,
+      "x": 122,
+      "y": 877,
       "w": 265,
       "h": 212,
       "name": "值 V（历史 2 与 6）",
@@ -286,8 +317,8 @@
     {
       "id": "weights",
       "type": "calculation",
-      "x": 336,
-      "y": 766,
+      "x": 412,
+      "y": 877,
       "w": 285,
       "h": 212,
       "name": "注意力权重 A",
@@ -301,8 +332,8 @@
     {
       "id": "attnOut",
       "type": "calculation",
-      "x": 646,
-      "y": 766,
+      "x": 722,
+      "y": 877,
       "w": 285,
       "h": 212,
       "name": "加权输出 A × V",
@@ -316,8 +347,8 @@
     {
       "id": "probe",
       "type": "nnProbe",
-      "x": 956,
-      "y": 766,
+      "x": 1032,
+      "y": 877,
       "w": 285,
       "h": 212,
       "name": "探针 · 位置 1 输出",
@@ -328,65 +359,6 @@
       "config": {
         "path": "0.0"
       }
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 1030,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  动手改 Q / K / V 验证\n\n默认 Q=K=I 时，位置 1 打分为 [1, 0]，输出约 3.076（更靠 2）。试着把 Q 首行改成 [0, 3]，看权重和探针输出如何倒向 6；再把 V 互换成 [[6],[2]]，观察权重 A 完全不变、只有输出翻转。"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 1030,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  原 Colab 第 24–26 格\n\n对比 wei[0] 的第 1 行、第 2 行和最后一行，体会“每个位置都按自己的需求给历史打分”。注意第 24 格先演示未缩放的点积，位置向量会在完整模型里叠加。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 1030,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L64–90\n\n1:00:18   位置向量\n1:02:00   Q、K、V\n1:11:38   位置间通信\n1:12:46   顺序信息\n1:13:40   批次隔离"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1297,
-      "w": 1240,
-      "h": 180,
-      "name": "单头自注意力（Q / K / V）",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#7c3aed",
-      "lang": "python",
-      "highlight": "2-4",
-      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L64-L90",
-      "text": "k, q, v = self.key(x), self.query(x), self.value(x)   # (B, T, head_size)\nwei = q @ k.transpose(-2, -1) * k.shape[-1]**-0.5     # (B, T, T) 打分表\nwei = wei.masked_fill(self.tril[:T, :T] == 0, float('-inf'))\nwei = F.softmax(wei, dim=-1)                          # 注意力权重\nout = wei @ v                                         # (B, T, head_size)"
     }
   ],
   "edges": [
@@ -442,6 +414,14 @@
       "id": "wire-6",
       "from": "attnOut.value",
       "to": "probe.signal",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.tensor",
+      "to": "transform.tensor",
       "kind": "data",
       "label": "",
       "arrow": true

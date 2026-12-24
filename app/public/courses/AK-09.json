@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-09",
-  "title": "卡帕西 09 · 多头拼接与前馈网络",
+  "docId": "course-AK-09-tensor1",
+  "title": "卡帕西 09 · 张量图解版 · 多头拼接与前馈网络",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "明明并行跑了 4 个注意力头，为什么输出宽度没有变成 4 倍？"
+      "color": "#174660",
+      "text": "多个头怎样合成一个向量？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 242,
+      "name": "教学简写  ·  AK-09",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "总宽度 C=64 时，4 个头各自拿一份输入、各自学一套关注方式，每人只输出 64÷4=16 维。沿着最后一维（通道维）拼起来，宽度正好回到 64！最后再过一次线性投影把各头的发现揉合起来。注意，并没有人硬性规定某个头必须负责语法或指代，它们是自己分工的。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "看完整张量形状：[16, 32, 64] → 4 份 [16, 32, 16] → 拼回 [16, 32, 64]。紧接着的前馈网络（MLP）在每个位置上单独做 64→256→64，中间夹一层 ReLU 非线性。记住分工：注意力负责让不同位置“交流”，前馈网络负责让每个位置“自己消化思考”。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "d=C/H,\\quad [Z_1;\\ldots;Z_H]W_O\\in\\mathbb{R}^{B\\times T\\times C}"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#2563eb",
+      "lang": "python",
+      "highlight": "2-3",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L92-L119",
+      "text": "parts = [head(x) for head in heads]\njoined = torch.cat(parts, dim=-1)\nmixed = self.proj(joined)\nout = self.ffwd(mixed)\n# 图中 2 头 × 2 通道 = 4 个通道"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,144 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "总宽度 C=64 时，4 个头各自拿一份输入、各自学一套关注方式，每人只输出 64÷4=16 维。沿着最后一维（通道维）拼起来，宽度正好回到 64！最后再过一次线性投影把各头的发现揉合起来。注意，并没有人硬性规定某个头必须负责语法或指代，它们是自己分工的。\n\n看完整张量形状：[16, 32, 64] → 4 份 [16, 32, 16] → 拼回 [16, 32, 64]。紧接着的前馈网络（MLP）在每个位置上单独做 64→256→64，中间夹一层 ReLU 非线性。记住分工：注意力负责让不同位置“交流”，前馈网络负责让每个位置“自己消化思考”。\n\n# MultiHeadAttention：沿最后一维（通道维）拼回总宽 C\nout = torch.cat([h(x) for h in self.heads], dim=-1)    # (B, T, C)\nout = self.dropout(self.proj(out))                     # 混合各头信息\n# FeedForward：每个位置独立做 C -> 4C -> C\nnet = nn.Sequential(nn.Linear(C, 4*C), nn.ReLU(), nn.Linear(4*C, C))",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "两头输出 · 时间 × 头 × 通道",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "H",
+            "d"
+          ],
+          "shape": [
+            3,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            21,
+            22,
+            13,
+            14,
+            23,
+            24,
+            15,
+            16,
+            25,
+            26
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "layers",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "transform",
+      "type": "atg",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "拼接 · 每个时刻一行，列为 H × d",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "T",
+            "H",
+            "d"
+          ],
+          "shape": [
+            3,
+            2,
+            2
+          ],
+          "values": [
+            11,
+            12,
+            21,
+            22,
+            13,
+            14,
+            23,
+            24,
+            15,
+            16,
+            25,
+            26
+          ]
+        },
+        "order": [
+          "T",
+          "H",
+          "d"
+        ],
+        "rows": [
+          "T"
+        ],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 24,
+      "y": 360,
+      "w": 460,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "十位数标记头号。右边每行把两头的通道并排拼接，不混合时刻。切换左边的表格和层图对照。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +238,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "模型宽度（4 的倍数）",
@@ -202,8 +254,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "每头通道数",
@@ -221,8 +273,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "四头拼接后的宽度",
@@ -236,65 +288,6 @@
         "d": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n固定 4 个头，把总宽 C 从 64 改成 128，算出每头宽度。然后设想一下：如果有人不小心沿着时间轴把 4 份输出拼在一起，张量形状会变成什么怪样子？"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  原 Colab 第 38 格（先只读定义）\n\n第 38 格会同时定义并训练模型，这里先只读 MultiHeadAttention 和 FeedFoward 两个类的写法，对照右侧源码确认 torch.cat 的 dim=-1。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   ng-video-lecture    ·    源码对照\ngpt.py    L92–119\n\n1:19:11   把单头接入模型\n1:21:59   多头并行\n1:24:25   逐位置计算"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 180,
-      "name": "多头拼接与前馈网络（MLP）",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "lang": "python",
-      "highlight": "2-3",
-      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/gpt.py#L92-L119",
-      "text": "# MultiHeadAttention：沿最后一维（通道维）拼回总宽 C\nout = torch.cat([h(x) for h in self.heads], dim=-1)    # (B, T, C)\nout = self.dropout(self.proj(out))                     # 混合各头信息\n# FeedForward：每个位置独立做 C -> 4C -> C\nnet = nn.Sequential(nn.Linear(C, 4*C), nn.ReLU(), nn.Linear(4*C, C))"
     }
   ],
   "edges": [
@@ -310,6 +303,14 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.d",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.tensor",
+      "to": "transform.tensor",
       "kind": "data",
       "label": "",
       "arrow": true

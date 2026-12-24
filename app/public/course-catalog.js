@@ -2,6 +2,10 @@
 import {boardLessons} from './courses/atg/boardlessons.js'
 const choices=new Map([['linear','线性变换 · 矩阵如何移动向量']])
 let catalog=[]
+// A new edition opens separately, leaving earlier annotated boards intact.
+function storageKey(entry){
+ return entry.edition ? entry.key+'-'+entry.edition : entry.key
+}
 const GROUP_LABEL={
  foundations:'电路基础',
  digital:'数字输入输出',
@@ -31,26 +35,26 @@ export async function listCourses(){
    title:'数学与线性代数',
    items:[
     ...[...choices].map(([key,title])=>({docId:'course-example-'+key,title,attr:'example',value:key})),
-    ...mathItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+    ...mathItems.map(entry=>({docId:'course-'+storageKey(entry),title:entry.title,attr:'course',value:String(entry.i)}))
    ]
   },
   ...(akGptItems.length?[{
    key:'ak-gpt',
    category:'llm',
    title:'卡帕西 · 从零搭建 GPT（00–12 讲）',
-   items:akGptItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+   items:akGptItems.map(entry=>({docId:'course-'+storageKey(entry),title:entry.title,attr:'course',value:String(entry.i)}))
   }]:[]),
   ...(akNanoItems.length?[{
    key:'ak-nanochat',
    category:'llm',
    title:'卡帕西 · nanochat 对话延伸（13–14 讲）',
-   items:akNanoItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+   items:akNanoItems.map(entry=>({docId:'course-'+storageKey(entry),title:entry.title,attr:'course',value:String(entry.i)}))
   }]:[]),
   ...(akModernItems.length?[{
    key:'ak-modern',
    category:'llm',
    title:'前沿进阶 · 现代架构与推理模型（15–17 讲）',
-   items:akModernItems.map(({key,title,i})=>({docId:'course-'+key,title,attr:'course',value:String(i)}))
+   items:akModernItems.map(entry=>({docId:'course-'+storageKey(entry),title:entry.title,attr:'course',value:String(entry.i)}))
   }]:[]),
   {
    key:'atg',
@@ -115,10 +119,10 @@ export async function examplesHtml(docId,saved,escape){
  const mathCol=
   '<div class="ex-group"><div class="section-title">数学与线性代数</div>'+
   [...choices].map(([key,title])=>'<button data-example="'+key+'"><span>'+escape(title)+'</span><small>示例</small></button>').join('')+
-  mathItems.map(({key,title,i})=>link(key,title,'course',i)).join('')+'</div>'+
+  mathItems.map(entry=>link(storageKey(entry),entry.title,'course',entry.i)).join('')+'</div>'+
   (akGptItems.length||akNanoItems.length||akModernItems.length?
    '<div class="ex-group"><div class="section-title">大模型与 GPT · 卡帕西</div>'+
-   [...akGptItems,...akNanoItems,...akModernItems].map(({key,title,i})=>link(key,title,'course',i)).join('')+'</div>':'')+
+   [...akGptItems,...akNanoItems,...akModernItems].map(entry=>link(storageKey(entry),entry.title,'course',entry.i)).join('')+'</div>':'')+
   '<div class="ex-group"><div class="section-title">算术张量几何 · 四张板书</div>'+
   Object.entries(boardLessons).map(([key,entry],i)=>link(key,String(i+1).padStart(2,'0')+' · '+entry.title,'atg-course',key)).join('')+'</div>'+
   '<div class="lt-course-list">'+foundations.map(renderGroup).join('')+'</div>'
@@ -132,7 +136,7 @@ export async function examplesHtml(docId,saved,escape){
 export function courseRoute(index){
  const atg=typeof index==='string',key=atg?index:catalog[index]?.key
  if(typeof key!=='string'||!(atg?/^(ATG-(0[0-9]|1[0-2]|B[1-4])|LAB-T[1-9])$/:/^[a-zA-Z0-9_-]{1,60}$/).test(key))throw Error('无效的课板编号')
- return {template:'/courses/'+(atg?'atg/':'')+key+'.json',docId:'course-'+key,expectedStudy:atg?key:null,
+ return {template:'/courses/'+(atg?'atg/':'')+key+'.json',docId:'course-'+(atg?key:storageKey(catalog[index])),expectedStudy:atg?key:null,
     position:key==='ATG-00'?'courses':Object.hasOwn(boardLessons,key)?'initial':null,
     restorePosition:key==='ATG-00'?'courses':null}
 }

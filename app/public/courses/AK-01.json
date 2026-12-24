@@ -1,35 +1,20 @@
 {
   "schemaVersion": 2,
-  "docId": "course-AK-01",
-  "title": "卡帕西 01 · 字符编码与训练集切分",
+  "docId": "course-AK-01-tensor1",
+  "title": "卡帕西 01 · 张量图解版 · 字符编码与训练集切分",
   "revision": 0,
   "viewport": {
-    "x": 24,
-    "y": 18,
-    "zoom": 0.78
+    "x": 18,
+    "y": 12,
+    "zoom": 0.88
   },
   "nodes": [
-    {
-      "id": "fr-concept",
-      "type": "frame",
-      "x": 24,
-      "y": 104,
-      "w": 1240,
-      "h": 351,
-      "name": "原理与核心公式",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#2563eb",
-      "text": "",
-      "style": "dashed"
-    },
     {
       "id": "topic",
       "type": "rect",
       "x": 24,
       "y": 20,
-      "w": 420,
+      "w": 540,
       "h": 62,
       "name": "矩形",
       "hidden": false,
@@ -41,78 +26,39 @@
     {
       "id": "question",
       "type": "text",
-      "x": 464,
-      "y": 20,
-      "w": 800,
-      "h": 62,
+      "x": 580,
+      "y": 28,
+      "w": 530,
+      "h": 50,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "把“ROMEO:”喂给电脑前，为什么连换行符都要编一个号？"
+      "color": "#174660",
+      "text": "同一个字怎样得到同一个编号？"
     },
     {
-      "id": "idea",
-      "type": "text",
-      "x": 46,
-      "y": 152,
-      "w": 486,
-      "h": 188,
-      "name": "文字",
+      "id": "code",
+      "type": "code",
+      "x": 24,
+      "y": 102,
+      "w": 460,
+      "h": 220,
+      "name": "教学简写  ·  AK-01",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#0f172a",
-      "text": "先别急着想聊天机器人。本质上，GPT 每次只做一件事：看着前面的字，猜紧接着会出现哪一个字符。把猜到的字符拼回去再猜一次，就会慢慢吐出一整段台词。空格、冒号和换行符都在帮模型认清“哪里是角色名，哪里开始说话”，少了它们，文本结构就丢了。"
-    },
-    {
-      "id": "derive",
-      "type": "text",
-      "x": 552,
-      "y": 152,
-      "w": 492,
-      "h": 188,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#334155",
-      "text": "把语料里出现过的所有字符去重、排序，再按顺序编号。例如 ROMEO: 会变成 [30, 27, 25, 17, 27, 10]。两个 O 都是 27，但编号只是查表代号，不代表 R 比 O “大 3”。为了避免训练集和验证集串题，要先按顺序切出前 90% 作训练、后 10% 作验证，再分别抽样。"
-    },
-    {
-      "id": "rule",
-      "type": "formula",
-      "x": 46,
-      "y": 356,
-      "w": 998,
-      "h": 77,
-      "name": "推导",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "latex": "n=\\lfloor0.9N\\rfloor,\\quad N_{val}=N-n"
-    },
-    {
-      "id": "more",
-      "type": "text",
-      "x": 1066,
-      "y": 157,
-      "w": 134,
-      "h": 47,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0f172a",
-      "text": "悬浮图标查看"
+      "color": "#059669",
+      "lang": "python",
+      "highlight": "2-3",
+      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/bigram.py#L16-L34",
+      "text": "chars = sorted(set(text))\nstoi = {c: i for i, c in enumerate(chars)}\ndata = [stoi[c] for c in text]\nn = int(0.9 * len(data))\ntrain, val = data[:n], data[n:]\n# n = floor(0.9 × 1,115,394) = 1,003,854"
     },
     {
       "id": "detail0",
       "type": "callout",
-      "x": 1202,
-      "y": 228,
+      "x": 1120,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "练习核答",
@@ -125,24 +71,10 @@
       "collapsed": true
     },
     {
-      "id": "label0",
-      "type": "text",
-      "x": 1066,
-      "y": 228,
-      "w": 134,
-      "h": 46,
-      "name": "文字",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#0d9488",
-      "text": "练习核答"
-    },
-    {
       "id": "detail2",
       "type": "callout",
-      "x": 1202,
-      "y": 318,
+      "x": 1192,
+      "y": 28,
       "w": 40,
       "h": 40,
       "name": "原课链接",
@@ -155,24 +87,126 @@
       "collapsed": true
     },
     {
-      "id": "label2",
+      "id": "extra",
+      "type": "callout",
+      "x": 1264,
+      "y": 28,
+      "w": 40,
+      "h": 40,
+      "name": "延伸与原代码示例",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#5268aa",
+      "text": "先别急着想聊天机器人。本质上，GPT 每次只做一件事：看着前面的字，猜紧接着会出现哪一个字符。把猜到的字符拼回去再猜一次，就会慢慢吐出一整段台词。空格、冒号和换行符都在帮模型认清“哪里是角色名，哪里开始说话”，少了它们，文本结构就丢了。\n\n把语料里出现过的所有字符去重、排序，再按顺序编号。例如 ROMEO: 会变成 [30, 27, 25, 17, 27, 10]。两个 O 都是 27，但编号只是查表代号，不代表 R 比 O “大 3”。为了避免训练集和验证集串题，要先按顺序切出前 90% 作训练、后 10% 作验证，再分别抽样。\n\nchars = sorted(set(text))                  # 全部去重排序，共 65 个字符\nstoi = {ch: i for i, ch in enumerate(chars)}\nitos = {i: ch for i, ch in enumerate(chars)}\nencode = lambda s: [stoi[c] for c in s]\nn = int(0.9 * len(data))                   # 先按顺序切分，再各自采样\ntrain_data, val_data = data[:n], data[n:]",
+      "tone": "ok",
+      "collapsed": true
+    },
+    {
+      "id": "sourceTensor",
+      "type": "atg",
+      "x": 505,
+      "y": 102,
+      "w": 437,
+      "h": 448,
+      "name": "编号序列 · 前三列训练，末列验证",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "tool": "T1",
+      "atgVersion": 1,
+      "config": {
+        "tensor": {
+          "axes": [
+            "B",
+            "T"
+          ],
+          "shape": [
+            2,
+            4
+          ],
+          "values": [
+            0,
+            1,
+            0,
+            2,
+            2,
+            0,
+            1,
+            0
+          ]
+        },
+        "order": [],
+        "rows": [],
+        "fixed": {},
+        "focus": [],
+        "view": "table",
+        "measureRank": false
+      }
+    },
+    {
+      "id": "mapMatrix",
+      "type": "matrix",
+      "x": 24,
+      "y": 337,
+      "w": 460,
+      "h": 230,
+      "name": "右乘矩阵 · 双击改系数",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "rows": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "precision": "approx"
+    },
+    {
+      "id": "transform",
+      "type": "calculation",
+      "x": 990,
+      "y": 102,
+      "w": 437,
+      "h": 288,
+      "name": "取验证列 · 改左表末列看输出",
+      "hidden": false,
+      "locked": false,
+      "group": null,
+      "color": "#315cec",
+      "operation": "multiply",
+      "precision": "approx"
+    },
+    {
+      "id": "why",
       "type": "text",
-      "x": 1066,
-      "y": 318,
-      "w": 134,
-      "h": 46,
+      "x": 990,
+      "y": 401,
+      "w": 437,
+      "h": 142,
       "name": "文字",
       "hidden": false,
       "locked": false,
       "group": null,
-      "color": "#7c3aed",
-      "text": "原课链接"
+      "color": "#174660",
+      "text": "每行是一段独立样例。选择矩阵只保留末列，训练段与验证段不重叠。下方换回原课的九一切分。"
     },
     {
       "id": "lab",
       "type": "frame",
-      "x": 24,
-      "y": 479,
+      "x": 100,
+      "y": 590,
       "w": 1240,
       "h": 276,
       "name": "分区画框",
@@ -186,8 +220,8 @@
     {
       "id": "step0",
       "type": "scalar",
-      "x": 46,
-      "y": 528,
+      "x": 122,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "训练段长度",
@@ -202,8 +236,8 @@
     {
       "id": "step1",
       "type": "scalar",
-      "x": 476,
-      "y": 528,
+      "x": 552,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "验证段长度",
@@ -221,8 +255,8 @@
     {
       "id": "step2",
       "type": "scalar",
-      "x": 906,
-      "y": 528,
+      "x": 982,
+      "y": 639,
       "w": 333,
       "h": 208,
       "name": "验证段比例（%）",
@@ -236,65 +270,6 @@
         "valN": null
       },
       "precision": "approx"
-    },
-    {
-      "id": "task",
-      "type": "sticky",
-      "x": 24,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#fefce8",
-      "text": "01  ·  纸笔小练习\n\n写两行：第一行写 ROMEO:，第二行对照填出编号，再倒着还原成文字。然后画一条线，把 1,115,394 个字符按 90% / 10% 切开，心算两边大概有多少字。"
-    },
-    {
-      "id": "read",
-      "type": "sticky",
-      "x": 444,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#eff6ff",
-      "text": "02  ·  原 Colab 第 01–09 格\n\n第 02 格下载语料，03–05 格查看文本，06–08 格建字符表并编解码，09 格切分训练集与验证集。复制副本逐格运行，本讲看到第 09 格即可。"
-    },
-    {
-      "id": "reference",
-      "type": "sticky",
-      "x": 864,
-      "y": 781,
-      "w": 400,
-      "h": 241,
-      "name": "便签",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#f0fdfa",
-      "text": "03   /   ng-video-lecture    ·    源码对照\nbigram.py    L16–34\n\n00:00   从对白反推任务\n07:52   检查语料\n09:28   字符与切分"
-    },
-    {
-      "id": "code",
-      "type": "code",
-      "x": 24,
-      "y": 1046,
-      "w": 1240,
-      "h": 204,
-      "name": "字符词表、编解码与 90/10 切分",
-      "hidden": false,
-      "locked": false,
-      "group": null,
-      "color": "#059669",
-      "lang": "python",
-      "highlight": "2, 5-6",
-      "sourceUrl": "https://github.com/karpathy/ng-video-lecture/blob/52201428ed7b46804849dea0b3ccf0de9df1a5c3/bigram.py#L16-L34",
-      "text": "chars = sorted(set(text))                  # 全部去重排序，共 65 个字符\nstoi = {ch: i for i, ch in enumerate(chars)}\nitos = {i: ch for i, ch in enumerate(chars)}\nencode = lambda s: [stoi[c] for c in s]\nn = int(0.9 * len(data))                   # 先按顺序切分，再各自采样\ntrain_data, val_data = data[:n], data[n:]"
     }
   ],
   "edges": [
@@ -310,6 +285,22 @@
       "id": "wire-1",
       "from": "step1.value",
       "to": "step2.valN",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "map-link",
+      "from": "mapMatrix.value",
+      "to": "transform.right",
+      "kind": "data",
+      "label": "",
+      "arrow": true
+    },
+    {
+      "id": "tensor-link",
+      "from": "sourceTensor.matrix",
+      "to": "transform.left",
       "kind": "data",
       "label": "",
       "arrow": true
