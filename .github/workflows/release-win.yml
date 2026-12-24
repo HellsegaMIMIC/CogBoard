@@ -37,7 +37,7 @@ jobs:
       - name: Build Windows x64 Portable ZIP
         shell: pwsh
         run: |
-          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'v1.5.1-dev' }
+          $ver = if ($env:GITHUB_REF_TYPE -eq 'tag') { $env:GITHUB_REF_NAME } else { 'v1.6.0-dev' }
           powershell -ExecutionPolicy Bypass -File .\scripts\build-windows-portable.ps1 -Version $ver
 
       - name: Smoke-test extracted portable ZIP with bundled runtime only

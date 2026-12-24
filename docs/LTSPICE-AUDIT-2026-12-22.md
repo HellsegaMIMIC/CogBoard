@@ -45,4 +45,4 @@ F08 默认值生成两条测量。当 u0 为 0.8 V、uinf 为 0 V 时，生成�
 - [研习台](../app/public/circuit-bench-tool.js) 在 LTspice 标记分支先返回 [结果状态](../app/public/lt-circuit-state.js)。未标记的旧板仍可经 [历史模型](../app/public/circuit-model.js) 读取 01–12 和三种 PLC 旧定义。旧 12 的振荡或分频教学目标待补，当前 12.asc 只覆盖石英晶体交流扫频。
 - [双节点 RC](../app/public/rc-tool.js) 仅在旧板未标记时调用 rcState。带标记但没有匹配记录时拒绝读数。06、11 无记录时实测状态为 missing，电压和序列均为空。
 - [外部提供方](../app/external-providers.mjs) 不登记 rc-live、rlc-live。[历史来源显示](../app/public/external-ui.js) 标记其为历史数值源。实测禁用 LTspice 时三种 RC/RLC 来源均返回 LTSPICE_NOT_AVAILABLE，破坏 ASC 哈希时均返回 LTSPICE_TEMPLATE，均无样点输出。
-- 证据在项目外 `D:\Projects\outputs\.tmp-mb\gpt1222`。各案例子目录中 default.net、default.raw、default.log 为本轮默认输出，change_*.net 为换参网表。除单列复测和浏览器用例外，换参只比对网表，未逐组仿真。
+- 证据保留在项目外隔离临时目录。各案例子目录中 default.net、default.raw、default.log 为本轮默认输出，change_*.net 为换参网表。除单列复测和浏览器用例外，换参只比对网表，未逐组仿真。

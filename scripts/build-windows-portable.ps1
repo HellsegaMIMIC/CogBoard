@@ -7,7 +7,7 @@
   can extract and double-click "启动 AI白板.cmd" or "静默启动 AI白板.vbs" out of the box.
 #>
 param(
-  [string]$Version = 'v1.5.0',
+  [string]$Version = 'v1.6.0',
   [string]$NodeExePath = '',
   [string]$OutDir = ''
 )

@@ -69,7 +69,7 @@ function runPowerShell(args) {
 
 export function createUpdater({ appDir, getPort }) {
   const installRoot = resolve(appDir, '..')
-  let meta = { version: '1.5.1', repo: 'HellsegaMIMIC/CogBoard' }
+  let meta = { version: '1.6.0', repo: 'HellsegaMIMIC/CogBoard' }
   try {
     meta = { ...meta, ...JSON.parse(readFileSync(join(appDir, 'release-version.json'), 'utf8')) }
   } catch {}

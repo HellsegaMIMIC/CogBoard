@@ -17,7 +17,7 @@
   </a>
   <img src="https://img.shields.io/badge/%E6%9E%B6%E6%9E%84-%E7%99%BD%E6%9D%BF%E5%86%85%E6%A0%B8%20%2B%20%E5%8F%AF%E6%89%A9%E5%B1%95%E5%B7%A5%E5%85%B7-1f2937?style=flat-square" alt="Extensible Architecture" />
   <img src="https://img.shields.io/badge/AI%20%E7%BC%96%E8%BE%91-MCP%20%E6%9C%AC%E6%9C%BA%E9%80%9A%E9%81%93-4f46e5?style=flat-square" alt="Local AI Editing via MCP" />
-  <img src="https://img.shields.io/badge/%E5%86%85%E7%BD%AE%E8%AF%BE%E7%A8%8B-34%20%E8%8A%82%E6%95%B0%E5%AD%A6%E4%B8%8E%E7%94%B5%E8%B7%AF-0891b2?style=flat-square" alt="34 Built-in Courses" />
+  <img src="https://img.shields.io/badge/%E5%86%85%E7%BD%AE%E8%AF%BE%E7%A8%8B-52%20%E8%8A%82%E6%95%B0%E5%AD%A6%2FLLM%2F%E7%94%B5%E8%B7%AF-0891b2?style=flat-square" alt="52 Built-in Courses" />
 </p>
 
 <p>
@@ -145,9 +145,9 @@ CogBoard 严格执行**三层边界分离**与**按需动态加载**原则，保
 
 ---
 
-### 3. 清爽主页与 34 节内置课程
+### 3. 清爽主页与 52 节内置课程
 
-启动直达主页，所有个人白板与 **34 节内置课程** 统一以柔和低饱和的实时 SVG 缩略图展示，支持网格/列表视图、搜索（`/`）、星标、行内重命名、复制、导出 JSON 与带确认删除；在画布中点击左上角 Logo（或 `Alt + H`）一键回主页：
+启动直达主页，所有个人白板与 **52 节内置课程** 统一以柔和低饱和的实时 SVG 缩略图展示，支持网格/列表视图、搜索（`/`）、星标、行内重命名、复制、导出 JSON 与带确认删除；在画布中点击左上角 Logo（或 `Alt + H`）一键回主页：
 
 <table>
   <tr>
@@ -156,8 +156,8 @@ CogBoard 严格执行**三层边界分离**与**按需动态加载**原则，保
       <p align="center"><sub><b>主页工作台</b>：柔和低饱和实时 SVG 缩略图、星标搜索、统一「课程」标识与一键检查更新</sub></p>
     </td>
     <td width="50%" valign="top">
-      <img src="docs/images/courses-catalog.png" alt="34 节内置数学与电路课程库" width="100%" />
-      <p align="center"><sub><b>内置课程库（34 节）</b>：按分类筛选、全量缩略图预览，点击即开独立课板并记忆学习进度</sub></p>
+      <img src="docs/images/courses-catalog.png" alt="52 节内置数学、LLM 与电路课程库" width="100%" />
+      <p align="center"><sub><b>内置课程库（52 节）</b>：按分类筛选、全量缩略图预览，点击即开独立课板并记忆学习进度</sub></p>
     </td>
   </tr>
 </table>
@@ -166,20 +166,35 @@ CogBoard 严格执行**三层边界分离**与**按需动态加载**原则，保
 | :--- | :---: | :--- |
 | **数学与线性代数** | 4 节 | 线性变换向量实验、`01A–01C` 双电容初态、节点电压与候选矩阵对照 |
 | **算术张量几何** | 4 板 | 四张分层互动板书（张量网络收缩、索引约束、凸包测量、共享组成本）+ 原版预印本 |
+| **大语言模型 · 卡帕西从零搭建 GPT（张量图解版）** | 18 节 | AK-00–AK-17 全套原生张量联动图解（从微梯度、分词、注意力到 nanochat 与前沿进阶），支持课程 `edition` 独立存档 |
 | **电路基础（F01–F08）** | 8 节 | 电位回流、电源内阻、分压与负载效应、KCL/KVL、戴维南等效、输入输出阻抗、储能与一阶暂态 |
 | **数字 / 模拟 / 时钟器件** | 13 节 | 上下拉电阻、按键消抖、推挽与开漏、三极管与 MOSFET 开关、RC 滤波、复位、施密特触发器、555、LDO、交流相位 |
 | **工业控制硬件实战** | 3 节 | PLC 感性负载续流保护（DO）、光耦隔离输入（DI）、电源浪涌保护（TVS），含 3D 元件板 |
 | **真板原理图研读** | 2 节 | 高清真板原理图原图，支持直接手写圈画追线与气泡自测 |
 
+> 另内置 **神经网络交互实验（4 套）**（`nn-holdout`、`nn-xor`、`nn-attention`、`nn-convolution`，含 5 个神经网络原子工具与 PyTorch CPU 可选训练）以及 **链接 / 代码基础卡片**，均可从「工具库 / 实验组合」按需插入画布。
+
 ---
 
 ## 演进路线（Roadmap）
 
-- **已实现**：轻量 28 模块冷启动内核、34 节数学与原生 LTspice 课程、Windows 开箱即用与一键重启更新、全原生工具 AI 编辑事务（`apply_ops` + `sources`）、空间与全板变更感知（`get_context`）、画布渐隐光晕描边与 `✦` 微标、右侧竖向时间线轨、悬停聚光灯与贴边避障关联弧线、数学卡片自适应重排。
+- **已实现**：轻量 28 模块冷启动内核、52 节数学/LLM/原生 LTspice 课程、神经网络交互学习工具与链接/代码卡、Studio-Light 视觉统一与 LTspice 原理图防重叠重构、Windows 开箱即用与一键重启更新、Windows 高 DPI 任务栏图标守护、DSH 隔离嵌入插件、全原生工具 AI 编辑事务（`apply_ops` + `sources`）、空间与全板变更感知（`get_context`）、画布渐隐光晕描边与 `✦` 微标、右侧竖向时间线轨、悬停聚光灯与贴边避障关联弧线、数学卡片自适应重排。
 - **后续重点**：
   - **持续观察与启发式陪伴**：支持可选的变化事件流与分步追问模式，让 AI 在你探索推导的过程中适时给出提示、反例或对照实验；
   - **手写理解闭环深化**：进一步打通套索手稿识别与原生公式/矩阵/电路对象之间的双向联动；
   - **更多学科工具扩展**：沿着统一的工具清单与端口数据流协议，持续扩展物理、控制、信号处理等独立工具包。
+
+---
+
+## 在 DeepSeek Harness（DSH）中作为隔离插件使用
+
+仓库内置本地 DSH bundle [`plugins/dsh-cogboard`](plugins/dsh-cogboard/README.md)（`@local/cogboard-dsh`）。安装并启用后，对话页顶部出现 **白板 / Whiteboard** 视图，与 **对话 / Chat** 视图共用原来的输入框、发送与权限/模型控条：切到「白板」后，中间的文字回复区换成 CogBoard 画布，输入框仍留在底部；文字回复完整保留在「对话」视图，可随时点回查看。DSH 侧栏的 **CogBoard 白板** 入口仍作为独立整页白板保留。
+
+- **独立运行区**：插件托管的白板服务只监听 `http://127.0.0.1:4391/`，自动备份与电路工程分别写入 `%LOCALAPPDATA%\CogBoardDSH\Backups` 与 `%LOCALAPPDATA%\CogBoardDSH\Circuits`；浏览器白板数据按端口来源隔离在 DSH 的本地存储中。它不会读取或写入桌面日用版服务及其独立资料库，也不会自动导入日用版白板（需要时请从日用版导出 JSON 再导入）。
+- **默认白板视图与悬浮输入框**：插件首次加载会把已保存会话的 View 偏好设置为「白板」一次（不强制刷新页面），并为新建会话预写同一偏好；之后尊重你在各会话点选「对话」或其他视图的选择。当前已打开且仍停在「对话」的会话，只需点一次上方「白板」标签。白板激活时画布铺满到页底，仅输入框卡片和状态行浮在底部工具条上方；工具条保持贴底可见，不遮挡工具，也不分割白色底栏。
+- **生命周期与恢复**：Host 入口随 DSH 插件启停独立子服务；端口被占用时不会被认领，面板会显示失败原因，“重试”会调用 Host 重启服务，服务在就绪后退出也会被检测到。关闭插件或退出 DSH 后不保留本插件的监听进程。
+- **嵌入边界**：只有设置 `MB_DSH_EMBED=1` 的隔离服务才允许被 DSH 桌面端 `dsh-app://app` 与当前 DSH Web 来源嵌入（精确 `frame-ancestors` 与握手目标）；普通启动仍保持 `X-Frame-Options: DENY` 和 `frame-ancestors 'none'`。
+- **安装与限制**：可在 DSH 的 **插件 → 添加插件** 选择本目录安装。它不修改模型/权限/会话预设、不增加模型工具，也不启用自动更新；旧课件与工具资料没有整体暗色主题。详细行为见 [插件说明](plugins/dsh-cogboard/README.md)。
 
 ---
 
@@ -221,7 +236,7 @@ node tests/updater-browser.mjs
 自行构建 Windows 便携开箱即用包：
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\build-windows-portable.ps1 -Version v1.5.1
+powershell -ExecutionPolicy Bypass -File .\scripts\build-windows-portable.ps1 -Version v1.6.0
 ```
 
 ---
@@ -234,7 +249,8 @@ CogBoard/
 │   ├── server.mjs         # 本机 HTTP/SSE 服务、自动备份、在线更新与 LTspice 桥接
 │   ├── updater.mjs        # GitHub Releases 版本检测、SHA-256 校验与原地重启更新
 │   ├── mcp.mjs            # 本机 AI 编辑 MCP 服务入口（get_context / get_state / apply_ops）
-│   └── public/            # 白板内核、按需 AI 时间线（coauthor.js）、主页、数学/张量/电路工具包与 34 节课程
+│   └── public/            # 白板内核、按需 AI 时间线（coauthor.js）、主页、数学/张量/神经网络/电路工具包与 52 节课程
+├── plugins/               # DeepSeek Harness（DSH）独立隔离白板插件
 ├── circuits/              # 受控本机 .asc 电路实验工作区
 ├── examples/              # 独立示例白板 JSON
 ├── launcher/              # Windows 便携一键启动脚本与跨平台 portable-launch.mjs
