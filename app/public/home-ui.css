@@ -903,6 +903,18 @@
 .upd-pill.is-ready .upd-dot {
   background: #5eead4;
 }
+.upd-pill.is-error {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #b91c1c;
+}
+.upd-pill.is-error:hover:not(:disabled) {
+  background: #fee2e2;
+  border-color: #f87171;
+}
+.upd-pill.is-error .upd-dot {
+  background: #dc2626;
+}
 @keyframes updPulse {
   0%, 100% { opacity: 0.35; }
   50% { opacity: 1; }

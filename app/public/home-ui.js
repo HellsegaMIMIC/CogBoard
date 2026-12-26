@@ -102,7 +102,7 @@ export function mountHome(api) {
       <div class="home-sidebar-foot">
         <button class="home-nav-btn" id="import" data-home-act="import"><i data-lucide="upload"></i><span>导入 JSON 白板</span></button>
         <button class="home-nav-btn" id="openBackups" data-home-act="backups"><i data-lucide="shield-check"></i><span>备份与恢复</span></button>
-        <button class="home-nav-btn" id="homeCheckUpdate" data-home-act="check-update"><i data-lucide="refresh-cw"></i><span data-update-version>v${esc(globalThis.mathboardRuntimeSettings?.releaseVersion || '1.5.1')} · 检查更新</span></button>
+        <button class="home-nav-btn" id="homeCheckUpdate" data-home-act="check-update"><i data-lucide="refresh-cw"></i><span data-update-version>v${esc(globalThis.mathboardRuntimeSettings?.releaseVersion || '1.6.0')} · 检查更新</span></button>
       </div>
     </aside>
     <section class="home-main">

@@ -157,6 +157,57 @@ async function statusServer() {
   process.exitCode = 1
 }
 
+function parseProxy(raw) {
+  const text = String(raw || '').trim()
+  if (!text) return null
+  let c = text
+  if (text.includes('=') && !/^https?:\/\//i.test(text)) {
+    const m = {}
+    for (const part of text.split(';')) {
+      const i = part.indexOf('=')
+      if (i > 0) m[part.slice(0, i).trim().toLowerCase()] = part.slice(i + 1).trim()
+    }
+    c = m.https || m.http || ''
+    if (!c) return null
+  }
+  if (/^socks/i.test(c)) return null
+  try {
+    const u = new URL(/^https?:\/\//i.test(c) ? c : 'http://' + c)
+    return (u.protocol === 'http:' || u.protocol === 'https:') && u.hostname ? u.toString() : null
+  } catch {
+    return null
+  }
+}
+
+function withProxyEnv(baseEnv) {
+  if (baseEnv.NODE_USE_ENV_PROXY === '0') return baseEnv
+  let proxy = parseProxy(baseEnv.HTTPS_PROXY || baseEnv.https_proxy || baseEnv.HTTP_PROXY || baseEnv.http_proxy)
+  if (!proxy && process.platform === 'win32') {
+    try {
+      const r = spawnSync('reg.exe', ['query', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings'], {
+        encoding: 'utf8',
+        windowsHide: true,
+        timeout: 1500
+      })
+      if (r.status === 0 && /ProxyEnable\s+REG_DWORD\s+0x0*1\b/i.test(r.stdout || '')) {
+        const m = r.stdout.match(/ProxyServer\s+REG_SZ\s+([^\r\n]+)/i)
+        if (m) proxy = parseProxy(m[1])
+      }
+    } catch {}
+  }
+  if (!proxy) return baseEnv
+  const existingNoProxy = (baseEnv.NO_PROXY || baseEnv.no_proxy || '').split(',').map(s => s.trim()).filter(Boolean)
+  for (const h of ['127.0.0.1', 'localhost']) {
+    if (!existingNoProxy.includes(h)) existingNoProxy.push(h)
+  }
+  return {
+    ...baseEnv,
+    NODE_USE_ENV_PROXY: '1',
+    ...(baseEnv.HTTPS_PROXY || baseEnv.https_proxy ? {} : { HTTPS_PROXY: proxy }),
+    NO_PROXY: existingNoProxy.join(',')
+  }
+}
+
 async function startServer() {
   mkdirSync(runtimeDir, { recursive: true })
   mkdirSync(backupDir, { recursive: true })
@@ -172,7 +223,7 @@ async function startServer() {
 
   const port = await pickPort(requestedPort)
   const ltspice = detectLtspice()
-  const env = {
+  const env = withProxyEnv({
     ...process.env,
     PORT: String(port),
     MB_MANAGED: '0',
@@ -180,7 +231,7 @@ async function startServer() {
     MB_BACKUP_DIR: backupDir,
     MB_CIRCUITS_DIR: circuitsDir,
     ...(ltspice ? { MB_EXTERNAL_LTSPICE_EXE: ltspice } : {})
-  }
+  })
 
   const child = spawn(process.execPath, ['server.mjs'], {
     cwd: appDir,

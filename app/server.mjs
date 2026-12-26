@@ -27,7 +27,7 @@ const ltspiceWorkspace=createLtspiceWorkspace(circuitsRoot);
 const external=createExternalRuntime({...providerModule.externalSources,'ltspice-workspace':ltspiceWorkspace.makeProvider(),'thermal-live':thermalProvider});
 const activeCircuitWatchers=new Set();
 const buildVersion=JSON.parse(readFileSync(join(base,'package.json'),'utf8')).version;
-const updater=createUpdater({appDir:base,getPort:()=>port});
+const updater=createUpdater({appDir:base,getPort:()=>port,onBeforeRestart:()=>shutdown()});
 const host = '127.0.0.1';
 const portSetting = process.env.PORT || '4387';
 // Dedicated per-user files survive removal of browser site data. A random-port
@@ -129,7 +129,8 @@ async function serve(req,res,path) {
     const sub=path.slice('/vendor/katex/'.length);
     file=pickVendor(join('node_modules/katex/dist',sub),join('public/vendor/katex',sub));
   } else if (path==='/courses/atg/paper.pdf') {
-    file=join(base,'..','paper','paper.pdf');
+    const flatPaper=join(base,'..','paper','paper.pdf');
+    file=existsSync(flatPaper)?flatPaper:join(base,'..','..','..','paper','paper.pdf');
   } else if (path==='/vendor/mathjs.js') {
     file=pickVendor('node_modules/mathjs/lib/browser/math.js','public/vendor/mathjs.js');
   } else if (path==='/vendor/lucide.js') {

@@ -32,6 +32,7 @@ const zipSha = createHash('sha256').update(zipBytes).digest('hex')
 
 // Local mock GitHub Releases feed server
 let mockPort = 0
+let pkgAttempts = 0
 const mockFeed = createServer((req, res) => {
   if (req.url === '/releases/latest') {
     const body = JSON.stringify({
@@ -48,6 +49,11 @@ const mockFeed = createServer((req, res) => {
     return res.end(body)
   }
   if (req.url === '/pkg.zip') {
+    pkgAttempts += 1
+    if (pkgAttempts === 1) {
+      res.writeHead(500, { 'Content-Type': 'text/plain' })
+      return res.end('simulated transient failure')
+    }
     res.writeHead(200, { 'Content-Type': 'application/zip', 'Content-Length': String(zipBytes.length) })
     return res.end(zipBytes)
   }
@@ -102,7 +108,16 @@ try {
   assert.match(await page.locator('#homeUpdateBtn').innerText(), /更新 v9\.9\.9/)
   console.log('PASS 1: Auto-detected v9.9.9 and displayed top-right update pill in Home')
 
-  // 2. Click top-right pill -> downloads zip, verifies SHA-256, extracts to staging, transitions to ready pill
+  // 2. First click fails transiently (HTTP 500) -> error pill stays visible with retry label
+  await page.locator('#homeUpdateBtn').click()
+  await page.waitForFunction(() => {
+    const el = document.querySelector('#homeUpdateBtn')
+    return el && !el.hidden && el.classList.contains('is-error')
+  }, { timeout: 15000 })
+  assert.match(await page.locator('#homeUpdateBtn').innerText(), /重试/)
+  console.log('PASS 2: Error state keeps update pill visible with retry action')
+
+  // 3. Click error pill to retry -> downloads zip, verifies SHA-256, extracts to staging, transitions to ready pill
   await page.locator('#homeUpdateBtn').click()
   await page.waitForFunction(() => {
     const el = document.querySelector('#homeUpdateBtn')
@@ -110,13 +125,13 @@ try {
   }, { timeout: 15000 })
   const readyLabel = await page.locator('#homeUpdateBtn').innerText()
   assert.match(readyLabel, /9\.9\.9/)
-  console.log('PASS 2: Downloaded, SHA-256 verified, staged, and switched pill to ready state (' + readyLabel + ')')
+  console.log('PASS 3: Retried, downloaded, SHA-256 verified, staged, and switched pill to ready state (' + readyLabel + ')')
 
-  // 3. Switch to Canvas: top-right Canvas header pill also shows the ready update pill!
+  // 4. Switch to Canvas: top-right Canvas header pill also shows the ready update pill!
   await page.locator('#new').click()
   await page.locator('#headerUpdateBtn:not([hidden])').waitFor()
   assert.ok(await page.locator('#headerUpdateBtn.is-ready').isVisible())
-  console.log('PASS 3: Canvas top-right header pill mirrors ready update state')
+  console.log('PASS 4: Canvas top-right header pill mirrors ready update state')
 
   assert.deepEqual(errors, [], 'Unexpected errors: ' + errors.join('; '))
   console.log('ALL UPDATER BROWSER CHECKS PASSED')

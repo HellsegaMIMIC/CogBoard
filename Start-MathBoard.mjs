@@ -13,10 +13,52 @@ async function ready(){
   if(state==='free')return false
   throw Error('端口 '+port+' 不能确认由本目录拥有，未打开浏览器。请运行 Diagnose-1.5.0-rc.2.cmd --status。')
 }
+function parseProxy(raw){
+  const text=String(raw||'').trim()
+  if(!text)return null
+  let c=text
+  if(text.includes('=')&&!/^https?:\/\//i.test(text)){
+    const m={}
+    for(const part of text.split(';')){
+      const i=part.indexOf('=')
+      if(i>0)m[part.slice(0,i).trim().toLowerCase()]=part.slice(i+1).trim()
+    }
+    c=m.https||m.http||''
+    if(!c)return null
+  }
+  if(/^socks/i.test(c))return null
+  try{
+    const u=new URL(/^https?:\/\//i.test(c)?c:'http://'+c)
+    return (u.protocol==='http:'||u.protocol==='https:')&&u.hostname?u.toString():null
+  }catch{return null}
+}
+function withProxyEnv(baseEnv){
+  if(baseEnv.NODE_USE_ENV_PROXY==='0')return baseEnv
+  let proxy=parseProxy(baseEnv.HTTPS_PROXY||baseEnv.https_proxy||baseEnv.HTTP_PROXY||baseEnv.http_proxy)
+  if(!proxy&&process.platform==='win32'){
+    try{
+      const r=spawnSync('reg.exe',['query','HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Internet Settings'],{encoding:'utf8',windowsHide:true,timeout:1500})
+      if(r.status===0&&/ProxyEnable\s+REG_DWORD\s+0x0*1\b/i.test(r.stdout||'')){
+        const m=r.stdout.match(/ProxyServer\s+REG_SZ\s+([^\r\n]+)/i)
+        if(m)proxy=parseProxy(m[1])
+      }
+    }catch{}
+  }
+  if(!proxy)return baseEnv
+  const existingNoProxy=(baseEnv.NO_PROXY||baseEnv.no_proxy||'').split(',').map(s=>s.trim()).filter(Boolean)
+  for(const h of ['127.0.0.1','localhost'])if(!existingNoProxy.includes(h))existingNoProxy.push(h)
+  return {
+    ...baseEnv,
+    NODE_USE_ENV_PROXY:'1',
+    ...(baseEnv.HTTPS_PROXY||baseEnv.https_proxy?{}:{HTTPS_PROXY:proxy}),
+    NO_PROXY:existingNoProxy.join(',')
+  }
+}
+
 try{
   if(!await ready()){
     const child=spawn(process.execPath,['server.mjs'],{
-      cwd:app,env:{...process.env,PORT:String(port),MB_MANAGED:'1',MB_AUTO_UPDATE:process.env.MB_AUTO_UPDATE??'1'},
+      cwd:app,env:withProxyEnv({...process.env,PORT:String(port),MB_MANAGED:'1',MB_AUTO_UPDATE:process.env.MB_AUTO_UPDATE??'1'}),
       windowsHide:true,detached:true,stdio:'ignore'
     })
     child.unref()

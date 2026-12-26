@@ -5,7 +5,7 @@ const HEADERS = { 'X-MathBoard-Client': '1' };
 
 export function createUpdateController({ saveCurrent, toast }) {
   let state = {
-    currentVersion: globalThis.mathboardRuntimeSettings?.releaseVersion || '1.5.1',
+    currentVersion: globalThis.mathboardRuntimeSettings?.releaseVersion || '1.6.0',
     state: 'idle',
     latestVersion: null,
     releaseUrl: 'https://github.com/HellsegaMIMIC/CogBoard/releases',
@@ -43,6 +43,9 @@ export function createUpdateController({ saveCurrent, toast }) {
     if (s.state === 'applying') {
       return { show: true, cls: 'is-ready', label: '正在重启更新…', title: '正在应用更新并重启本机服务' };
     }
+    if (s.state === 'error' && s.latestVersion) {
+      return { show: true, cls: 'is-error', label: '更新失败 · 重试', title: `${s.error || '下载更新失败'}（点击重试）` };
+    }
     return { show: false, cls: '', label: '', title: '' };
   }
 
@@ -50,7 +53,7 @@ export function createUpdateController({ saveCurrent, toast }) {
     const info = formatButton(state);
     document.querySelectorAll('[data-update-pill]').forEach(btn => {
       btn.hidden = !info.show;
-      btn.classList.remove('is-available', 'is-downloading', 'is-ready');
+      btn.classList.remove('is-available', 'is-downloading', 'is-ready', 'is-error');
       if (info.cls) btn.classList.add(info.cls);
       btn.disabled = state.state === 'downloading' || state.state === 'applying';
       btn.title = info.title;
@@ -59,12 +62,13 @@ export function createUpdateController({ saveCurrent, toast }) {
       else btn.textContent = info.label;
     });
     document.querySelectorAll('[data-update-version]').forEach(el => {
-      if (state.state === 'checking') el.textContent = '正在检查更新…';
-      else if (state.state === 'available') el.textContent = `发现 v${state.latestVersion}`;
-      else if (state.state === 'downloading') el.textContent = `下载中 ${state.progress || 0}%`;
-      else if (state.state === 'ready') el.textContent = `重启以更新 v${state.latestVersion}`;
-      else if (state.state === 'up-to-date') el.textContent = `v${state.currentVersion} · 已最新`;
-      else el.textContent = `v${state.currentVersion} · 检查更新`;
+      if (state.state === 'checking') { el.textContent = '正在检查更新…'; el.title = ''; }
+      else if (state.state === 'available') { el.textContent = `发现 v${state.latestVersion}`; el.title = ''; }
+      else if (state.state === 'downloading') { el.textContent = `下载中 ${state.progress || 0}%`; el.title = ''; }
+      else if (state.state === 'ready') { el.textContent = `重启以更新 v${state.latestVersion}`; el.title = ''; }
+      else if (state.state === 'up-to-date') { el.textContent = `v${state.currentVersion} · 已最新`; el.title = ''; }
+      else if (state.state === 'error') { el.textContent = '更新失败 · 点击重试'; el.title = state.error || ''; }
+      else { el.textContent = `v${state.currentVersion} · 检查更新`; el.title = ''; }
     });
   }
 
@@ -88,7 +92,7 @@ export function createUpdateController({ saveCurrent, toast }) {
         } else if (s.state === 'error') {
           stopPolling();
           toast?.(s.error || '更新下载失败', true);
-        } else if (s.state !== 'downloading') {
+        } else if (s.state !== 'downloading' && s.state !== 'checking') {
           stopPolling();
         }
       } catch {}
@@ -129,7 +133,7 @@ export function createUpdateController({ saveCurrent, toast }) {
       if (!r.ok) throw new Error(data.error || `HTTP ${r.status}`);
       state = { ...state, ...data };
       emit();
-      if (state.state === 'downloading') startPolling();
+      if (state.state === 'downloading' || state.state === 'checking') startPolling();
       else if (state.state === 'ready') toast?.(`新版本 v${state.latestVersion} 已就绪，点击「重启以更新」`);
     } catch (err) {
       state = { ...state, state: 'error', error: err.message };
@@ -152,7 +156,7 @@ export function createUpdateController({ saveCurrent, toast }) {
     if (restarting) return;
     if (!state.canApply) {
       window.open(state.releaseUrl, '_blank', 'noopener');
-      toast?.('当前为源码开发目录，已打开 Release 发布页');
+      toast?.('当前安装模式不支持自动覆盖，已打开 Release 发布页');
       return;
     }
     restarting = true;
@@ -168,7 +172,7 @@ export function createUpdateController({ saveCurrent, toast }) {
       // Wait for updated server to come back up on the same port, then reload cleanly
       const started = Date.now();
       const pollBack = setInterval(async () => {
-        if (Date.now() - started > 30_000) {
+        if (Date.now() - started > 45_000) {
           clearInterval(pollBack);
           toast?.('重启超时，请手动双击启动 AI白板', true);
           return;
@@ -189,6 +193,7 @@ export function createUpdateController({ saveCurrent, toast }) {
 
   async function handlePillClick() {
     if (state.state === 'available') return startDownload();
+    if (state.state === 'error' && state.latestVersion) return startDownload();
     if (state.state === 'ready') return applyUpdate();
     if (state.state === 'idle' || state.state === 'up-to-date' || state.state === 'error') return check(true);
   }
