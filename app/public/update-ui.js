@@ -14,8 +14,50 @@ export function createUpdateController({ saveCurrent, toast }) {
     error: null
   };
   let pollTimer = null;
+  let autoRestartTimer = null;
+  let promptDismissedFor = null;
   let restarting = false;
   const listeners = new Set();
+
+  function clearAutoRestartPrompt() {
+    if (autoRestartTimer) { clearInterval(autoRestartTimer); autoRestartTimer = null; }
+    document.getElementById('updateReadyPrompt')?.remove();
+  }
+
+  function promptAutoRestart(ver) {
+    if (restarting || !state.canApply || !ver || promptDismissedFor === ver) return;
+    clearAutoRestartPrompt();
+    let remaining = 3;
+    const overlay = document.createElement('div');
+    overlay.id = 'updateReadyPrompt';
+    overlay.innerHTML = `<div class="upd-modal" role="dialog" aria-modal="true" aria-labelledby="updPromptTitle">
+      <strong id="updPromptTitle">新版本 v${ver} 已下载完成</strong>
+      <p>白板进度将自动保存，将在 <b id="updCountdownSec">${remaining}</b> 秒后自动重启并应用更新。</p>
+      <div class="upd-modal-actions">
+        <button type="button" id="updRestartLater" class="upd-btn-secondary">稍后重启</button>
+        <button type="button" id="updRestartNow" class="upd-btn-primary">立即重启并更新</button>
+      </div>
+    </div>`;
+    document.body.appendChild(overlay);
+    overlay.querySelector('#updRestartNow')?.addEventListener('click', () => {
+      clearAutoRestartPrompt();
+      applyUpdate();
+    });
+    overlay.querySelector('#updRestartLater')?.addEventListener('click', () => {
+      promptDismissedFor = ver;
+      clearAutoRestartPrompt();
+      toast?.('已暂缓重启，随时可点击右上角「重启以更新」生效');
+    });
+    autoRestartTimer = setInterval(() => {
+      remaining -= 1;
+      const numEl = document.getElementById('updCountdownSec');
+      if (numEl && remaining > 0) numEl.textContent = String(remaining);
+      if (remaining <= 0) {
+        clearAutoRestartPrompt();
+        applyUpdate();
+      }
+    }, 1000);
+  }
 
   function emit() {
     for (const fn of listeners) {
@@ -88,7 +130,8 @@ export function createUpdateController({ saveCurrent, toast }) {
         const s = await apiGetStatus();
         if (s.state === 'ready') {
           stopPolling();
-          toast?.(`新版本 v${s.latestVersion} 已下载并校验完成，点击右上角「重启以更新」即可生效`);
+          if (s.canApply) promptAutoRestart(s.latestVersion);
+          else toast?.(`新版本 v${s.latestVersion} 已下载并校验完成，点击右上角「重启以更新」即可生效`);
         } else if (s.state === 'error') {
           stopPolling();
           toast?.(s.error || '更新下载失败', true);
@@ -134,7 +177,10 @@ export function createUpdateController({ saveCurrent, toast }) {
       state = { ...state, ...data };
       emit();
       if (state.state === 'downloading' || state.state === 'checking') startPolling();
-      else if (state.state === 'ready') toast?.(`新版本 v${state.latestVersion} 已就绪，点击「重启以更新」`);
+      else if (state.state === 'ready') {
+        if (state.canApply) promptAutoRestart(state.latestVersion);
+        else toast?.(`新版本 v${state.latestVersion} 已就绪，点击「重启以更新」`);
+      }
     } catch (err) {
       state = { ...state, state: 'error', error: err.message };
       emit();
@@ -153,6 +199,7 @@ export function createUpdateController({ saveCurrent, toast }) {
   }
 
   async function applyUpdate() {
+    clearAutoRestartPrompt();
     if (restarting) return;
     if (!state.canApply) {
       window.open(state.releaseUrl, '_blank', 'noopener');
@@ -169,21 +216,31 @@ export function createUpdateController({ saveCurrent, toast }) {
       state = { ...state, state: 'applying' };
       emit();
       showRestartBanner(targetVer);
-      // Wait for updated server to come back up on the same port, then reload cleanly
+      // Wait for the old server to drop and the restarted server to come back up before reloading
       const started = Date.now();
+      let sawDown = false;
       const pollBack = setInterval(async () => {
         if (Date.now() - started > 45_000) {
           clearInterval(pollBack);
-          toast?.('重启超时，请手动双击启动 AI白板', true);
+          document.getElementById('updateRestartOverlay')?.remove();
+          restarting = false;
+          toast?.('重启超时，请手动双击桌面「AI白板（CogBoard）」重新打开', true);
           return;
         }
         try {
-          const ping = await fetch('/manifest.json?ts=' + Date.now(), { cache: 'no-store' });
-          if (ping.ok && Date.now() - started > 1200) {
+          const ping = await fetch('/api/update/status?ts=' + Date.now(), { cache: 'no-store' });
+          if (!ping.ok) {
+            sawDown = true;
+            return;
+          }
+          const st = await ping.json().catch(() => null);
+          if (st && st.state !== 'applying' && (sawDown || (targetVer && st.currentVersion === targetVer))) {
             clearInterval(pollBack);
             location.reload();
           }
-        } catch {}
+        } catch {
+          sawDown = true;
+        }
       }, 650);
     } catch (err) {
       restarting = false;

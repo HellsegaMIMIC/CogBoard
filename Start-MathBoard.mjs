@@ -1,7 +1,7 @@
 import {spawn,spawnSync} from 'node:child_process'
 import {setTimeout as wait} from 'node:timers/promises'
-import {join} from 'node:path'
-import {existsSync,mkdirSync,readdirSync,writeFileSync} from 'node:fs'
+import {join,resolve} from 'node:path'
+import {existsSync,mkdirSync,readdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {launchSettings,managedState} from './Launch-Environment.mjs'
 
 const {app,url,port,profile,version}=launchSettings()
@@ -55,8 +55,34 @@ function withProxyEnv(baseEnv){
   }
 }
 
+async function isRunningServerStale(){
+  try{
+    let diskVersion=null
+    try{diskVersion=JSON.parse(readFileSync(join(app,'release-version.json'),'utf8')).version||null}catch{}
+    const r=await fetch('http://127.0.0.1:'+port+'/api/update/status',{cache:'no-store',signal:AbortSignal.timeout(1500)})
+    if(!r.ok)return false
+    const data=await r.json().catch(()=>null)
+    if(!data)return false
+    if(diskVersion&&data.currentVersion&&data.currentVersion!==diskVersion)return true
+    if(data.canApply===false&&existsSync(join(resolve(app,'..','..','..'),'Desktop.mjs')))return true
+    return false
+  }catch{return false}
+}
+
 try{
-  if(!await ready()){
+  let running=await ready()
+  if(running&&await isRunningServerStale()){
+    console.log('检测到后台服务版本过旧，正在自动重启以加载新版…')
+    spawnSync(process.execPath,['stop.mjs'],{cwd:app,windowsHide:true,stdio:'inherit',timeout:8000})
+    let freed=false
+    for(let i=0;i<30;i++){
+      await wait(200)
+      if((await managedState())==='free'){freed=true;break}
+    }
+    if(freed)running=false
+    else throw Error('旧版后台服务未能及时退出，请先运行 Stop-1.5.0-rc.2.cmd 后再重新打开。')
+  }
+  if(!running){
     const child=spawn(process.execPath,['server.mjs'],{
       cwd:app,env:withProxyEnv({...process.env,PORT:String(port),MB_MANAGED:'1',MB_AUTO_UPDATE:process.env.MB_AUTO_UPDATE??'1'}),
       windowsHide:true,detached:true,stdio:'ignore'

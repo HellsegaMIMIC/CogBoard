@@ -134,6 +134,60 @@ try {
   console.log('PASS 4: Canvas top-right header pill mirrors ready update state')
 
   assert.deepEqual(errors, [], 'Unexpected errors: ' + errors.join('; '))
+
+  // 5. Nested desktop layout (canApplyUpdate: true) shows 3s auto-restart prompt modal after download completes
+  const deskRoot = join(work, 'desktop-sim')
+  const deskApp = join(deskRoot, 'MathBoard-1.2.1-Source-and-Evidence', 'MathBoard-1.2.1', 'app')
+  mkdirSync(deskApp, { recursive: true })
+  writeFileSync(join(deskRoot, 'Desktop.mjs'), '// mock desktop entry\n')
+  writeFileSync(join(deskApp, 'release-version.json'), JSON.stringify({ version: '1.5.1', repo: 'HellsegaMIMIC/CogBoard' }))
+  for (const f of ['server.mjs', 'backup-store.mjs', 'package.json', 'updater.mjs', 'local-channel.mjs', 'science-service.mjs', 'external-live.mjs', 'external-providers.mjs', 'external-thermal.mjs', 'ltspice-workspace.mjs']) {
+    execFileSync('powershell.exe', ['-NoProfile', '-Command', `Copy-Item -LiteralPath '${join(appDir, f).replace(/'/g, "''")}' -Destination '${join(deskApp, f).replace(/'/g, "''")}' -Force`])
+  }
+  execFileSync('powershell.exe', ['-NoProfile', '-Command', `Copy-Item -Recurse -LiteralPath '${join(appDir, 'external-assets').replace(/'/g, "''")}' -Destination '${join(deskApp, 'external-assets').replace(/'/g, "''")}' -Force`])
+  for (const d of ['node_modules', 'public']) {
+    execFileSync('cmd.exe', ['/c', 'mklink', '/J', join(deskApp, d), join(appDir, d)], { stdio: 'ignore' })
+  }
+  const deskPort = 4396
+  const deskServer = spawn(process.execPath, ['server.mjs'], {
+    cwd: deskApp,
+    env: {
+      ...process.env,
+      PORT: String(deskPort),
+      MB_MANAGED: '0',
+      MB_DISABLE_AI: '1',
+      MB_DISABLE_PYTHON: '1',
+      MB_BACKUP_DIR: join(work, 'desk-backups'),
+      MB_AUTO_UPDATE: '1',
+      MB_UPDATE_ALLOW_LOCAL_FEED: '1',
+      MB_UPDATE_FEED_URL: `http://127.0.0.1:${mockPort}/releases/latest`
+    },
+    stdio: ['ignore', 'pipe', 'pipe']
+  })
+  try {
+    const deskOrigin = `http://127.0.0.1:${deskPort}`
+    await waitUp(deskOrigin + '/')
+    const rsText = await (await fetch(deskOrigin + '/runtime-settings.js')).text()
+    assert.match(rsText, /"canApplyUpdate":true/)
+    const page2 = await browser.newPage({ viewport: { width: 1320, height: 820 } })
+    const errors2 = []
+    page2.on('pageerror', e => errors2.push(String(e)))
+    page2.on('console', m => { if (m.type() === 'error') errors2.push(m.text()) })
+    await page2.goto(deskOrigin + '/?view=home')
+    await page2.locator('#homeUpdateBtn:not([hidden])').waitFor({ timeout: 10000 })
+    await page2.locator('#homeUpdateBtn').click()
+    await page2.locator('#updateReadyPrompt').waitFor({ timeout: 15000 })
+    assert.match(await page2.locator('#updateReadyPrompt').innerText(), /已下载完成/)
+    await page2.locator('#updRestartLater').click()
+    await page2.waitForFunction(() => !document.getElementById('updateReadyPrompt'))
+    assert.ok(await page2.locator('#homeUpdateBtn.is-ready').isVisible())
+    assert.deepEqual(errors2, [], 'Unexpected desktop-sim errors: ' + errors2.join('; '))
+    console.log('PASS 5: Desktop layout shows 3s auto-restart countdown modal and respects defer button')
+    await page2.close()
+  } finally {
+    deskServer.kill()
+  }
+
   console.log('ALL UPDATER BROWSER CHECKS PASSED')
 } finally {
   if (browser) await browser.close()

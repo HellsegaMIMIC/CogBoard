@@ -212,13 +212,27 @@ async function startServer() {
   mkdirSync(runtimeDir, { recursive: true })
   mkdirSync(backupDir, { recursive: true })
 
-  // Reuse already-running portable instance for this directory
+  // Reuse already-running portable instance for this directory (unless disk version upgraded)
   const prev = readState()
   if (prev && isPidAlive(prev.pid) && await isServerHealthy(prev.port)) {
-    const url = `http://127.0.0.1:${prev.port}/?view=home`
-    console.log('检测到 AI白板已在运行，正在打开窗口：' + url)
-    openWindow(url)
-    return
+    let stale = false
+    try {
+      const diskVersion = JSON.parse(readFileSync(join(appDir, 'release-version.json'), 'utf8')).version || null
+      const r = await fetch(`http://127.0.0.1:${prev.port}/api/update/status`, { cache: 'no-store', signal: AbortSignal.timeout(1500) })
+      if (r.ok) {
+        const data = await r.json().catch(() => null)
+        if (diskVersion && data?.currentVersion && data.currentVersion !== diskVersion) stale = true
+      }
+    } catch {}
+    if (stale) {
+      console.log('检测到后台服务版本过旧，正在自动重启以加载新版…')
+      await stopServer()
+    } else {
+      const url = `http://127.0.0.1:${prev.port}/?view=home`
+      console.log('检测到 AI白板已在运行，正在打开窗口：' + url)
+      openWindow(url)
+      return
+    }
   }
 
   const port = await pickPort(requestedPort)

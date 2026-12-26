@@ -102,7 +102,7 @@ test('buildApplyScript preserves circuits in portable mode and protects desktop 
     pid: 5678,
     stagingWorkDir: 'C:\\Temp\\staging'
   })
-  assert.match(desktopScript, /\/E \/XD node_modules \.venv \.runtime \.backups/)
+  assert.match(desktopScript, /\/E \/IS \/IT \/XD node_modules \.venv \.runtime \.backups/)
   assert.doesNotMatch(desktopScript, /\/MIR/)
   assert.match(desktopScript, /file=join\(base,'\.\.','paper','paper\.pdf'\);/)
   assert.match(desktopScript, /'"C:\\Users\\demo\\MathBoard-1\.5\.0-rc\.2\\Desktop\.mjs"','--check'/)
@@ -175,6 +175,60 @@ test('download() immediately reports downloading state even without prior check(
     if (prevFeed === undefined) delete process.env.MB_UPDATE_FEED_URL
     else process.env.MB_UPDATE_FEED_URL = prevFeed
     srv.close()
+    rmSync(work, { recursive: true, force: true })
+  }
+})
+
+test('desktop apply script executes via PowerShell, patches legacy paper.pdf, preserves venv/node_modules/Desktop.mjs, and launches Desktop.mjs --check', { skip: process.platform !== 'win32' }, () => {
+  const work = join(tmpdir(), 'cogboard-apply-exec-' + Date.now() + '-' + Math.random().toString(36).slice(2))
+  try {
+    const desktopRoot = join(work, 'MathBoard Desktop')
+    const installRoot = join(desktopRoot, 'MathBoard-1.2.1-Source-and-Evidence', 'MathBoard-1.2.1')
+    const appDst = join(installRoot, 'app')
+    const stagedDir = join(work, 'staged')
+    const stagingWorkDir = join(installRoot, 'data', 'update-staging', 'v9.9.9')
+    const logPath = join(installRoot, 'data', 'runtime', 'apply-update.log')
+    mkdirSync(join(appDst, '.venv'), { recursive: true })
+    mkdirSync(join(appDst, 'node_modules'), { recursive: true })
+    mkdirSync(join(stagedDir, 'app'), { recursive: true })
+    mkdirSync(stagingWorkDir, { recursive: true })
+    mkdirSync(join(installRoot, 'data', 'runtime'), { recursive: true })
+
+    // Existing desktop files that must be preserved
+    const sentinel = join(desktopRoot, 'restarted.txt')
+    const desktopEntry = `import { writeFileSync } from 'node:fs'\nwriteFileSync(${JSON.stringify(sentinel)}, process.argv.slice(2).join(' '))\n`
+    writeFileSync(join(desktopRoot, 'Desktop.mjs'), desktopEntry)
+    writeFileSync(join(appDst, '.venv', 'keep.txt'), 'venv-ok')
+    writeFileSync(join(appDst, 'node_modules', 'keep.txt'), 'nm-ok')
+    writeFileSync(join(appDst, 'release-version.json'), JSON.stringify({ version: '1.5.1', repo: 'HellsegaMIMIC/CogBoard' }))
+
+    // Staged update files
+    writeFileSync(join(stagedDir, 'app', 'release-version.json'), JSON.stringify({ version: '9.9.9', repo: 'HellsegaMIMIC/CogBoard' }))
+    writeFileSync(join(stagedDir, 'app', 'server.mjs'), "file=join(base,'..','paper','paper.pdf');\n")
+
+    const script = buildApplyScript({
+      layout: { mode: 'desktop', desktopRoot },
+      stagedDir,
+      installRoot,
+      desktopRoot,
+      nodeExe: process.execPath,
+      port: 4399,
+      pid: 999999,
+      stagingWorkDir,
+      logPath
+    })
+    const scriptPath = join(work, 'apply-update.ps1')
+    writeFileSync(scriptPath, script, 'utf8')
+    execFileSync('powershell.exe', ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptPath], { timeout: 20000 })
+
+    assert.equal(JSON.parse(readFileSync(join(appDst, 'release-version.json'), 'utf8')).version, '9.9.9')
+    assert.match(readFileSync(join(appDst, 'server.mjs'), 'utf8'), /file=join\(base,'\.\.','\.\.','\.\.','paper','paper\.pdf'\);/)
+    assert.equal(readFileSync(join(appDst, '.venv', 'keep.txt'), 'utf8'), 'venv-ok')
+    assert.equal(readFileSync(join(appDst, 'node_modules', 'keep.txt'), 'utf8'), 'nm-ok')
+    assert.equal(readFileSync(join(desktopRoot, 'Desktop.mjs'), 'utf8'), desktopEntry)
+    assert.equal(readFileSync(sentinel, 'utf8').trim(), '--check')
+    assert.match(readFileSync(logPath, 'utf8'), /launched Desktop\.mjs --check/)
+  } finally {
     rmSync(work, { recursive: true, force: true })
   }
 })

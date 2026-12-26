@@ -113,12 +113,21 @@ export function detectInstallLayout(appDir) {
   return { mode: 'source', canApply: false, installRoot }
 }
 
-export function buildApplyScript({ layout, stagedDir, installRoot, desktopRoot, nodeExe, port, pid, stagingWorkDir }) {
+export function buildApplyScript({ layout, stagedDir, installRoot, desktopRoot, nodeExe, port, pid, stagingWorkDir, logPath }) {
   const lines = [
     `$ErrorActionPreference = 'SilentlyContinue'`,
+    ...(logPath ? [
+      `$logFile = '${psq(logPath)}'`,
+      `function Log-Step([string]$msg) { try { Add-Content -LiteralPath $logFile -Value ("[" + (Get-Date -Format 's') + "] " + $msg) -Encoding UTF8 } catch {} }`,
+      `try { Set-Content -LiteralPath $logFile -Value ("[" + (Get-Date -Format 's') + "] apply-update start mode=${layout.mode} pid=${pid}") -Encoding UTF8 } catch {}`
+    ] : [
+      `function Log-Step([string]$msg) {}`
+    ]),
     `$targetPid = ${pid}`,
     `$deadline = (Get-Date).AddSeconds(12)`,
     `while ((Get-Date) -lt $deadline) { if (-not (Get-Process -Id $targetPid -ErrorAction SilentlyContinue)) { break }; Start-Sleep -Milliseconds 200 }`,
+    `Start-Sleep -Milliseconds 350`,
+    `Log-Step 'target process wait finished'`,
     `$src = '${psq(stagedDir)}'`
   ]
   if (layout.mode === 'desktop') {
@@ -130,7 +139,8 @@ export function buildApplyScript({ layout, stagedDir, installRoot, desktopRoot, 
       `$appDst = '${psq(appDst)}'`,
       `$srcApp = Join-Path $src 'app'`,
       `if (Test-Path -LiteralPath $srcApp) {`,
-      `  robocopy $srcApp $appDst /E /XD node_modules .venv .runtime .backups __pycache__ .pytest_cache workspace-evidence 'evidence*' tests /XF build-atg-courses.mjs atg-native-course.test.mjs atg-wide-boards.test.mjs /NFL /NDL /NJH /NJS /NP | Out-Null`,
+      `  robocopy $srcApp $appDst /E /IS /IT /XD node_modules .venv .runtime .backups __pycache__ .pytest_cache workspace-evidence 'evidence*' tests /XF build-atg-courses.mjs atg-native-course.test.mjs atg-wide-boards.test.mjs /NFL /NDL /NJH /NJS /NP | Out-Null`,
+      `  Log-Step ("robocopy app exit=" + $LASTEXITCODE)`,
       `}`,
       `$srvPath = Join-Path $appDst 'server.mjs'`,
       `if (Test-Path -LiteralPath $srvPath) {`,
@@ -139,15 +149,17 @@ export function buildApplyScript({ layout, stagedDir, installRoot, desktopRoot, 
       `  if ($srvTxt.Contains($legacy)) {`,
       `    $srvTxt = $srvTxt.Replace($legacy, "file=join(base,'..','..','..','paper','paper.pdf');")`,
       `    [System.IO.File]::WriteAllText($srvPath, $srvTxt, (New-Object System.Text.UTF8Encoding($false)))`,
+      `    Log-Step 'patched legacy server.mjs paper.pdf path'`,
       `  }`,
       `}`,
       `foreach ($dir in @('examples','circuits')) {`,
       `  $s = Join-Path $src $dir; $d = Join-Path $installRoot $dir`,
-      `  if (Test-Path -LiteralPath $s) { robocopy $s $d /E /NFL /NDL /NJH /NJS /NP | Out-Null }`,
+      `  if (Test-Path -LiteralPath $s) { robocopy $s $d /E /NFL /NDL /NJH /NJS /NP | Out-Null; Log-Step ("robocopy " + $dir + " exit=" + $LASTEXITCODE) }`,
       `}`,
       `$srcPaper = Join-Path $src 'paper'`,
-      `if (Test-Path -LiteralPath $srcPaper) { robocopy $srcPaper (Join-Path $desktopRoot 'paper') /E /NFL /NDL /NJH /NJS /NP | Out-Null }`,
-      `Start-Process -FilePath '${psq(nodeExe)}' -ArgumentList @('"${psq(join(desk, 'Desktop.mjs'))}"','--check') -WorkingDirectory $desktopRoot -WindowStyle Hidden`
+      `if (Test-Path -LiteralPath $srcPaper) { robocopy $srcPaper (Join-Path $desktopRoot 'paper') /E /NFL /NDL /NJH /NJS /NP | Out-Null; Log-Step ("robocopy paper exit=" + $LASTEXITCODE) }`,
+      `Start-Process -FilePath '${psq(nodeExe)}' -ArgumentList @('"${psq(join(desk, 'Desktop.mjs'))}"','--check') -WorkingDirectory $desktopRoot -WindowStyle Hidden`,
+      `Log-Step 'launched Desktop.mjs --check'`
     )
   } else {
     const launcherPath = join(installRoot, 'launcher', 'portable-launch.mjs')
@@ -155,17 +167,19 @@ export function buildApplyScript({ layout, stagedDir, installRoot, desktopRoot, 
       `$dst = '${psq(installRoot)}'`,
       `foreach ($dir in @('app','examples','launcher','paper')) {`,
       `  $s = Join-Path $src $dir; $d = Join-Path $dst $dir`,
-      `  if (Test-Path -LiteralPath $s) { robocopy $s $d /MIR /XD node_modules .venv .runtime .backups __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null }`,
+      `  if (Test-Path -LiteralPath $s) { robocopy $s $d /MIR /IS /IT /XD node_modules .venv .runtime .backups __pycache__ /NFL /NDL /NJH /NJS /NP | Out-Null; Log-Step ("robocopy " + $dir + " exit=" + $LASTEXITCODE) }`,
       `}`,
       `$srcCircuits = Join-Path $src 'circuits'`,
-      `if (Test-Path -LiteralPath $srcCircuits) { robocopy $srcCircuits (Join-Path $dst 'circuits') /E /NFL /NDL /NJH /NJS /NP | Out-Null }`,
+      `if (Test-Path -LiteralPath $srcCircuits) { robocopy $srcCircuits (Join-Path $dst 'circuits') /E /NFL /NDL /NJH /NJS /NP | Out-Null; Log-Step ("robocopy circuits exit=" + $LASTEXITCODE) }`,
       `Get-ChildItem -Path $src -File | ForEach-Object { Copy-Item $_.FullName (Join-Path $dst $_.Name) -Force }`,
-      `Start-Process -FilePath '${psq(nodeExe)}' -ArgumentList @('"${psq(launcherPath)}"','--no-browser','--port=${port}') -WorkingDirectory $dst -WindowStyle Hidden`
+      `Start-Process -FilePath '${psq(nodeExe)}' -ArgumentList @('"${psq(launcherPath)}"','--no-browser','--port=${port}') -WorkingDirectory $dst -WindowStyle Hidden`,
+      `Log-Step 'launched portable-launch.mjs'`
     )
   }
   lines.push(
     `Start-Sleep -Seconds 2`,
-    `Remove-Item -Recurse -Force '${psq(stagingWorkDir)}' -ErrorAction SilentlyContinue`
+    `Remove-Item -Recurse -Force '${psq(stagingWorkDir)}' -ErrorAction SilentlyContinue`,
+    `Log-Step 'cleanup done'`
   )
   return lines.join('\r\n')
 }
@@ -564,7 +578,8 @@ export function createUpdater({ appDir, getPort, onBeforeRestart }) {
       nodeExe,
       port,
       pid: process.pid,
-      stagingWorkDir
+      stagingWorkDir,
+      logPath: join(runtimeDir, 'apply-update.log')
     })
     writeFileSync(scriptPath, ps, 'utf8')
 
